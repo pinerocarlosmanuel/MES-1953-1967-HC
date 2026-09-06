@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  challenge: one
+  progress: 1
+  completed_at: 2026-07-29 16:44:08
+
+two:
+  user: two
+  challenge: two
+  progress: 1
+  completed_at: 2026-07-29 16:44:08

@@ -1,0 +1,78 @@
+<% content_for :title, "RA GPS: #{@route.name}" %>
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <%= link_to "&larr; Volver a RA".html_safe, ar_sessions_path, class: "text-decoration-none" %>
+    <h1 class="h4 mt-2">RA GPS &mdash; <%= @route.name %></h1>
+  </div>
+  <div>
+    <%= link_to "Modo marcadores", ar_session_path(@route), class: "btn btn-outline-primary btn-sm" %>
+  </div>
+</div>
+
+<% if @route_points.any? %>
+  <div class="alert alert-info">
+    <strong>&#128269; Instrucciones:</strong> Permite el acceso a tu ubicación (botón "Iniciar RA"). Los lugares aparecen alrededor tuyo al llegar a su entorno real. Verifica que "Verdadero" o "Local" sea superior a 0 (funciona solo en dispositivos con brújula/GPS).
+  </div>
+
+  <div class="d-flex gap-2 mb-2">
+    <button id="start-ar" class="btn btn-cuban-primary">Iniciar RA GPS</button>
+    <button id="stop-ar" class="btn btn-outline-danger" disabled>Detener</button>
+    <span class="align-self-center text-muted small" id="gps-status">Esperando inicio&hellip;</span>
+  </div>
+
+  <div id="ar-container" class="position-relative rounded-3 overflow-hidden d-none" class="ar-frame gps">
+    <a-scene embedded arjs="sourceType: webcam; detectionMode: mono; videoTexture: true" renderer="antialias: true">
+      <a-entity gps-camera rotation-reader></a-entity>
+      <% @route_points.each do |point| %>
+        <a-entity
+          gps-entity-place="latitude: <%= point.latitude %>; longitude: <%= point.longitude %>"
+          scale="2 2 2">
+          <a-plane color="#0033A0" height="1.4" width="2.2" position="0 0.8 -1"></a-plane>
+          <a-text value="<%= point.name %>" color="#FFFFFF" align="center" position="0 1.35 -1" scale="1.4 1.4 1.4"></a-text>
+          <% desc = (point.description || "").truncate(50) %>
+          <a-text value="<%= desc %>" color="#FFD700" align="center" width="1.8" position="0 0.8 -1.01" scale="0.8 0.8 0.8"></a-text>
+          <a-sphere radius="0.35" color="#0d6efd" position="0 0.7 -1"></a-sphere>
+        </a-entity>
+      <% end %>
+    </a-scene>
+  </div>
+
+  <script>
+    (function () {
+      var container = document.getElementById('ar-container');
+      var startBtn = document.getElementById('start-ar');
+      var stopBtn = document.getElementById('stop-ar');
+      var status = document.getElementById('gps-status');
+      var scene = container.querySelector('a-scene');
+
+      startBtn.addEventListener('click', function () {
+        status.textContent = 'Solicitando ubicación\u2026';
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            container.classList.remove('d-none');
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            status.textContent = 'RA GPS activa (' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4) + ')';
+          },
+          function (err) {
+            status.textContent = 'Error de geolocalización: ' + err.message + '. Activa el GPS y usa HTTPS o localhost.';
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 3000 }
+        );
+      });
+
+      stopBtn.addEventListener('click', function () {
+        container.classList.add('d-none');
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        status.textContent = 'Detenida. Presiona "Iniciar RA GPS" para reanudar.';
+      });
+    })();
+  </script>
+<% else %>
+  <div class="alert alert-warning">Esta ruta no tiene puntos con coordenadas.</div>
+<% end %>
+
+<% content_for :head do %>
+  <script src="/vendor/aframe-ar.min.js"></script>
+<% end %>

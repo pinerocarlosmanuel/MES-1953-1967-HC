@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="page-heading">Mapas Conceptuales</h1>
+  <%= link_to "Nuevo mapa", new_concept_map_path, class: "btn btn-cuban-primary" if can? :create, ConceptMap %>
+</div>
+
+<div class="filter-card">
+  <%= search_form_for @q, class: "row g-3" do |f| %>
+    <div class="col-md-6">
+      <%= f.search_field :title_cont, class: "form-control", placeholder: "Buscar mapa conceptual..." %>
+    </div>
+    <div class="col-md-3">
+      <%= f.submit "Filtrar", class: "btn btn-cuban-primary w-100" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="row g-4">
+  <% @concept_maps.each do |cm| %>
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-tool h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to cm.title, cm %></h5>
+          <p class="text-muted small"><%= pluralize(cm.nodes&.size || 0, "nodo") %>, <%= pluralize(cm.edges&.size || 0, "conexión") %></p>
+          <p class="text-muted small mb-0">Creado por: <%= cm.user.display_name %></p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+<%= paginate @concept_maps %>

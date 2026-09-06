@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  route: one
+  chapter: MyString
+  position: 1
+  title: MyString
+  event_date: 2026-08-01
+  region: MyString
+  latitude: 1.5
+  longitude: 1.5
+  narrative: MyText
+  environment_type: MyString
+  script: 
+  questions: 
+  objetivo: Identificar el asalto al Cuartel Moncada
+  pregunta_abierta:
+    pregunta: "¿Por qué el asalto al Moncada fue un fracaso militar pero un triunfo político?"
+    criterios: ["menciona fracaso militar", "menciona triunfo politico", "movimiento 26 de julio"]
+    respuesta_esperada: "Fracaso militar pero triunfo político: los sobrevivientes crearon el Movimiento 26 de Julio."
+    pistas: ["Recuerda qué pasó con los sobrevivientes."] 
+
+two:
+  route: two
+  chapter: MyString
+  position: 1
+  title: MyString
+  event_date: 2026-08-01
+  region: MyString
+  latitude: 1.5
+  longitude: 1.5
+  narrative: MyText
+  environment_type: MyString
+  script: 
+  questions: 

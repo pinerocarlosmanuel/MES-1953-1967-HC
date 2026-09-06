@@ -1,0 +1,331 @@
+{
+  "title": "Revolución Cubana 1953-1967",
+  "subtitle": "Desde el Moncada hasta la muerte del Che Guevara",
+  "description": "Línea de tiempo interactiva de los principales eventos históricos del período revolucionario cubano.",
+  "events": [
+    {
+      "start_date": "1953-07-26",
+      "display_date": "26 de julio de 1953",
+      "title": "Asalto al Cuartel Moncada",
+      "description": "Ataque al cuartel militar de Santiago de Cuba dirigido por Fidel Castro. Fracaso militar pero inicio político de la Revolución.",
+      "region": "Oriental",
+      "type": "acción",
+      "media": { "url": "", "caption": "Cuartel Moncada, Santiago de Cuba" }
+    },
+    {
+      "start_date": "1953-10-16",
+      "display_date": "16 de octubre de 1953",
+      "title": "Alegato 'La Historia me Absolverá'",
+      "description": "Fidel Castro se autodefiende en el juicio del Moncada y pronuncia su histórico alegato.",
+      "region": "Oriental",
+      "type": "evento",
+      "media": { "url": "", "caption": "Fidel Castro durante el juicio" }
+    },
+    {
+      "start_date": "1955-05-15",
+      "display_date": "15 de mayo de 1955",
+      "title": "Amnistía y salida de prisión",
+      "description": "Los asaltantes del Moncada son amnistiados. Fidel Castro sale de prisión.",
+      "region": "Occidental",
+      "type": "evento",
+      "media": { "url": "", "caption": "Fidel Castro al salir de prisión" }
+    },
+    {
+      "start_date": "1955-06-12",
+      "display_date": "12 de junio de 1955",
+      "title": "Fundación del Movimiento 26 de Julio",
+      "description": "Creación del M-26-7 como organización revolucionaria.",
+      "region": "Occidental",
+      "type": "organización",
+      "media": { "url": "", "caption": "Logo del M-26-7" }
+    },
+    {
+      "start_date": "1955-07-07",
+      "display_date": "7 de julio de 1955",
+      "title": "Exilio de Fidel Castro a México",
+      "description": "Fidel Castro sale al exilio en México para organizar el movimiento revolucionario.",
+      "region": "Internacional",
+      "type": "evento",
+      "media": { "url": "", "caption": "Fidel Castro en México" }
+    },
+    {
+      "start_date": "1956-03-18",
+      "display_date": "18 de marzo de 1956",
+      "title": "Reunión con el Che Guevara",
+      "description": "Fidel Castro conoce al Che Guevara en México. El Che se une a la expedición.",
+      "region": "Internacional",
+      "type": "evento",
+      "media": { "url": "", "caption": "Fidel y el Che en México" }
+    },
+    {
+      "start_date": "1956-11-25",
+      "display_date": "25 de noviembre de 1956",
+      "title": "Partida del Granma",
+      "description": "El yate Granma zarpa de Tuxpan, México con 82 expedicionarios rumbo a Cuba.",
+      "region": "Internacional",
+      "type": "acción",
+      "media": { "url": "", "caption": "El yate Granma" }
+    },
+    {
+      "start_date": "1956-12-02",
+      "display_date": "2 de diciembre de 1956",
+      "title": "Desembarco del Granma",
+      "description": "Desembarco en playa Las Coloradas, Oriente. Retraso de 2 días por mal tiempo.",
+      "region": "Oriental",
+      "type": "acción",
+      "media": { "url": "", "caption": "Playa Las Coloradas" }
+    },
+    {
+      "start_date": "1956-12-05",
+      "display_date": "5 de diciembre de 1956",
+      "title": "Combate de Alegría de Pío",
+      "description": "Emboscada del ejército. Dispersión de los expedicionarios. Reagrupación posterior de 12 sobrevivientes.",
+      "region": "Oriental",
+      "type": "combate",
+      "media": { "url": "", "caption": "Lugar del combate en Alegría de Pío" }
+    },
+    {
+      "start_date": "1957-01-17",
+      "display_date": "17 de enero de 1957",
+      "title": "Combate de La Plata",
+      "description": "Primera victoria militar del Ejército Rebelde en la Sierra Maestra.",
+      "region": "Oriental",
+      "type": "combate",
+      "media": { "url": "", "caption": "Sierra Maestra" }
+    },
+    {
+      "start_date": "1957-02-17",
+      "display_date": "17 de febrero de 1957",
+      "title": "Entrevista de Fidel con el NYT",
+      "description": "Primera entrevista internacional de Fidel Castro publicada en el New York Times. Resurrección mediática del movimiento.",
+      "region": "Oriental",
+      "type": "evento",
+      "media": { "url": "", "caption": "Herbert Matthews entrevista a Fidel" }
+    },
+    {
+      "start_date": "1957-03-13",
+      "display_date": "13 de marzo de 1957",
+      "title": "Ataque al Palacio Presidencial",
+      "description": "Directorio Revolucionario ataca el Palacio Presidencial. Muere José Antonio Echeverría.",
+      "region": "Occidental",
+      "type": "acción",
+      "media": { "url": "", "caption": "Palacio Presidencial, La Habana" }
+    },
+    {
+      "start_date": "1957-05-28",
+      "display_date": "28 de mayo de 1957",
+      "title": "Combate de El Uvero",
+      "description": "Victoria rebelde sobre un puesto militar costero. Primer combate de gran envergadura.",
+      "region": "Oriental",
+      "type": "combate",
+      "media": { "url": "", "caption": "Puesto de El Uvero" }
+    },
+    {
+      "start_date": "1957-07-12",
+      "display_date": "12 de julio de 1957",
+      "title": "Manifiesto de la Sierra Maestra",
+      "description": "Llamamiento a la unidad de todas las fuerzas opositoras contra Batista.",
+      "region": "Oriental",
+      "type": "evento",
+      "media": { "url": "", "caption": "Manifiesto firmado por Fidel, Raúl y el Che" }
+    },
+    {
+      "start_date": "1958-02-06",
+      "display_date": "6 de febrero de 1958",
+      "title": "Creación de Radio Rebelde",
+      "description": "Fundación de Radio Rebelde por el Che Guevara en la Sierra Maestra.",
+      "region": "Oriental",
+      "type": "organización",
+      "media": { "url": "", "caption": "Radio Rebelde en la Sierra" }
+    },
+    {
+      "start_date": "1958-04-09",
+      "display_date": "9 de abril de 1958",
+      "title": "Huelga General Revolucionaria",
+      "description": "Huelga general convocada por el M-26-7. Fracasa por falta de coordinación.",
+      "region": "Nacional",
+      "type": "acción",
+      "media": { "url": "", "caption": "Paro en La Habana" }
+    },
+    {
+      "start_date": "1958-05-25",
+      "display_date": "25 de mayo de 1958",
+      "title": "Ofensiva del Ejército en Sierra Maestra",
+      "description": "Operación militar con 10,000 soldados para cercar a la guerrilla. Fracasa en 3 meses.",
+      "region": "Oriental",
+      "type": "campaña",
+      "media": { "url": "", "caption": "Tropas del ejército en la Sierra" }
+    },
+    {
+      "start_date": "1958-08-21",
+      "display_date": "21 de agosto de 1958",
+      "title": "Invasión a Occidente",
+      "description": "Las columnas del Che Guevara y Camilo Cienfuegos parten hacia el occidente de Cuba.",
+      "region": "Oriental",
+      "type": "campaña",
+      "media": { "url": "", "caption": "Columna invasora" }
+    },
+    {
+      "start_date": "1958-12-31",
+      "display_date": "31 de diciembre de 1958",
+      "title": "Batalla de Santa Clara",
+      "description": "Columna del Che Guevara toma Santa Clara. Descarrilamiento del tren blindado. Batalla decisiva.",
+      "region": "Central",
+      "type": "batalla",
+      "media": { "url": "", "caption": "Tren blindado descarrilado" }
+    },
+    {
+      "start_date": "1959-01-01",
+      "display_date": "1 de enero de 1959",
+      "title": "Triunfo de la Revolución",
+      "description": "Fulgencio Batista huye de Cuba. Las columnas rebeldes ocupan Santiago y La Habana.",
+      "region": "Nacional",
+      "type": "evento",
+      "media": { "url": "", "caption": "Fidel en Santiago de Cuba" }
+    },
+    {
+      "start_date": "1959-01-08",
+      "display_date": "8 de enero de 1959",
+      "title": "Caravana de la Libertad",
+      "description": "Fidel Castro llega a La Habana tras recorrer Cuba en una caravana triunfal.",
+      "region": "Nacional",
+      "type": "evento",
+      "media": { "url": "", "caption": "Entrada de Fidel a La Habana" }
+    },
+    {
+      "start_date": "1959-02-16",
+      "display_date": "16 de febrero de 1959",
+      "title": "Fidel Castro asume como Primer Ministro",
+      "description": "Fidel Castro jura como Primer Ministro del gobierno revolucionario.",
+      "region": "Occidental",
+      "type": "evento",
+      "media": { "url": "", "caption": "Fidel como Primer Ministro" }
+    },
+    {
+      "start_date": "1959-05-17",
+      "display_date": "17 de mayo de 1959",
+      "title": "Primera Ley de Reforma Agraria",
+      "description": "Firmada en La Plata, Sierra Maestra. Limita latifundios a 402 hectáreas.",
+      "region": "Nacional",
+      "type": "ley",
+      "media": { "url": "", "caption": "Firma de la Reforma Agraria" }
+    },
+    {
+      "start_date": "1959-10-21",
+      "display_date": "21 de octubre de 1959",
+      "title": "Constitución del INRA",
+      "description": "Instituto Nacional de Reforma Agraria para implementar la redistribución de tierras.",
+      "region": "Occidental",
+      "type": "organización",
+      "media": { "url": "", "caption": "Logo del INRA" }
+    },
+    {
+      "start_date": "1960-10-13",
+      "display_date": "13 de octubre de 1960",
+      "title": "Nacionalizaciones",
+      "description": "Nacionalización de empresas estadounidenses en Cuba como respuesta a sanciones.",
+      "region": "Nacional",
+      "type": "ley",
+      "media": { "url": "", "caption": "Fábricas nacionalizadas" }
+    },
+    {
+      "start_date": "1961-01-01",
+      "display_date": "1 de enero de 1961",
+      "title": "Campaña Nacional de Alfabetización",
+      "description": "Movilización de 250,000 alfabetizadores. Cuba se declara territorio libre de analfabetismo.",
+      "region": "Nacional",
+      "type": "campaña",
+      "media": { "url": "", "caption": "Alfabetizadores en el campo" }
+    },
+    {
+      "start_date": "1961-04-15",
+      "display_date": "15 de abril de 1961",
+      "title": "Bombardeo a aeropuertos",
+      "description": "Bombardeo previo a la invasión: aeropuertos de La Habana, Santiago y San Antonio.",
+      "region": "Nacional",
+      "type": "ataque",
+      "media": { "url": "", "caption": "Aeropuerto bombardeado" }
+    },
+    {
+      "start_date": "1961-04-16",
+      "display_date": "16 de abril de 1961",
+      "title": "Carácter socialista de la Revolución",
+      "description": "Fidel proclama el carácter socialista en el entierro de las víctimas del bombardeo.",
+      "region": "Occidental",
+      "type": "declaración",
+      "media": { "url": "", "caption": "Fidel en el sepelio" }
+    },
+    {
+      "start_date": "1961-04-17",
+      "display_date": "17 de abril de 1961",
+      "title": "Invasión de Bahía de Cochinos",
+      "description": "Desembarco de la Brigada 2506 en Playa Girón. Derrotada en menos de 72 horas.",
+      "region": "Central",
+      "type": "batalla",
+      "media": { "url": "", "caption": "Playa Girón" }
+    },
+    {
+      "start_date": "1961-09-28",
+      "display_date": "28 de septiembre de 1961",
+      "title": "Creación de los CDR",
+      "description": "Comités de Defensa de la Revolución: organización vecinal de vigilancia y movilización.",
+      "region": "Nacional",
+      "type": "organización",
+      "media": { "url": "", "caption": "CDR en un barrio habanero" }
+    },
+    {
+      "start_date": "1962-02-07",
+      "display_date": "7 de febrero de 1962",
+      "title": "Embargo de EE.UU.",
+      "description": "Kennedy decreta embargo comercial total contra Cuba. Inicia el bloqueo que dura hasta hoy.",
+      "region": "Nacional",
+      "type": "sanción",
+      "media": { "url": "", "caption": "Decreto del embargo" }
+    },
+    {
+      "start_date": "1962-10-16",
+      "display_date": "16 de octubre de 1962",
+      "title": "Crisis de los Misiles",
+      "description": "Descubrimiento de misiles soviéticos en Cuba. EE.UU. impone bloqueo naval. 13 días de máxima tensión.",
+      "region": "Nacional",
+      "type": "crisis",
+      "media": { "url": "", "caption": "Mapa de la crisis misilística" }
+    },
+    {
+      "start_date": "1962-10-28",
+      "display_date": "28 de octubre de 1962",
+      "title": "Fin de la Crisis de los Misiles",
+      "description": "Acuerdo EE.UU.-URSS: retirada de misiles a cambio de no invasión a Cuba.",
+      "region": "Nacional",
+      "type": "crisis",
+      "media": { "url": "", "caption": "Noticia del acuerdo" }
+    },
+    {
+      "start_date": "1963-10-03",
+      "display_date": "3 de octubre de 1963",
+      "title": "Segunda Ley de Reforma Agraria",
+      "description": "Expropiación de fincas mayores de 67 hectáreas. Se consolida el sector estatal agrícola.",
+      "region": "Nacional",
+      "type": "ley",
+      "media": { "url": "", "caption": "Tierra expropiada" }
+    },
+    {
+      "start_date": "1965-10-03",
+      "display_date": "3 de octubre de 1965",
+      "title": "Creación del Partido Comunista de Cuba",
+      "description": "Fusión del M-26-7, PSP y Directorio Revolucionario en el Partido Comunista de Cuba.",
+      "region": "Occidental",
+      "type": "organización",
+      "media": { "url": "", "caption": "I Congreso del PCC" }
+    },
+    {
+      "start_date": "1967-10-09",
+      "display_date": "9 de octubre de 1967",
+      "title": "Muerte del Che Guevara",
+      "description": "Ernesto Che Guevara es ejecutado en Bolivia un día después de su captura.",
+      "region": "Internacional",
+      "type": "evento",
+      "media": { "url": "", "caption": "Che Guevara" }
+    }
+  ]
+}

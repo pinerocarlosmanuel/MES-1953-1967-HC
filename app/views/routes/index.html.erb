@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="page-heading">Rutas Históricas</h1>
+  <%= link_to "Nueva ruta", new_route_path, class: "btn btn-cuban-primary" if can? :create, Route %>
+</div>
+
+<div class="filter-card">
+  <%= search_form_for @q, class: "row g-3" do |f| %>
+    <div class="col-md-6">
+      <%= f.search_field :name_or_description_cont, class: "form-control", placeholder: "Buscar ruta..." %>
+    </div>
+    <div class="col-md-3">
+      <%= f.select :region_eq, Route::REGIONS, { include_blank: "Todas las regiones" }, class: "form-select" %>
+    </div>
+    <div class="col-md-3">
+      <%= f.submit "Filtrar", class: "btn btn-cuban-primary w-100" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="row g-4">
+  <% @routes.each do |route| %>
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-tool h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to route.name, route %></h5>
+          <p class="text-muted small mb-2"><span class="badge bg-secondary"><%= route.region %></span> <%= pluralize(route.route_points.count, "punto") %></p>
+          <p class="card-text"><%= truncate(route.description, length: 120) %></p>
+          <p class="text-muted small mb-0">Creado por: <%= route.user.display_name %></p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= paginate @routes %>

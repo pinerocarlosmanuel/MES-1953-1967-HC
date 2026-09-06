@@ -1,0 +1,52 @@
+<h1 class="page-heading">Administración de Usuarios</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-2"><div class="card text-center"><div class="card-body"><h2><%= @stats[:total] %></h2><div class="text-muted">Usuarios</div></div></div></div>
+  <div class="col-md-2"><div class="card text-center"><div class="card-body"><h2><%= @stats[:students] %></h2><div class="text-muted">Estudiantes</div></div></div></div>
+  <div class="col-md-2"><div class="card text-center"><div class="card-body"><h2><%= @stats[:teachers] %></h2><div class="text-muted">Profesores</div></div></div></div>
+  <div class="col-md-2"><div class="card text-center"><div class="card-body"><h2><%= @stats[:admins] %></h2><div class="text-muted">Admins</div></div></div></div>
+  <div class="col-md-2"><div class="card text-center"><div class="card-body"><h2><%= @stats[:events] %></h2><div class="text-muted">Eventos</div></div></div></div>
+  <div class="col-md-2"><div class="card text-center"><div class="card-body"><h2><%= @stats[:concept_maps] %></h2><div class="text-muted">Mapas</div></div></div></div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+  <%= link_to "+ Nuevo usuario", new_admin_user_path, class: "btn btn-cuban-primary" %>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Eventos</th>
+        <th>Rutas</th>
+        <th>Mapas</th>
+        <th class="text-end">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.display_name %></td>
+          <td><%= user.email %></td>
+          <td>
+            <span class="badge <%= { "student" => "bg-primary", "teacher" => "bg-success", "admin" => "bg-danger" }[user.role] %>">
+              <%= user.role %>
+            </span>
+          </td>
+          <td><%= user.events.count %></td>
+          <td><%= user.routes.count %></td>
+          <td><%= user.concept_maps.count %></td>
+          <td class="text-end">
+            <%= link_to "Editar", edit_admin_user_path(user), class: "btn btn-sm btn-outline-primary" %>
+            <%= button_to "Eliminar", admin_user_path(user), method: :delete, class: "btn btn-sm btn-outline-danger",
+                          data: { turbo_confirm: "¿Eliminar a #{user.display_name}?" }, form_class: "d-inline" if user != current_user %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<%= paginate @users %>

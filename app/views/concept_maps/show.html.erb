@@ -1,0 +1,51 @@
+<div class="mb-4">
+  <%= link_to "&larr; Volver a mapas conceptuales".html_safe, concept_maps_path, class: "text-decoration-none" %>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h1><%= @concept_map.title %></h1>
+    <p class="text-muted small">Creado por: <%= @concept_map.user.display_name %></p>
+  </div>
+</div>
+
+<div id="concept-map" class="concept-map-box"></div>
+
+<link rel="stylesheet" href="/vendor/cyto/context-maps.css" data-turbo-eval="false">
+<script src="/vendor/cytoscape.min.js" data-turbo-eval="false"></script>
+<script>
+  (function () {
+    var init = function () {
+      var container = document.getElementById('concept-map');
+      if (!container || container.dataset.ready === "1") return;
+      if (typeof cytoscape === "undefined") { setTimeout(init, 200); return; }
+      container.dataset.ready = "1";
+      var rawNodes = <%= raw (@concept_map.nodes || []).to_json %>;
+      var rawEdges = <%== raw (@concept_map.edges || []).to_json %>;
+      var nodes = rawNodes.map(function(n) { return { data: n }; });
+      var edges = rawEdges.map(function(e) { return { data: e }; });
+      var cy = cytoscape({
+        container: container,
+        elements: { nodes: nodes, edges: edges },
+        style: [
+          { selector: 'node', style: { 'label': 'data(label)', 'background-color': '#0033A0', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center', 'width': 100, 'height': 40, 'text-wrap': 'wrap', 'text-max-width': '90px', 'font-size': '11px' } },
+          { selector: 'edge', style: { 'width': 2, 'line-color': '#E01B24', 'target-arrow-color': '#E01B24', 'target-arrow-shape': 'triangle', 'label': 'data(label)', 'font-size': '11px', 'text-rotation': 'autorotate' } },
+          { selector: 'node[type="persona"]', style: { 'background-color': '#E01B24' } },
+          { selector: 'node[type="lugar"]', style: { 'background-color': '#28a745' } },
+          { selector: 'node[type="evento"]', style: { 'background-color': '#0033A0' } },
+          { selector: 'node[type="organizacion"]', style: { 'background-color': '#6f42c1' } },
+          { selector: 'node[type="concepto"]', style: { 'background-color': '#fd7e14' } }
+        ],
+        layout: { name: 'cose', animate: true, padding: 50, nodeRepulsion: function(){ return 8000; }, idealEdgeLength: function(){ return 120; } }
+      });
+      cy.on('tap', 'node', function(evt) { alert(evt.target.data('label')); });
+    };
+    document.addEventListener("turbo:load", init);
+    if (document.readyState !== "loading") init();
+  })();
+</script>
+
+<div class="mt-3">
+  <%= link_to "Editar", edit_concept_map_path(@concept_map), class: "btn btn-cuban-primary" if can? :edit, @concept_map %>
+  <%= button_to "Eliminar", @concept_map, method: :delete, class: "btn btn-cuban-danger", data: { confirm: "¿Estás seguro?" } if can? :destroy, @concept_map %>
+</div>

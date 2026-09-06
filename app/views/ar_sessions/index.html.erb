@@ -1,0 +1,51 @@
+<h1 class="page-heading">
+  <span class="icon-xl">&#128125;</span> Realidad Aumentada
+</h1>
+<p class="lead">Experiencias RA disponibles en la plataforma. Usa la cámara del móvil para explorar los lugares históricos.</p>
+
+<div class="alert alert-info">
+  <strong>&#128161; ¿Cómo funciona?</strong> Imprime los marcadores desde la
+  <%= link_to "página de marcadores", markers_print_ar_sessions_path %> y apunta la cámara del móvil hacia ellos.
+  También puedes usar la modalidad GPS para recorridos al aire libre.
+</div>
+
+<h3 class="mb-3">Rutas con contenido RA</h3>
+<div class="row g-4 mb-5">
+  <% if @ar_routes.any? %>
+    <% @ar_routes.each do |route| %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tool h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title"><%= link_to route.name, ar_session_path(route) %></h5>
+            <p class="text-muted small"><span class="badge bg-secondary"><%= route.region %></span> <%= pluralize(route.route_points.count { |p| p.ar_content.present? }, "punto RA") %></p>
+            <p class="card-text flex-grow-1"><%= truncate(route.description, length: 100) %></p>
+            <div class="d-grid gap-2">
+              <%= link_to "Ver con marcadores", ar_session_path(route), class: "btn btn-cuban-primary btn-sm" %>
+              <%= link_to "Modo GPS", gps_ar_session_path(route), class: "btn btn-outline-primary btn-sm" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="col-12">
+      <div class="alert alert-warning">
+        No hay rutas con contenido RA. Un docente debe asignar marcadores a los puntos de una ruta.
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<h3 class="mb-3">Otras rutas</h3>
+<div class="row g-4">
+  <% @routes_without_ar.each do |route| %>
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h6 class="card-title"><%= link_to route.name, route %></h6>
+          <p class="text-muted small mb-0"><%= pluralize(route.route_points.count, "punto") %> &mdash; sin contenido RA aún</p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

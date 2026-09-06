@@ -1,0 +1,90 @@
+<%= form_with(model: resource, class: "res-form") do |f| %>
+  <% if resource.errors.any? %>
+    <div class="res-errors">
+      <h6><i class="bi bi-exclamation-triangle"></i> <%= pluralize(resource.errors.count, "error") %> al guardar:</h6>
+      <ul>
+        <% resource.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="res-form-group">
+    <%= f.label :name, "Nombre del recurso", class: "res-label" %>
+    <%= f.text_field :name, class: "res-input", placeholder: "Ej: Libro de Historia de Cuba", required: true %>
+  </div>
+
+  <div class="res-form-group">
+    <%= f.label :description, "Descripción", class: "res-label" %>
+    <%= f.text_area :description, class: "res-input res-textarea", rows: 3, placeholder: "Describe brevemente el contenido…" %>
+  </div>
+
+  <div class="res-form-row">
+    <div class="res-form-group">
+      <%= f.label :category, "Categoría", class: "res-label" %>
+      <%= f.select :category, Resource::CATEGORIES.map { |c| [c, c] }, { include_blank: "Auto-detectar" }, class: "res-input res-select" %>
+    </div>
+  </div>
+
+  <div class="res-form-group">
+    <%= f.label :file, "Archivo", class: "res-label" %>
+    <div class="res-upload" id="upload-zone">
+      <i class="bi bi-cloud-arrow-up"></i>
+      <p>Arrastra un archivo aquí o <strong>haz clic para seleccionar</strong></p>
+      <span class="res-upload-hint">Imágenes, videos, audio, documentos, presentaciones…</span>
+      <%= f.file_field :file, class: "res-file-input", id: "file-input", direct_upload: true %>
+    </div>
+    <div class="res-file-preview" id="file-preview" style="display:none">
+      <i class="bi bi-file-earmark" id="preview-icon"></i>
+      <span id="preview-name"></span>
+      <span id="preview-size"></span>
+      <button type="button" class="btn res-btn-icon res-btn-danger" id="preview-remove"><i class="bi bi-x"></i></button>
+    </div>
+  </div>
+
+  <% if resource.file.attached? %>
+    <div class="res-current-file">
+      <i class="bi bi-paperclip"></i> Archivo actual: <%= resource.file.filename %> (<%= resource.human_file_size %>)
+    </div>
+  <% end %>
+
+  <div class="res-form-actions">
+    <%= f.submit class: "btn res-btn-primary" %>
+    <%= link_to "Cancelar", resources_path, class: "btn res-btn-secondary" %>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var zone = document.getElementById("upload-zone");
+    var input = document.getElementById("file-input");
+    var preview = document.getElementById("file-preview");
+    var pIcon = document.getElementById("preview-icon");
+    var pName = document.getElementById("preview-name");
+    var pSize = document.getElementById("preview-size");
+    var pRemove = document.getElementById("preview-remove");
+
+    if (!zone || !input) return;
+
+    zone.addEventListener("click", function() { input.click(); });
+    zone.addEventListener("dragover", function(e) { e.preventDefault(); zone.classList.add("dragover"); });
+    zone.addEventListener("dragleave", function() { zone.classList.remove("dragover"); });
+    zone.addEventListener("drop", function(e) {
+      e.preventDefault(); zone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; showPreview(e.dataTransfer.files[0]); }
+    });
+    input.addEventListener("change", function() { if (input.files.length) showPreview(input.files[0]); });
+    pRemove.addEventListener("click", function() { input.value = ""; preview.style.display = "none"; zone.style.display = ""; });
+
+    function showPreview(f) {
+      pName.textContent = f.name;
+      pSize.textContent = formatSize(f.size);
+      zone.style.display = "none";
+      preview.style.display = "flex";
+    }
+    function formatSize(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b/1024).toFixed(1) + " KB";
+      return (b/1048576).toFixed(1) + " MB";
+    }
+  });
+</script>

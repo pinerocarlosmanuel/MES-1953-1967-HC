@@ -1,0 +1,97 @@
+<% content_for(:title) { @resource.name } %>
+
+<div class="res-show-wrap">
+  <div class="res-show-nav">
+    <%= link_to resources_path, class: "res-back" do %><i class="bi bi-arrow-left"></i> Volver a recursos<% end %>
+    <div class="res-show-actions">
+      <%= link_to edit_resource_path(@resource), class: "btn res-btn-secondary" do %><i class="bi bi-pencil"></i> Editar<% end %>
+      <%= button_to @resource, method: :delete, class: "btn res-btn-danger-outline", data: { turbo_confirm: "¿Eliminar este recurso?" } do %><i class="bi bi-trash"></i> Eliminar<% end %>
+    </div>
+  </div>
+
+  <div class="res-show-card">
+    <div class="res-show-header">
+      <div class="res-show-icon">
+        <i class="bi <%= @resource.file_icon %>"></i>
+      </div>
+      <div>
+        <h1 class="res-show-title"><%= @resource.name %></h1>
+        <div class="res-show-meta">
+          <span class="res-badge"><%= @resource.file_category %></span>
+          <% if @resource.file.attached? %>
+            <span><i class="bi bi-file-earmark"></i> <%= @resource.file.filename %></span>
+            <span><i class="bi bi-hdd"></i> <%= @resource.human_file_size %></span>
+          <% end %>
+          <% if @resource.resourceable %>
+            <span><i class="bi bi-link-45deg"></i> <%= @resource.resourceable_type %></span>
+          <% end %>
+          <span><i class="bi bi-calendar"></i> <%= l @resource.created_at, format: :long %></span>
+        </div>
+      </div>
+    </div>
+
+    <% if @resource.description.present? %>
+      <div class="res-show-desc">
+        <p><%= @resource.description %></p>
+      </div>
+    <% end %>
+
+    <% if @resource.file.attached? %>
+      <div class="res-show-file">
+        <% ext = @resource.file.filename.extension.to_s.downcase %>
+
+        <% if %w[jpg jpeg png gif bmp svg webp ico].include?(ext) %>
+          <%= image_tag @resource.file, class: "res-preview-img", alt: @resource.name %>
+
+        <% elsif %w[mp4 webm ogg mov].include?(ext) %>
+          <video controls class="res-preview-video">
+            <source src="<%= url_for(@resource.file) %>" type="<%= @resource.file.content_type %>">
+          </video>
+
+        <% elsif %w[mp3 wav ogg oga flac aac m4a opus].include?(ext) %>
+          <div class="res-preview-audio">
+            <i class="bi bi-file-earmark-music"></i>
+            <audio controls>
+              <source src="<%= url_for(@resource.file) %>" type="<%= @resource.file.content_type %>">
+            </audio>
+          </div>
+
+        <% elsif ext == "pdf" %>
+          <div class="res-preview-pdf">
+            <iframe src="<%= url_for(@resource.file) %>" frameborder="0"></iframe>
+          </div>
+
+        <% elsif %w[doc docx odt txt md rtf].include?(ext) %>
+          <div class="res-preview-doc">
+            <i class="bi bi-file-earmark-word"></i>
+            <p>Documento de texto</p>
+          </div>
+
+        <% elsif %w[ppt pptx odp key].include?(ext) %>
+          <div class="res-preview-doc">
+            <i class="bi bi-file-earmark-slides"></i>
+            <p>Presentación</p>
+          </div>
+
+        <% elsif %w[xls xlsx csv ods].include?(ext) %>
+          <div class="res-preview-doc">
+            <i class="bi bi-file-earmark-excel"></i>
+            <p>Hoja de cálculo</p>
+          </div>
+
+        <% else %>
+          <div class="res-preview-doc">
+            <i class="bi bi-file-earmark"></i>
+            <p>Archivo adjunto</p>
+          </div>
+        <% end %>
+
+        <div class="res-show-download">
+          <%= link_to url_for(@resource.file), class: "btn res-btn-primary", download: @resource.file.filename do %>
+            <i class="bi bi-download"></i> Descargar <%= @resource.file.filename %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

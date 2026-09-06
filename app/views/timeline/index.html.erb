@@ -1,0 +1,70 @@
+<% content_for :title, "Línea de Tiempo 1953-1967" %>
+
+<h1 class="page-heading is-centered">Línea de Tiempo 1953-1967</h1>
+
+<div class="card p-2 mb-3">
+  <%= form_with url: timeline_path, method: :get, class: "timeline-filters d-flex flex-wrap gap-2 align-items-end" do |f| %>
+    <div class="d-flex flex-column gap-1">
+      <%= f.label :region, "Región", class: "form-label small mb-0 text-muted" %>
+      <%= f.select :region, Event::REGIONS, { include_blank: "Todas" }, class: "form-select form-select-sm", selected: @region %>
+    </div>
+    <div class="d-flex flex-column gap-1">
+      <%= f.label :type, "Tipo", class: "form-label small mb-0 text-muted" %>
+      <%= f.select :type, Event::TYPES.map { |t| [t.humanize, t] }, { include_blank: "Todos" }, class: "form-select form-select-sm", selected: @type %>
+    </div>
+    <div class="d-flex flex-column gap-1">
+      <%= f.label :year, "Año", class: "form-label small mb-0 text-muted" %>
+      <%= f.select :year, @years, { include_blank: "Todos" }, class: "form-select form-select-sm", selected: @year %>
+    </div>
+    <div class="d-flex gap-2">
+      <%= f.submit "Filtrar", class: "btn btn-cuban-primary btn-sm" %>
+      <%= link_to "Limpiar", timeline_path, class: "btn btn-outline-secondary btn-sm" %>
+    </div>
+  <% end %>
+</div>
+
+<p class="text-muted"><%= @events.count %> eventos &mdash; haz clic en un evento para ver su detalle</p>
+
+<div id="timeline" class="card p-2 mb-4 timeline-box"></div>
+
+<script type="application/json" id="timeline-data"><%= raw @timeline_json %></script>
+<script type="application/json" id="timeline-groups"><%= raw @groups_json %></script>
+<link rel="stylesheet" href="/vendor/vis-timeline.css">
+<script src="/vendor/vis-timeline.js"></script>
+
+<script>
+  (function () {
+    function initTimeline() {
+      var container = document.getElementById('timeline');
+      if (!container) return;
+      if (typeof vis === 'undefined') { setTimeout(initTimeline, 150); return; }
+      if (container.dataset.ready === "1") return;
+      container.dataset.ready = "1";
+
+      var items = new vis.DataSet(JSON.parse(document.getElementById('timeline-data').textContent));
+      var groups = new vis.DataSet(JSON.parse(document.getElementById('timeline-groups').textContent));
+
+      var timeline = new vis.Timeline(container, items, groups, {
+        start: new Date(1953, 0, 1),
+        end: new Date(1968, 0, 1),
+        min: new Date(1953, 0, 1),
+        max: new Date(1968, 0, 1),
+        height: '100%',
+        groupOrder: 'content',
+        stack: true,
+        zoomable: true,
+        moveable: true,
+        format: { minorLabels: { year: 'YYYY' } }
+      });
+
+      timeline.on('click', function (props) {
+        if (props.item) {
+          window.location.href = '/events/' + props.item;
+        }
+      });
+    }
+
+    document.addEventListener('turbo:load', initTimeline);
+    if (document.readyState !== 'loading') initTimeline();
+  })();
+</script>

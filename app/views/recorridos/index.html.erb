@@ -1,0 +1,147 @@
+<% content_for(:title) { "Cine Histórico Inmersivo" } %>
+<div class="hub-wrap">
+  <div id="hub-header">
+    <div class="d-flex justify-content-between align-items-center px-4 py-3">
+      <h1 class="h4 text-white mb-0">Cine Histórico Inmersivo</h1>
+      <div>
+        <% if user_signed_in? %>
+          <span class="text-white-50 me-3"><%= current_user.display_name %></span>
+          <%= link_to "Progreso", gamification_path, class: "btn btn-sm btn-outline-light me-2" %>
+          <%= link_to "Salir", root_path, class: "btn btn-sm btn-outline-light" %>
+        <% else %>
+          <%= link_to "Iniciar sesión", new_user_session_path, class: "btn btn-sm btn-outline-light me-2" %>
+          <%= link_to "Volver", root_path, class: "btn btn-sm btn-outline-light" %>
+        <% end %>
+      </div>
+    </div>
+    <div class="px-4 pb-3 text-white-50" id="hub-intro">
+      Recorre Cuba en el mapa y vive en primera persona los sucesos de 1953 a 1967.
+      <span class="text-warning">Haz clic en un punto numerado</span> para entrar al cine de ese hecho,
+      o usa <span class="text-warning">Reproducir recorrido completo</span>.
+      <span class="badge bg-dark ms-2">🖱 Arrastra para mover el mapa · Rueda para acercar</span>
+    </div>
+  </div>
+
+  <div id="map-canvas" style="height:100vh;width:100%;background:#0a3a66;"></div>
+
+  <div id="hub-search" class="hub-search">
+    <input id="search-input" type="search" class="form-control form-control-lg"
+           placeholder="Busca un hecho: Moncada, Girón, Caravana, Che…"
+           autocomplete="off" aria-label="Buscar hecho histórico">
+    <div id="search-results" class="search-results d-none"></div>
+    <div id="search-hint" class="search-hint d-none">Pulsa <kbd>Enter</kbd> para ir al cine del hecho.</div>
+  </div>
+
+  <div id="scene-list" class="scene-list">
+    <div class="scene-list-header">
+      <h2 class="h6 text-white mb-0">Hechos históricos 1953-1967</h2>
+      <p class="small text-white-50 mb-0"><%= @routes.flat_map(&:scenes).count %> hechos numerados en el mapa y en esta leyenda</p>
+    </div>
+    <% @routes.each do |route| %>
+      <div class="scene-list-section" data-route="<%= route.id %>">
+        <div class="scene-list-route">
+          <h2 class="h6 text-white mb-1"><%= route.name %></h2>
+          <p class="small text-white-50 mb-3"><%= route.description %></p>
+          <div class="mb-3">
+            <button class="btn btn-warning btn-sm play-all" data-route="<%= route.id %>">▶ Reproducir recorrido completo</button>
+          </div>
+        </div>
+        <div class="scene-list-items">
+          <% route.scenes.sort_by(&:position).each do |scene| %>
+            <button type="button"
+                    class="scene-list-item"
+                    data-scene-id="<%= scene.id %>"
+                    data-route="<%= route.id %>"
+                    data-lat="<%= scene.latitude %>"
+                    data-lng="<%= scene.longitude %>"
+                    data-title="<%= scene.title %>"
+                    data-date="<%= l(scene.event_date, format: :long) %>"
+                    data-chapter="<%= scene.chapter %>"
+                    data-position="<%= scene.position %>">
+              <span class="scene-list-num"><%= scene.position %></span>
+              <span class="scene-list-chapter"><%= scene.chapter %></span>
+              <span class="scene-list-title"><%= scene.title %></span>
+            </button>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div id="tooltip" class="map-tooltip d-none">
+    <div class="map-tooltip-title"></div>
+    <div class="map-tooltip-date"></div>
+    <div class="map-tooltip-cta text-warning mt-1">Clic para reproducir</div>
+  </div>
+</div>
+
+<script>
+  window.RECORRIDOS_SCENES = <%= @routes.flat_map(&:scenes).map { |s|
+    {
+      id: s.id, route_id: s.route_id, position: s.position, chapter: s.chapter,
+      title: s.title, lat: s.latitude, lng: s.longitude,
+      date: l(s.event_date, format: :long), region: s.region,
+      color: s.region == "Internacional" ? "#a5d6a7" : (s.chapter.start_with?("5") ? "#ffd54f" : "#4fc3f7")
+    }
+  }.to_json.html_safe %>;
+</script>
+
+<link rel="stylesheet" href="/vendor/leaflet.css" />
+<script src="/vendor/leaflet.js"></script>
+<script>
+(function () {
+  const scenes = window.RECORRIDOS_SCENES || [];
+  const map = L.map("map-canvas", { zoomControl: true, attributionControl: false }).setView([21.5, -79.5], 7);
+
+  // Isla de Cuba desde GeoJSON (sin tiles externos -> funciona offline)
+  fetch("/data/cuba.geojson").then(r => r.json()).then(geo => {
+    L.geoJSON(geo, {
+      style: { color: "#163e2c", weight: 1, fillColor: "#1f6b46", fillOpacity: 0.95 }
+    }).addTo(map);
+  }).catch(() => {});
+
+  const tooltip = document.getElementById("tooltip");
+  const markers = [];
+  scenes.forEach(s => {
+    const icon = L.divIcon({
+      className: "map-pin",
+      html: '<div class="map-num" style="background:' + s.color + '">' + s.position + '</div>',
+      iconSize: [26, 26], iconAnchor: [13, 13]
+    });
+    const m = L.marker([s.lat, s.lng], { icon }).addTo(map);
+    m.bindTooltip('<b>' + s.position + '. ' + s.title + '</b><br>' + s.date, { direction: "top", opacity: 0.95 });
+    m.on("click", () => { location.href = "/recorridos/" + s.route_id + "?scene=" + s.id; });
+    m.on("mouseover", e => { if (tooltip) { tooltip.querySelector(".map-tooltip-title").textContent = s.title; tooltip.querySelector(".map-tooltip-date").textContent = s.date; tooltip.classList.remove("d-none"); } });
+    m.on("mouseout", () => { if (tooltip) tooltip.classList.add("d-none"); });
+    markers.push(m);
+  });
+
+  // Leyenda de la lista -> ir al cine
+  document.querySelectorAll(".scene-list-item").forEach(el => {
+    el.onclick = () => { location.href = "/recorridos/" + el.dataset.route + "?scene=" + el.dataset.sceneId; };
+  });
+  document.querySelectorAll(".play-all").forEach(btn => {
+    btn.onclick = () => {
+      const first = scenes.find(s => String(s.route_id) === String(btn.dataset.route));
+      if (first) location.href = "/recorridos/" + first.route_id + "?autostart=1";
+    };
+  });
+
+  // Búsqueda
+  const input = document.getElementById("search-input");
+  const results = document.getElementById("search-results");
+  const hint = document.getElementById("search-hint");
+  function doSearch() {
+    const q = (input.value || "").trim().toLowerCase();
+    if (!q) { results.classList.add("d-none"); hint.classList.add("d-none"); results.innerHTML = ""; return; }
+    const matches = scenes.filter(s => (s.title + " " + s.date).toLowerCase().includes(q)).slice(0, 8);
+    results.innerHTML = matches.map(s => '<button type="button" class="search-result" data-id="' + s.id + '" data-route="' + s.route_id + '">' + s.position + '. ' + s.title + '</button>').join("") || '<div class="search-empty">Sin resultados</div>';
+    results.classList.remove("d-none"); hint.classList.remove("d-none");
+    results.querySelectorAll(".search-result").forEach(b => { b.onclick = () => { location.href = "/recorridos/" + b.dataset.route + "?scene=" + b.dataset.id; }; });
+  }
+  if (input) {
+    input.addEventListener("input", doSearch);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { const f = results.querySelector(".search-result"); if (f) location.href = "/recorridos/" + f.dataset.route + "?scene=" + f.dataset.id; } });
+  }
+})();
+</script>

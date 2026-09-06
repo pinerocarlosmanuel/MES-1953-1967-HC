@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title><%= content_for(:title) || "Rutas Históricas de Cuba 1953-1967" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/mes_logo.jpeg" type="image/jpeg">
+    <link href="/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+    <% active = controller_path
+section_map = {
+          "home" => "Inicio", "recorridos" => "Cine Histórico", "events" => "Eventos",
+          "timeline" => "Línea de Tiempo", "routes" => "Rutas", "concept_maps" => "Mapas Conceptuales",
+          "gamification" => "Progreso", "resources" => "Recursos",
+         "admin/users" => "Administración"
+       }
+       section_label = section_map[active] || "Rutas Históricas" %>
+  <body class="<%= (active == 'home' && action_name == 'index') ? 'home-page' : '' %>">
+
+    <header class="app-banner">
+      <div class="app-banner__bar">
+        <div class="container-fluid px-3">
+          <div class="app-banner__row">
+            <%= link_to root_path, class: "app-brand", "aria-label": "Inicio #{section_label}" do %>
+              <%= render "shared/logo", label: section_label %>
+            <% end %>
+
+            <div class="app-banner__tools">
+              <%= form_with url: search_path, method: :get, class: "app-search", data: { turbo_frame: "search-results" } do |f| %>
+                <%= f.search_field :q, value: params[:q], placeholder: "Buscar…", class: "form-control form-search", aria_label: "Buscar" %>
+                <%= f.submit "Buscar", class: "btn btn-outline-light btn-buscar" %>
+              <% end %>
+
+              <% if user_signed_in? %>
+                <div class="dropdown">
+                  <a class="nav-link dropdown-toggle app-account" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <%= current_user.display_name %>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><%= link_to "Editar perfil", edit_user_registration_path, class: "dropdown-item" %></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><%= button_to "Cerrar sesión", destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
+                  </ul>
+                </div>
+              <% else %>
+                <%= link_to "Iniciar sesión", new_user_session_path, class: "nav-link app-account-link" %>
+                <%= link_to "Registrarse", new_user_registration_path, class: "btn btn-light btn-sm" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="app-mainmenu" aria-label="Módulos">
+        <div class="container-fluid px-3">
+          <button class="app-mainmenu__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainmenuNav" aria-label="Abrir menú de módulos">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse app-mainmenu__collapse" id="mainmenuNav">
+            <ul class="app-mainmenu__list">
+               <li><%= link_to "Inicio", root_path, class: "app-mainmenu__link #{active == 'home' ? 'is-active' : ''}" %></li>
+               <li><%= link_to "Acerca de nosotros", "/acerca", class: "app-mainmenu__link" %></li>
+               <li><%= link_to "Cine Histórico", recorridos_path, class: "app-mainmenu__link #{active == 'recorridos' ? 'is-active' : ''}" %></li>
+              <li><%= link_to "Eventos", events_path, class: "app-mainmenu__link #{active == 'events' ? 'is-active' : ''}" %></li>
+              <li><%= link_to "Línea de Tiempo", timeline_path, class: "app-mainmenu__link #{active == 'timeline' ? 'is-active' : ''}" %></li>
+              <li><%= link_to "Rutas", routes_path, class: "app-mainmenu__link #{active == 'routes' ? 'is-active' : ''}" %></li>
+              <li><%= link_to "Mapas Conceptuales", concept_maps_path, class: "app-mainmenu__link #{active == 'concept_maps' ? 'is-active' : ''}" %></li>
+              <li><%= link_to "Progreso", gamification_path, class: "app-mainmenu__link #{active == 'gamification' ? 'is-active' : ''}" %></li>
+              <li><%= link_to "Recursos", resources_path, class: "app-mainmenu__link #{active == 'resources' ? 'is-active' : ''}" %></li>
+              <!-- <li><%= link_to "Realidad Aumentada", ar_sessions_path, class: "app-mainmenu__link #{active == 'ar_sessions' ? 'is-active' : ''}" %></li> -->
+              <% if can? :manage, User %>
+                <li><%= link_to "Administración", admin_users_path, class: "app-mainmenu__link #{active == 'admin/users' ? 'is-active' : ''}" %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="app-layout">
+      <aside class="app-sidenav" aria-label="Menú de módulos">
+        <div class="app-sidenav-pane">
+          <p class="app-sidenav-title">Principal</p>
+          <ul class="app-sidenav-list">
+            <li><%= link_to "Inicio", root_path, class: active == "home" ? "selected" : nil %></li>
+            <li><%= link_to "Acerca de nosotros", "/acerca" %></li>
+            <li><%= link_to "Cine Histórico", recorridos_path, class: active == "recorridos" ? "selected" : nil %></li>
+            <li><%= link_to "Eventos", events_path, class: active == "events" ? "selected" : nil %></li>
+            <li><%= link_to "Línea de Tiempo", timeline_path, class: active == "timeline" ? "selected" : nil %></li>
+          </ul>
+          <p class="app-sidenav-title">Crear y explorar</p>
+          <ul class="app-sidenav-list">
+            <li><%= link_to "Rutas Históricas", routes_path, class: active == "routes" ? "selected" : nil %></li>
+            <li><%= link_to "Mapas Conceptuales", concept_maps_path, class: active == "concept_maps" ? "selected" : nil %></li>
+            <li><%= link_to "Recursos", resources_path, class: active == "resources" ? "selected" : nil %></li>
+          </ul>
+          <p class="app-sidenav-title">Comunidad y juego</p>
+          <ul class="app-sidenav-list">
+            <li><%= link_to "Mi Progreso", gamification_path, class: active == "gamification" ? "selected" : nil %></li>
+            <li><!-- link_to "Realidad Aumentada", ar_sessions_path, class: active == "ar_sessions" ? "selected" : nil --></li>
+          </ul>
+          <% if can? :manage, User %>
+            <p class="app-sidenav-title">Sistema</p>
+            <ul class="app-sidenav-list">
+              <li><%= link_to "Administración", admin_users_path, class: active == "admin/users" ? "selected" : nil %></li>
+            </ul>
+          <% end %>
+        </div>
+      </aside>
+
+      <main class="app-content">
+        <div class="container-fluid px-3">
+          <% if notice %><div class="alert alert-success alert-dismissible fade show"><%= notice %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button></div><% end %>
+          <% if alert %><div class="alert alert-danger alert-dismissible fade show"><%= alert %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button></div><% end %>
+          <div class="app-columns">
+            <div class="app-main">
+              <%= yield %>
+            </div>
+            <aside class="app-sidebar-right" aria-label="Accesos rápidos">
+              <div class="widget-box">
+                <h3 class="widget-title">Explorar</h3>
+                <ul class="widget-links">
+                  <li><%= link_to "Cine Histórico (60 escenas)", recorridos_path %></li>
+                  <li><%= link_to "Eventos del período", events_path %></li>
+                  <li><%= link_to "Línea de Tiempo 1953-67", timeline_path %></li>
+                  <li><%= link_to "Rutas geográficas", routes_path %></li>
+                  <li><%= link_to "Mapas conceptuales", concept_maps_path %></li>
+                </ul>
+              </div>
+              <% if user_signed_in? %>
+                <div class="widget-box">
+                  <h3 class="widget-title">Acciones rápidas</h3>
+                  <ul class="widget-links">
+                    <% if can?(:create, Event) %><li><%= link_to "Nuevo evento", new_event_path %></li><% end %>
+                    <% if can?(:create, Route) %><li><%= link_to "Nueva ruta", new_route_path %></li><% end %>
+                    <% if can?(:create, ConceptMap) %><li><%= link_to "Nuevo mapa conceptual", new_concept_map_path %></li><% end %>
+                    <li><%= link_to "Ver recursos", resources_path %></li>
+                  </ul>
+                </div>
+              <% end %>
+              <div class="widget-box">
+                <h3 class="widget-title">Cine destacado</h3>
+                <ul class="widget-links">
+                  <li><%= link_to "1 · Golpe de Batista (1952)", recorridos_path %></li>
+                  <li><%= link_to "3 · Asalto al Moncada", recorridos_path %></li>
+                  <li><%= link_to "12 · Desembarco del Granma", recorridos_path %></li>
+                  <li><%= link_to "48 · Victoria de Playa Girón", recorridos_path %></li>
+                  <li><%= link_to "60 · Caída del Che (1967)", recorridos_path %></li>
+                </ul>
+              </div>
+              <%= content_for(:sidebar) %>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <div class="container">
+        <div class="footer-brand">
+          <%= link_to root_path, class: "app-brand" do %><%= render "shared/logo" %><% end %>
+          <p class="footer-tagline">Cine inmersivo, mapas y gamificación para enseñar la Revolución Cubana (1953-1967).</p>
+        </div>
+        <div class="footer-widgets">
+          <div class="footer-widget">
+            <h3>Plataforma</h3>
+            <ul>
+              <li><%= link_to "Cine Histórico", recorridos_path %></li>
+              <li><%= link_to "Eventos", events_path %></li>
+              <li><%= link_to "Línea de Tiempo", timeline_path %></li>
+              <li><!-- <%= link_to "Realidad Aumentada", ar_sessions_path %> --></li>
+            </ul>
+          </div>
+          <div class="footer-widget">
+            <h3>Módulos</h3>
+            <ul>
+              <li><%= link_to "Rutas Históricas", routes_path %></li>
+              <li><%= link_to "Mapas Conceptuales", concept_maps_path %></li>
+              <li><%= link_to "Recursos", resources_path %></li>
+              <li><%= link_to "Mi Progreso", gamification_path %></li>
+            </ul>
+          </div>
+          <div class="footer-widget">
+            <h3>Proyecto</h3>
+            <p class="mb-1">Rutas Históricas de Cuba 1953-1967 es un proyecto educativo con cine inmersivo, narración por voz (Piper TTS), mapas 3D y gamificación.</p>
+            <p class="mb-0">Contenido elaborado a partir del libro de Historia de Cuba (10mo grado).</p>
+          </div>
+        </div>
+        <p class="copyright mb-0">&copy; <%= Time.current.year %> Rutas Históricas de Cuba 1953-1967 &mdash; Proyecto Educativo</p>
+      </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba">&#8593;</button>
+
+    <script src="/vendor/bootstrap.bundle.min.js"></script>
+    <script>
+      const btt = document.getElementById("back-to-top");
+      window.addEventListener("scroll", () => { btt.classList.toggle("visible", window.scrollY > 400); }, { passive: true });
+      btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    </script>
+  </body>
+</html>

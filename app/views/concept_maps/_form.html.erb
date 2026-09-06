@@ -1,0 +1,330 @@
+<%= form_with(model: concept_map, id: "concept-map-form") do |f| %>
+  <% if concept_map.errors.any? %>
+    <div class="alert alert-danger">
+      <h6><%= pluralize(concept_map.errors.count, "error") %> al guardar:</h6>
+      <ul class="mb-0"><% concept_map.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :title, "Título del mapa", class: "form-label fw-bold" %>
+    <%= f.text_field :title, class: "form-control", required: true, placeholder: "Ej: La Revolución Cubana" %>
+  </div>
+
+  <!-- Editor visual -->
+  <div class="card mb-3">
+    <div class="card-header d-flex align-items-center gap-2 flex-wrap" style="background:#f0f4ff;">
+      <span class="fw-bold me-2">Herramientas:</span>
+
+      <button type="button" class="btn btn-sm tool-btn" data-shape="rect" data-type="evento"
+        style="background:#0033A0;color:#fff;" title="Agregar evento">
+        <i class="bi bi-square"></i> Evento
+      </button>
+      <button type="button" class="btn btn-sm tool-btn" data-shape="round-rectangle" data-type="concepto"
+        style="background:#fd7e14;color:#fff;" title="Agregar concepto">
+        <i class="bi bi-file-earmark-text"></i> Concepto
+      </button>
+      <button type="button" class="btn btn-sm tool-btn" data-shape="ellipse" data-type="persona"
+        style="background:#E01B24;color:#fff;" title="Agregar persona">
+        <i class="bi bi-person"></i> Persona
+      </button>
+      <button type="button" class="btn btn-sm tool-btn" data-shape="diamond" data-type="lugar"
+        style="background:#28a745;color:#fff;" title="Agregar lugar">
+        <i class="bi bi-geo-alt"></i> Lugar
+      </button>
+      <button type="button" class="btn btn-sm tool-btn" data-shape="hexagon" data-type="organizacion"
+        style="background:#6f42c1;color:#fff;" title="Agregar organización">
+        <i class="bi bi-people"></i> Org
+      </button>
+
+      <div class="vr mx-1"></div>
+
+      <button type="button" class="btn btn-sm btn-outline-primary" id="btn-edge-mode"
+        title="Modo conexión: clic en nodo origen, luego en nodo destino">
+        <i class="bi bi-arrow-left-right"></i> Conectar
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-danger" id="btn-delete"
+        title="Eliminar seleccionado (o tecla Supr)">
+        <i class="bi bi-trash"></i> Eliminar
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fit"
+        title="Ajustar vista">
+        <i class="bi bi-arrows-fullscreen"></i> Ajustar
+      </button>
+    </div>
+
+    <div class="card-body p-0">
+      <div id="concept-map-editor" style="width:100%;height:500px;background:#f8f9fa;"></div>
+      <div id="edge-mode-banner" class="text-center py-1 d-none"
+        style="background:#fff3cd;color:#856404;font-size:0.85rem;">
+        <i class="bi bi-cursor"></i> Modo conexión activo: haz clic en el nodo de origen, luego en el destino.
+        <button type="button" class="btn btn-sm btn-warning ms-2" id="btn-cancel-edge">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="card-footer text-muted small">
+      <strong>Doble clic</strong> en un nodo para editar su texto &middot;
+      <strong>Clic derecho</strong> para cambiar tipo/eliminar &middot;
+      Arrastra los nodos para moverlos
+    </div>
+  </div>
+
+  <!-- Campos ocultos para serializar nodes/edges -->
+  <%= f.hidden_field :nodes, id: "concept-map-nodes" %>
+  <%= f.hidden_field :edges, id: "concept-map-edges" %>
+
+  <div class="d-flex gap-2">
+    <%= f.submit "Guardar mapa", class: "btn btn-cuban-primary", id: "btn-save-map" %>
+    <%= link_to "Cancelar", concept_maps_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
+
+<!-- Scripts -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" data-turbo-eval="false">
+<script src="/vendor/cytoscape.min.js" data-turbo-eval="false"></script>
+<script src="/vendor/cytoscape-edgehandles.js" data-turbo-eval="false"></script>
+
+<script>
+(function() {
+  if (typeof cytoscape === "undefined") { location.reload(); return; }
+
+  /* registrar extensión edgehandles */
+  if (typeof cytoscape("core", "edgehandles") === "undefined") {
+    try { cytoscape.use(cytoscapeEdgehandles); } catch(e) {}
+  }
+
+  var container = document.getElementById("concept-map-editor");
+  var nodesField = document.getElementById("concept-map-nodes");
+  var edgesField = document.getElementById("concept-map-edges");
+  var edgeModeActive = false;
+  var edgeSource = null;
+  var nodeCounter = 0;
+
+  /* cargar datos existentes */
+  var existingNodes = [], existingEdges = [];
+  try { existingNodes = JSON.parse(nodesField.value || "[]"); } catch(e) {}
+  try { existingEdges = JSON.parse(edgesField.value || "[]"); } catch(e) {}
+
+  /* convertir formato plano -> {data:...} para cytoscape */
+  var elements = [];
+  existingNodes.forEach(function(n) {
+    var d = n.data ? n.data : n;
+    elements.push({ data: Object.assign({}, d), classes: "node-type-" + (d.type || "evento") });
+    var numId = parseInt(d.id, 10);
+    if (!isNaN(numId) && numId >= nodeCounter) nodeCounter = numId + 1;
+  });
+  existingEdges.forEach(function(e) {
+    var d = e.data ? e.data : e;
+    elements.push({ data: Object.assign({}, d) });
+  });
+
+  /* crear cytoscape */
+  var cy = cytoscape({
+    container: container,
+    elements: elements,
+    style: [
+      { selector: 'node', style: {
+        'label': 'data(label)',
+        'text-valign': 'center',
+        'text-halign': 'center',
+        'width': 110,
+        'height': 45,
+        'font-size': '11px',
+        'color': '#fff',
+        'text-wrap': 'wrap',
+        'text-max-width': '100px',
+        'border-width': 2,
+        'border-color': 'rgba(0,0,0,0.2)',
+        'background-color': '#0033A0',
+        'shape': 'round-rectangle'
+      }},
+      { selector: 'node[type="evento"]', style: { 'background-color': '#0033A0', 'shape': 'rectangle' } },
+      { selector: 'node[type="concepto"]', style: { 'background-color': '#fd7e14', 'shape': 'round-rectangle' } },
+      { selector: 'node[type="persona"]', style: { 'background-color': '#E01B24', 'shape': 'ellipse' } },
+      { selector: 'node[type="lugar"]', style: { 'background-color': '#28a745', 'shape': 'diamond', 'width': 55, 'height': 55 } },
+      { selector: 'node[type="organizacion"]', style: { 'background-color': '#6f42c1', 'shape': 'hexagon' } },
+      { selector: 'node:selected', style: { 'border-width': 3, 'border-color': '#ffd54f', 'overlay-opacity': 0.15 } },
+      { selector: 'edge', style: {
+        'width': 2,
+        'line-color': '#E01B24',
+        'target-arrow-color': '#E01B24',
+        'target-arrow-shape': 'triangle',
+        'curve-style': 'bezier',
+        'label': 'data(label)',
+        'font-size': '10px',
+        'text-rotation': 'autorotate',
+        'color': '#555'
+      }},
+      { selector: 'edge:selected', style: { 'line-color': '#ffd54f', 'target-arrow-color': '#ffd54f', 'width': 3 } }
+    ],
+    layout: { name: 'cose', animate: true, padding: 50, nodeRepulsion: function(){ return 8000; }, idealEdgeLength: function(){ return 140; } },
+    boxSelectionEnabled: false
+  });
+
+  /* --- Toolbar: agregar nodos --- */
+  document.querySelectorAll(".tool-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var shape = btn.dataset.shape;
+      var type = btn.dataset.type;
+      var id = "n" + (nodeCounter++);
+      var node = cy.add({
+        data: { id: id, label: "Nuevo " + type, type: type },
+        position: { x: cy.width() / 2 + (Math.random() - 0.5) * 100, y: cy.height() / 2 + (Math.random() - 0.5) * 100 }
+      });
+      node.addClass("node-type-" + type);
+      cy.elements().unselect();
+      node.select();
+      syncJSON();
+    });
+  });
+
+  /* --- Doble clic: editar texto --- */
+  cy.on("dbltap", "node", function(evt) {
+    var node = evt.target;
+    var oldLabel = node.data("label") || "";
+    var newLabel = prompt("Texto del nodo:", oldLabel);
+    if (newLabel !== null && newLabel.trim() !== "") {
+      node.data("label", newLabel.trim());
+      syncJSON();
+    }
+  });
+
+  /* --- Doble clic en espacio vacío: agregar nodo rápido --- */
+  cy.on("dbltap", function(evt) {
+    if (evt.target !== cy) return;
+    var pos = evt.position;
+    var id = "n" + (nodeCounter++);
+    var node = cy.add({
+      data: { id: id, label: "Nuevo nodo", type: "concepto" },
+      position: { x: pos.x, y: pos.y }
+    });
+    node.addClass("node-type-concepto");
+    syncJSON();
+  });
+
+  /* --- Modo conexión --- */
+  var btnEdge = document.getElementById("btn-edge-mode");
+  var banner = document.getElementById("edge-mode-banner");
+  var btnCancelEdge = document.getElementById("btn-cancel-edge");
+
+  btnEdge.addEventListener("click", function() {
+    edgeModeActive = !edgeModeActive;
+    if (edgeModeActive) {
+      btnEdge.classList.add("active");
+      btnEdge.style.background = "#0d6efd";
+      btnEdge.style.color = "#fff";
+      banner.classList.remove("d-none");
+      edgeSource = null;
+    } else {
+      cancelEdgeMode();
+    }
+  });
+  btnCancelEdge.addEventListener("click", cancelEdgeMode);
+
+  function cancelEdgeMode() {
+    edgeModeActive = false;
+    edgeSource = null;
+    btnEdge.classList.remove("active");
+    btnEdge.style.background = "";
+    btnEdge.style.color = "";
+    banner.classList.add("d-none");
+  }
+
+  cy.on("tap", "node", function(evt) {
+    if (!edgeModeActive) return;
+    var node = evt.target;
+    if (!edgeSource) {
+      edgeSource = node;
+      node.style("border-color", "#ffd54f");
+      node.style("border-width", 4);
+    } else {
+      if (node.id() !== edgeSource.id()) {
+        var label = prompt("Etiqueta de la conexión:", "");
+        cy.add({
+          data: { id: "e" + Date.now(), source: edgeSource.id(), target: node.id(), label: label || "" }
+        });
+        syncJSON();
+      }
+      edgeSource.style("border-color", "rgba(0,0,0,0.2)");
+      edgeSource.style("border-width", 2);
+      edgeSource = null;
+    }
+  });
+
+  /* --- Click derecho: cambiar tipo --- */
+  cxtMenuSetup(cy);
+
+  /* --- Eliminar --- */
+  document.getElementById("btn-delete").addEventListener("click", function() {
+    var sel = cy.elements(":selected");
+    if (sel.length > 0 && confirm("¿Eliminar lo seleccionado?")) {
+      sel.remove();
+      syncJSON();
+    }
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Delete" || e.key === "Suprimir") {
+      var sel = cy.elements(":selected");
+      if (sel.length > 0) { sel.remove(); syncJSON(); }
+    }
+  });
+
+  /* --- Ajustar vista --- */
+  document.getElementById("btn-fit").addEventListener("click", function() {
+    cy.fit(undefined, 40);
+  });
+
+  /* --- Serializar antes de guardar --- */
+  document.getElementById("btn-save-map").addEventListener("click", function(e) {
+    syncJSON();
+  });
+
+  function syncJSON() {
+    var nodes = [];
+    cy.nodes().forEach(function(n) {
+      nodes.push({ id: n.id(), label: n.data("label"), type: n.data("type") || "concepto" });
+    });
+    var edges = [];
+    cy.edges().forEach(function(e) {
+      edges.push({ id: e.id(), source: e.data("source"), target: e.data("target"), label: e.data("label") || "" });
+    });
+    nodesField.value = JSON.stringify(nodes);
+    edgesField.value = JSON.stringify(edges);
+  }
+
+  /* serializar al cargar */
+  syncJSON();
+
+  /* --- Menú contextual simple --- */
+  function cxtMenuSetup(cy) {
+    var typeCycle = ["evento", "concepto", "persona", "lugar", "organizacion"];
+    cy.on("cxttap", "node", function(evt) {
+      var node = evt.target;
+      var currentType = node.data("type") || "concepto";
+      var idx = typeCycle.indexOf(currentType);
+      var newType = typeCycle[(idx + 1) % typeCycle.length];
+      if (confirm("Cambiar tipo a \"" + newType + "\"? (Aceptar = sí, Cancelar = eliminar)")) {
+        node.data("type", newType);
+        syncJSON();
+      } else {
+        if (confirm("¿Eliminar este nodo?")) {
+          node.remove();
+          syncJSON();
+        }
+      }
+    });
+  }
+
+  /* si no hay nodos, agregar ejemplos */
+  if (cy.nodes().length === 0) {
+    var examples = [
+      { id: "n0", label: "Agrega nodos\ncon los botones ↑", type: "concepto", x: cy.width()/2, y: cy.height()/2 }
+    ];
+    examples.forEach(function(e) {
+      cy.add({ data: { id: e.id, label: e.label, type: e.type }, position: { x: e.x, y: e.y } });
+    });
+    syncJSON();
+  }
+
+})();
+</script>

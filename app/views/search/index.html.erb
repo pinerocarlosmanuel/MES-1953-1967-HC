@@ -1,0 +1,52 @@
+<% content_for :title, "Resultados de búsqueda" %>
+
+<h1 class="page-heading">Resultados de búsqueda</h1>
+
+<%= turbo_frame_tag "search-results" do %>
+  <% if @q.blank? %>
+    <p class="text-muted">Escribe un término en el buscador de la barra superior.</p>
+  <% elsif @total.zero? %>
+    <div class="alert alert-info">Sin resultados para &laquo;<strong><%= @q %></strong>&raquo;.</div>
+  <% else %>
+    <p class="text-muted"><%= @total %> resultados para &laquo;<strong><%= @q %></strong>&raquo;.</p>
+
+    <% unless @events.empty? %>
+      <h5 class="mt-4">Eventos (<%= @events.size %>)</h5>
+      <ul class="list-group mb-3">
+        <% @events.each do |e| %>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <%= link_to e.title, e %>
+            <span class="badge bg-secondary"><%= l e.event_date %> &middot; <%= e.region %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% unless @routes.empty? %>
+      <h5 class="mt-4">Rutas (<%= @routes.size %>)</h5>
+      <ul class="list-group mb-3">
+        <% @routes.each do |r| %>
+          <li class="list-group-item"><%= link_to r.name, r %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% unless @maps.empty? %>
+      <h5 class="mt-4">Mapas conceptuales (<%= @maps.size %>)</h5>
+      <ul class="list-group mb-3">
+        <% @maps.each do |m| %>
+          <li class="list-group-item"><%= link_to m.title, m %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% unless @resources.empty? %>
+      <h5 class="mt-4">Recursos (<%= @resources.size %>)</h5>
+      <ul class="list-group mb-3">
+        <% @resources.each do |r| %>
+          <li class="list-group-item"><%= link_to r.name, r %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,25 @@
+<article class="col-md-6 col-xl-4" id="<%= dom_id(event) %>">
+  <div class="card event-card h-100">
+    <div class="event-date">
+      <span class="day"><%= event.event_date.day %></span>
+      <span class="month"><%= l(event.event_date, format: "%b") %></span>
+      <span class="year"><%= event.event_date.year %></span>
+    </div>
+    <% if event.image.present? %>
+      <%= link_to image_tag("/images/#{event.image}", class: "card-img-top event-card-img", alt: event.title, loading: "lazy"), event %>
+    <% end %>
+    <div class="card-body d-flex flex-column">
+      <h3 class="h5 card-title"><%= link_to event.title, event %></h3>
+      <p class="card-text text-muted small flex-grow-1 mb-3"><%= truncate(event.description.presence || event.significance.presence || "Evento del período revolucionario cubano.", length: 150) %></p>
+      <div class="d-flex gap-2 flex-wrap">
+        <span class="badge-event region"><%= event.region %></span>
+        <span class="badge-event type"><%= event.event_type %></span>
+      </div>
+      <div class="mt-3 d-flex gap-2 align-items-center">
+        <%= link_to "Ver", event, class: "btn btn-sm btn-cuban-primary" %>
+        <%= link_to "Editar", edit_event_path(event), class: "btn btn-sm btn-outline-secondary" if can? :edit, event %>
+        <%= button_to "Eliminar", event, method: :delete, class: "btn btn-sm btn-outline-danger", data: { confirm: "¿Estás seguro?" } if can? :destroy, event %>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,55 @@
+<% content_for :title, "RA: #{@route.name}" %>
+<div class="mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <%= link_to "&larr; Volver a RA".html_safe, ar_sessions_path, class: "text-decoration-none" %>
+    <h1 class="h4 mt-2">RA con marcadores &mdash; <%= @route.name %></h1>
+  </div>
+  <div>
+    <%= link_to "Modo GPS", gps_ar_session_path(@route), class: "btn btn-outline-primary btn-sm" %>
+    <%= link_to "Imprimir marcadores", markers_print_ar_sessions_path, class: "btn btn-outline-secondary btn-sm" %>
+  </div>
+</div>
+
+<% if @route_points.any? %>
+  <div class="alert alert-info">
+    <strong>&#128269; Instrucciones:</strong> Imprime los marcadores (página de marcadores) o muestra el código de barras en otra pantalla. Apunta la cámara hacia el marcador para ver la superposición histórica.
+  </div>
+
+  <div id="ar-container" class="position-relative rounded-3 overflow-hidden" class="ar-frame">
+    <a-scene embedded arjs="sourceType: webcam; detectionMode: mono; matrixCodeType: 3x3" renderer="antialias: true">
+      <% @route_points.each do |point| %>
+        <% if point.ar_content["pattern"].present? %>
+          <a-marker type="pattern" url="/data/patterns/pattern-<%= point.ar_content["pattern"] %>.patt">
+        <% else %>
+          <a-marker type="barcode" value="<%= point.marker_id %>">
+        <% end %>
+          <a-plane color="#0033A0" height="1.4" width="2.2" position="0 0.8 -1"></a-plane>
+          <a-text value="<%= point.name %>" color="#FFFFFF" align="center" position="0 1.35 -1" scale="1.4 1.4 1.4"></a-text>
+          <% desc = (point.description || "").truncate(60) %>
+          <a-text value="<%= desc %>" color="#FFD700" align="center" width="1.8" position="0 0.8 -1.01" scale="0.8 0.8 0.8"></a-text>
+        </a-marker>
+      <% end %>
+      <a-entity camera></a-entity>
+    </a-scene>
+    <div class="position-absolute top-0 end-0 m-2">
+      <button class="btn btn-sm btn-dark" onclick="captureAR()">&#128247; Capturar</button>
+    </div>
+  </div>
+
+  <script>
+    function captureAR() {
+      var canvas = document.querySelector('canvas');
+      if (!canvas) { alert('Cámara no disponible'); return; }
+      var link = document.createElement('a');
+      link.download = 'captura_ar.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+<% else %>
+  <div class="alert alert-warning">Esta ruta no tiene puntos con marcador asignado.</div>
+<% end %>
+
+<% content_for :head do %>
+  <script src="/vendor/aframe-ar.min.js"></script>
+<% end %>

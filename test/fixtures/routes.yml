@@ -1,0 +1,11 @@
+one:
+  name: Ruta de Prueba Uno
+  region: Occidental
+  user: one
+  description: Ruta creada por el estudiante
+
+two:
+  name: Ruta de Prueba Dos
+  region: Central
+  user: two
+  description: Ruta creada por el profesor

@@ -1,0 +1,20 @@
+one:
+  email: estudiante@test.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  first_name: Estudiante
+  last_name: Prueba
+  role: student
+
+two:
+  email: profesor@test.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  first_name: Profesor
+  last_name: Prueba
+  role: teacher
+
+admin:
+  email: admin@test.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  first_name: Admin
+  last_name: Prueba
+  role: admin

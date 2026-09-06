@@ -1,0 +1,3494 @@
+[
+  {
+    "chapter": "5.1",
+    "title": "El golpe de Estado de Batista",
+    "event_date": "1952-03-10",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "ciudad",
+    "narrative": "En la madrugada del 10 de marzo de 1952, mientras la población dormía, Fulgencio Batista y un grupo de militares dieron un golpe de Estado. Se instaló de inmediato una dictadura que suspendió las garantías constitucionales y reprimió al pueblo con la fuerza.",
+    "script": {
+      "intro": "La Habana, 10 de marzo de 1952. La ciudad duerme cuando las tanquetas militares ocupan el Palacio Presidencial.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Tanquetas del ejército avanzan por las calles desiertas de La Habana."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fulgencio Batista",
+          "duration": 5,
+          "text": "Asumo el poder para salvar al país de la anarquía."
+        },
+        {
+          "kind": "shot",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Al amanecer, el pueblo descubre que ha sido privado de la Constitución y de sus garantías."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Un joven abogado, Fidel Castro, prepara la respuesta: \"Hay que actuar ya\"."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿En qué fecha ocurrió el golpe de Estado que instaló la dictadura de Batista?",
+        "options": [
+          "10 de marzo de 1952",
+          "26 de julio de 1953",
+          "2 de diciembre de 1956",
+          "10 de octubre de 1958"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Quién dirigió el golpe de Estado de 1952?",
+        "options": [
+          "Carlos Prío Socarrás",
+          "Fulgencio Batista",
+          "Ramón Grau San Martín",
+          "José Antonio Echeverría"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 1
+  },
+  {
+    "chapter": "5.1",
+    "title": "La Marcha de las Antorchas",
+    "event_date": "1953-01-27",
+    "region": "Occidental",
+    "latitude": 23.133,
+    "longitude": -82.383,
+    "environment_type": "ciudad",
+    "narrative": "El 27 de enero de 1953, en la víspera del centenario del natalicio de José Martí, la Federación Estudiantil Universitaria convocó en La Habana la Marcha de las Antorchas. Miles de estudiantes y jóvenes cubanos, muchos de ellos con antorchas encendidas, recorrieron las calles de la capital desde la escalinata universitaria hasta la Fragua Martiana, rindiendo tributo al Apóstol. Entre la multitud marchaba disciplinado un grupo de jóvenes del Partido Ortodoxo que se preparaba para grandes acciones: era la Generación del Centenario, nucleada alrededor del joven abogado Fidel Castro. La marcha demostró que una nueva generación despertaba con vocación de libertad, dispuesta a seguir el ejemplo martiano en la lucha contra la corrupción y la tiranía que se preparaba en el país.",
+    "script": {
+      "intro": "La Habana, 27 de enero de 1953. La noche se ilumina con miles de antorchas en la escalinata de la Universidad.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Miles de antorchas avanzan por las calles de La Habana mientras las campanas repican a lo lejos."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "La multitud estudiantil recorre la calle desde la Universidad hacia el Monumento a José Martí."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 7,
+          "text": "La Generación del Centenario se pone en marcha, recordando que la libertad de Cuba también se conquista con la luz del pensamiento martiano."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Un joven abogado observa la marcha con determinación: Fidel Castro, líder de una generación que hará historia."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué acontecimiento se conmemoraba con la Marcha de las Antorchas?",
+        "options": [
+          "El centenario del natalicio de José Martí",
+          "El inicio de la Revolución",
+          "La caída del Che"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Quién convocó la Marcha de las Antorchas?",
+        "options": [
+          "El Ejército Rebelde",
+          "La Federación Estudiantil Universitaria",
+          "El Partido Comunista"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 2
+  },
+  {
+    "chapter": "5.1",
+    "title": "Asalto al Cuartel Moncada",
+    "event_date": "1953-07-26",
+    "region": "Oriental",
+    "latitude": 20.0865,
+    "longitude": -75.8246,
+    "environment_type": "moncada",
+    "narrative": "El 26 de julio de 1953, unos 160 jóvenes dirigidos por Fidel Castro asaltaron el Cuartel Moncada, en Santiago de Cuba, y el Carlos Manuel de Céspedes, en Bayamo, para poner fin a la dictadura. La acción fracasó: muchos cayeron combatientes y otros fueron asesinados tras ser capturados. Aun así, marcó el inicio de la lucha armada del pueblo cubano.",
+    "script": {
+      "intro": "Madrugada del 26 de julio de 1953. Los jóvenes asaltantes, con brazaletes y fusiles, se acercan al cuartel Moncada, una de las mayores fortalezas de la dictadura.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Los combatientes avanzan sigilosamente hacia la fortaleza."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 5,
+          "text": "¡Vámonos, la esperanza no tiene miedo! Compañeros, podemos ser derrotados, pero no podemos ser vencidos."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "El fuego enemigo detiene el ataque. Muchos caen y otros son capturados."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Los prisioneros son asesinados en las calles: un crimen que estremece al país."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué cuarteles fueron asaltados el 26 de julio de 1953?",
+        "options": [
+          "Moncada y Carlos Manuel de Céspedes",
+          "Columbia y San Carlos",
+          "La Cabaña y el Morro",
+          "Yaguajay y Cayo Loco"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Quién dirigió el asalto al Moncada?",
+        "options": [
+          "Ernesto Che Guevara",
+          "Fidel Castro",
+          "Camilo Cienfuegos",
+          "Frank País"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 3,
+    "objetivo": "Identificar las causas y consecuencias del asalto al Cuartel Moncada y explicar por qué marcó el inicio de la lucha armada del pueblo cubano.",
+    "pregunta_abierta": {
+      "id": "moncada_abierta",
+      "pregunta": "¿Por qué puede afirmarse que el asalto al Cuartel Moncada, aunque fue un fracaso militar, resultó un triunfo político? Explícalo con tus palabras.",
+      "nivel": "medio",
+      "pistas": [
+        "Piensa en qué pasó con los sobrevivientes después del asalto y cómo reaccionó el país.",
+        "Recuerda quiénes eran los asaltantes: ¿solo soldados con armas, o además jóvenes con ideas y un programa?",
+        "¿Qué nombre recibió el movimiento que nació de este hecho y cómo influyó en la lucha posterior?"
+      ],
+      "criterios": [
+        "el fracaso militar expuso la dictadura de batista",
+        "los sobrevivientes fueron la base del movimiento 26 de julio",
+        "el asalto despertó la conciencia y la simpatia del pueblo",
+        "fracaso militar pero triunfo politico"
+      ],
+      "respuesta_esperada": "Fue un fracaso militar pero un triunfo político: los sobrevivientes se convirtieron en la base del Movimiento 26 de Julio, que organizó la lucha armada posterior del pueblo cubano."
+    }
+  },
+  {
+    "chapter": "5.1",
+    "title": "\"La historia me absolverá\"",
+    "event_date": "1953-10-16",
+    "region": "Oriental",
+    "latitude": 20.021,
+    "longitude": -75.8295,
+    "environment_type": "fortaleza",
+    "narrative": "En el juicio por el Moncada, Fidel Castro asumió su propia defensa y pronunció un alegato que se hizo célebre: \"La historia me absolverá\". Condenado a 15 años de prisión, fue trasladado al Presidio Modelo, en la Isla de Pinos.",
+    "script": {
+      "intro": "Sala de audiencias de Santiago de Cuba, 16 de octubre de 1953. Fidel Castro, vestido de preso, asume su defensa.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "Condenadme, no importa. La historia me absolverá."
+        },
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "El tribunal lo condena a 15 años de cárcel."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "En el Presidio Modelo, los moncadistas preparan en secreto la nueva etapa de la lucha."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué alegato pronunció Fidel Castro en su juicio de 1953?",
+        "options": [
+          "\"Patria o Muerte\"",
+          "\"La historia me absolverá\"",
+          "\"Venceremos\"",
+          "\"Hasta la victoria siempre\""
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿A qué lugar fueron trasladados los moncadistas condenados?",
+        "options": [
+          "Cárcel de Guanajay",
+          "Presidio Modelo, en Isla de Pinos",
+          "Fortaleza de San Carlos de la Cabaña",
+          "Cárcel de Boniato"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 4
+  },
+  {
+    "chapter": "5.1",
+    "title": "La amnistía y la salida del presidio",
+    "event_date": "1955-05-15",
+    "region": "Occidental",
+    "latitude": 21.8845,
+    "longitude": -82.8007,
+    "environment_type": "fortaleza",
+    "narrative": "Bajo la presión popular, en mayo de 1955 la dictadura concedió una amnistía y los moncadistas salieron del Presidio Modelo. Lejos de amilanarse, se reorganizaron de inmediato para continuar la lucha.",
+    "script": {
+      "intro": "Isla de Pinos, 15 de mayo de 1955. Las puertas del Presidio Modelo se abren.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Los presos políticos salen al sol entre el clamor de sus familias."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 5,
+          "text": "Nos quedan más años que los que perdimos. Vamos a continuar la lucha."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 5,
+          "text": "El 12 de junio nace el Movimiento 26 de Julio, que organizará la insurrección."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué organización fundaron los moncadistas tras salir del presidio?",
+        "options": [
+          "Partido Socialista Popular",
+          "Movimiento 26 de Julio",
+          "Directorio Revolucionario",
+          "FEU"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Cuándo salieron los moncadistas del presidio?",
+        "options": [
+          "15 de mayo de 1955",
+          "26 de julio de 1953",
+          "13 de marzo de 1957",
+          "1 de enero de 1959"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 5
+  },
+  {
+    "chapter": "5.1",
+    "title": "Fundación del Movimiento 26 de Julio",
+    "event_date": "1955-06-12",
+    "region": "Occidental",
+    "latitude": 23.139,
+    "longitude": -82.36,
+    "environment_type": "ciudad",
+    "narrative": "Tras la amnistía de mayo de 1955, que devolvió la libertad a los asaltantes del Moncada, culminó la estructuración orgánica de la nueva organización revolucionaria. El 12 de junio de 1955 se celebró en la calle Factoría número 62, en La Habana, la reunión fundamental de constitución del Movimiento Revolucionario 26 de Julio, nombre escogido en honor a la fecha gloriosa del asalto al cuartel Moncada. Allí se constituyó su dirección, se definió su estructura celular y su línea de funcionamiento, y se establecieron un Frente Interno y un Frente Externo para combatir la tiranía desde dentro y fuera del país. Fidel Castro, Haydée Santamaría, Jesús Montané, Faustino Pérez y Armando Hart, entre otros, integraron aquella vanguardia que se proponía organizar al pueblo para derrocar a Batista.",
+    "script": {
+      "intro": "La Habana, 12 de junio de 1955. En una modesta casa de la calle Factoría 62 se reúnen los jóvenes que acaban de salir de prisión.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Fidel Castro y sus compañeros se reúnen alrededor de una mesa de madera, con mapas y papeles."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "Este movimiento llevará el nombre del 26 de Julio, la fecha en que juramos liberar a Cuba o morir por ella."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Se reparten las tareas: unos organizan el Frente Interno en las ciudades, otros preparan el Frente Externo en el exilio."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Así nace el Movimiento Revolucionario 26 de Julio, que se convertirá en la principal fuerza de la lucha contra la tiranía."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Dónde se constituyó el Movimiento Revolucionario 26 de Julio?",
+        "options": [
+          "En la Sierra Maestra",
+          "En la calle Factoría 62, La Habana",
+          "En México"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿Por qué el movimiento recibió el nombre de 26 de Julio?",
+        "options": [
+          "Por la fecha del asalto al cuartel Moncada",
+          "Por el natalicio de Martí",
+          "Por la firma de la Constitución"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 6
+  },
+  {
+    "chapter": "5.1",
+    "title": "Fidel y el Che se conocen en México",
+    "event_date": "1955-07-08",
+    "region": "Internacional",
+    "latitude": 19.4326,
+    "longitude": -99.1332,
+    "environment_type": "internacional",
+    "narrative": "Tras la fundación del Movimiento 26 de Julio, Fidel Castro partió hacia México para organizar la expedición armada que regresaría a Cuba. En Ciudad de México, el 8 de julio de 1955, se encontró por primera vez con el joven médico argentino Ernesto Guevara, que había llegado a México tras ser perseguido en Guatemala por su participación en el gobierno de Jacobo Árbenz. Aquella noche, durante la larga conversación, Fidel le habló de Cuba y del proyecto revolucionario. El Che quedó convencido de inmediato: desde entonces se incorporó como combatiente de la Revolución Cubana, y años más tarde escribiría que la lucha por la liberación de los pueblos latinoamericanos no conocía fronteras.",
+    "script": {
+      "intro": "Ciudad de México, noche del 8 de julio de 1955. Dos jóvenes se reúnen por primera vez en una casa segura.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Fidel Castro conversa apasionadamente con el joven médico argentino Ernesto Guevara."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "Estamos organizando una expedición para liberar a Cuba de la tiranía. ¿Quieres unirte a nosotros?"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Ernesto Che Guevara",
+          "duration": 7,
+          "text": "Desde aquella noche quedé convencido: la libertad de América Latina se conquista con la unión de los pueblos."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "El Che se incorpora a los preparativos de la expedición: entrenamiento militar y organización del yate que llevará a los combatientes."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Dónde se conocieron Fidel Castro y el Che Guevara?",
+        "options": [
+          "En La Habana",
+          "En Ciudad de México",
+          "En Buenos Aires"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿Qué cargo de origen tenía el Che Guevara antes de unirse a la Revolución Cubana?",
+        "options": [
+          "Abogado",
+          "Médico",
+          "Maestro"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 7
+  },
+  {
+    "chapter": "5.1",
+    "title": "La Carta de México",
+    "event_date": "1956-08-29",
+    "region": "Internacional",
+    "latitude": 19.4326,
+    "longitude": -99.1332,
+    "environment_type": "internacional",
+    "narrative": "En el exilio mexicano, Fidel Castro y José Antonio Echeverría, presidente de la FEU, firmaron la Carta de México, pacto de unidad entre el Movimiento 26 de Julio y el Directorio Revolucionario para derrocar a la dictadura por la vía armada.",
+    "script": {
+      "intro": "México, 29 de agosto de 1956. Fidel prepara la expedición armada que devolverá la libertad a Cuba.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "En una casa de la Ciudad de México se entrenan los expedicionarios del Granma."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "En 1956 seremos libres o seremos mártires."
+        },
+        {
+          "kind": "action",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "Se firma la Carta de México: la unidad entre los jóvenes revolucionarios."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué pacto firmaron Fidel Castro y José Antonio Echeverría en México?",
+        "options": [
+          "Pacto de Caracas",
+          "Carta de México",
+          "Acuerdo de Mompié",
+          "Pacto de Miami"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Quién era José Antonio Echeverría?",
+        "options": [
+          "Presidente de la FEU",
+          "Director de Radio Reloj",
+          "General del ejército",
+          "Alcalde de Santiago"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 8
+  },
+  {
+    "chapter": "5.2",
+    "title": "Partida del yate Granma",
+    "event_date": "1956-11-25",
+    "region": "Internacional",
+    "latitude": 20.9525,
+    "longitude": -97.4025,
+    "environment_type": "mar",
+    "narrative": "El 25 de noviembre de 1956, a las dos de la madrugada, el yate Granma zarpó del puerto de Tuxpan, en México, con 82 expedicionarios a bordo, rumbo a Cuba. La nave, diseñada para doce personas, navegó por un mar grueso y tempestuoso durante siete días, y en varios momentos estuvo a punto de perderse. En medio de la travesía, cuando el barco se detuvo por avería y las luces del puerto parecían descubrirlos, Fidel ordenó encender los motores con su célebre grito de guerra. Los expedicionarios viajaban apretados, algunos mareados y sin espacio ni para dormir, pero sostenidos por la fe en la victoria. El desembarco estaba previsto para el 30 de noviembre, para apoyar el levantamiento de Santiago de Cuba.",
+    "script": {
+      "intro": "Tuxpan, México, 25 de noviembre de 1956, dos de la madrugada. El yate Granma navega sigilosamente por el río hacia el mar abierto.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "El Granma, un pequeño yate blanco, avanza en la oscuridad con 82 hombres a bordo."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Las olas golpean la embarcación; los expedicionarios se aferran a lo que pueden mientras el mar amenaza con tragarse al barco."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 5,
+          "text": "¡Encendido! ¡Gloria a Cuba! ¡Nunca se rinde un revolucionario!"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 7,
+          "text": "Siete días de navegación agónica esperaban a los 82 expedicionarios antes de tocar tierra cubana."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Cuántos expedicionarios viajaban en el Granma?",
+        "options": [
+          "50",
+          "82",
+          "120"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿Desde qué puerto mexicano zarpó el Granma?",
+        "options": [
+          "Veracruz",
+          "Tuxpan",
+          "Acapulco"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 9
+  },
+  {
+    "chapter": "5.2",
+    "title": "La manifestación del 27 de noviembre",
+    "event_date": "1956-11-27",
+    "region": "Occidental",
+    "latitude": 23.137,
+    "longitude": -82.383,
+    "environment_type": "ciudad",
+    "narrative": "Mientras el Granma navegaba hacia Cuba, los estudiantes cubanos protagonizaron la última gran manifestación de la capital: la del 27 de noviembre de 1956, fecha en que se recuerda el fusilamiento de los ocho estudiantes de Medicina por el colonialismo español. La movilización, convocada por la Federación Estudiantil Universitaria, reclamaba el fin de la tiranía y repudiaba la represión contra el movimiento estudiantil. La policía respondió con violencia contra los manifestantes. Después de aquel acto masivo, la Universidad de La Habana fue cerrada por el gobierno de manera indefinida, lo que demostró el aislamiento del régimen y la fuerza creciente de la protesta popular.",
+    "script": {
+      "intro": "La Habana, 27 de noviembre de 1956. La escalinata universitaria se llena de estudiantes que marchan por la memoria de los mártires.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Miles de estudiantes avanzan por la calle San Lázaro con carteles y consignas contra la tiranía."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "La policía carga contra los manifestantes; la multitud responde manteniendo la marcha."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Tras la manifestación, el gobierno ordena el cierre indefinido de la Universidad de La Habana."
+        },
+        {
+          "kind": "shot",
+          "cam": "boom",
+          "duration": 5,
+          "text": "El pueblo entiende que la juventud universitaria está de pie junto a la Revolución."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué hecho histórico recuerda la fecha del 27 de noviembre?",
+        "options": [
+          "El fusilamiento de los ocho estudiantes de Medicina",
+          "El desembarco del Granma",
+          "El asalto al Moncada"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué medida tomó el gobierno tras la manifestación?",
+        "options": [
+          "Convocó elecciones",
+          "Cerró la Universidad de La Habana de forma indefinida",
+          "Liberó a los presos políticos"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 10
+  },
+  {
+    "chapter": "5.2",
+    "title": "Levantamiento de Santiago de Cuba",
+    "event_date": "1956-11-30",
+    "region": "Oriental",
+    "latitude": 20.021,
+    "longitude": -75.8295,
+    "environment_type": "ciudad",
+    "narrative": "Para apoyar el desembarco del Granma, el 30 de noviembre de 1956 el Movimiento 26 de Julio, dirigido por Frank País, protagonizó un levantamiento armado en Santiago de Cuba. Cayó heroicamente Pepito Tey, y la ciudad se llenó de combatientes populares.",
+    "script": {
+      "intro": "Santiago de Cuba, 30 de noviembre de 1956. Los militantes del 26 de Julio se lanzan a la calle.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Barricadas y disparos resuenan en la capital oriental."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Frank País",
+          "duration": 5,
+          "text": "¡El pueblo ha sido citado a la lucha, y la lucha será decisiva!"
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Tras dos días de combate, la represión se impone, pero el gesto del 30 de noviembre queda para siempre."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Quién dirigió el levantamiento del 30 de noviembre de 1956 en Santiago?",
+        "options": [
+          "Fidel Castro",
+          "Frank País",
+          "Camilo Cienfuegos",
+          "Raúl Castro"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Para apoyar qué hecho se organizó este levantamiento?",
+        "options": [
+          "El desembarco del Granma",
+          "El asalto al Moncada",
+          "La huelga de abril",
+          "La toma de Santa Clara"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 11
+  },
+  {
+    "chapter": "5.2",
+    "title": "Desembarco del Granma",
+    "event_date": "1956-12-02",
+    "region": "Oriental",
+    "latitude": 19.87,
+    "longitude": -77.35,
+    "environment_type": "playa",
+    "narrative": "El 25 de noviembre de 1956, el yate Granma partió de Tuxpan (México) con 82 expedicionarios. Tras una dura travesía, encalló el 2 de diciembre en Los Cayuelos, a dos kilómetros de la costa, cerca de Niquero, en el litoral oriental.",
+    "script": {
+      "intro": "2 de diciembre de 1956. En medio del mar Caribe, una luz anuncia la tierra cubana.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "El yate Granma navega entre olas; los expedicionarios cantan en voz baja el himno nacional."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "El barco encalla a dos kilómetros de la costa, en la zona de Los Cayuelos."
+        },
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 7,
+          "text": "Los 82 hombres saltan al agua y avanzan hacia el manglar. Comienza la marcha hacia la Sierra Maestra."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuántos expedicionarios llegaron en el Granma?",
+        "options": [
+          "82",
+          "160",
+          "300",
+          "26"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿De qué puerto mexicano zarpó el Granma?",
+        "options": [
+          "Veracruz",
+          "Tuxpan",
+          "Acapulco",
+          "Cancún"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 12
+  },
+  {
+    "chapter": "5.2",
+    "title": "Combate de Alegría de Pío",
+    "event_date": "1956-12-05",
+    "region": "Oriental",
+    "latitude": 19.9,
+    "longitude": -77.53,
+    "environment_type": "bosque",
+    "narrative": "El 5 de diciembre de 1956, en Alegría de Pío, las tropas de Batista sorprendieron a los expedicionarios. El grupo se dispersó; tres murieron en combate y muchos cayeron prisioneros. Juan Almeida pronunció las palabras que pasaron a la historia: \"¡Aquí no se rinde nadie!\".",
+    "script": {
+      "intro": "Cañaveral de Alegría de Pío, 5 de diciembre de 1956. El sol castiga a los expedicionarios exhaustos.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "De pronto, las balas y los aviones de la aviación enemiga rompen la calma del cañaveral."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Juan Almeida",
+          "duration": 5,
+          "text": "¡Aquí no se rinde nadie!"
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "El grupo queda disperso, pero la determinación de seguir la lucha permanece intacta."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué frase dijo Juan Almeida en Alegría de Pío?",
+        "options": [
+          "\"Patria o Muerte\"",
+          "\"¡Aquí no se rinde nadie!\"",
+          "\"La historia me absolverá\"",
+          "\"Ahora sí ganamos la guerra\""
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué sucedió el 5 de diciembre de 1956?",
+        "options": [
+          "Desembarco del Granma",
+          "Combate de Alegría de Pío",
+          "Asalto al Palacio Presidencial",
+          "Batalla de Santa Clara"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 13
+  },
+  {
+    "chapter": "5.2",
+    "title": "El reencuentro de Cinco Palmas",
+    "event_date": "1956-12-18",
+    "region": "Oriental",
+    "latitude": 20.05,
+    "longitude": -76.78,
+    "environment_type": "sierra",
+    "narrative": "Tras días de terrible marcha por la Sierra Maestra, en Cinco Palmas se reencontraron los primeros grupos de expedicionarios. Fidel Castro, con un fusil al hombro, resumió el momento: \"Ahora sí ganamos la guerra\".",
+    "script": {
+      "intro": "Sierra Maestra, 18 de diciembre de 1956. Un grupo de hombres hambrientos sube la montaña.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 6,
+          "text": "En un bohío de Cinco Palmas se encuentran los hermanos Pino con Fidel."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "Ahora sí ganamos la guerra. Esta será la guerra definitiva."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Con pocos fusiles y mucha fe, nace el primer germen del Ejército Rebelde."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué dijo Fidel en Cinco Palmas al reunirse con los sobrevivientes?",
+        "options": [
+          "\"La historia me absolverá\"",
+          "\"Ahora sí ganamos la guerra\"",
+          "\"¡Aquí no se rinde nadie!\"",
+          "\"Venceremos\""
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué formación militar comenzó a organizarse en la Sierra Maestra?",
+        "options": [
+          "La Marina de Guerra",
+          "El Ejército Rebelde",
+          "Los mambises",
+          "La Guardia Rural"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 14
+  },
+  {
+    "chapter": "5.2",
+    "title": "Las \"Pascuas sangrientas\"",
+    "event_date": "1956-12-25",
+    "region": "Oriental",
+    "latitude": 20.8872,
+    "longitude": -76.2631,
+    "environment_type": "ciudad",
+    "narrative": "El 25 de diciembre de 1956, la dictadura asesinó a 23 revolucionarios en distintos puntos de la zona norte de Oriente, entre ellos jóvenes expedicionarios capturados tras Alegría de Pío. Los crímenes conmovieron al país y aumentaron el rechazo a la tiranía.",
+    "script": {
+      "intro": "Navidad de 1956. Los caminos del norte de Oriente amanecen manchados de sangre.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Las tropas de la dictadura fusilan a los prisioneros del Granma."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "El pueblo cuenta los asesinatos: 23 compañeros han caído. El dolor se convierte en rebeldía."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuántos revolucionarios fueron asesinados en las \"Pascuas sangrientas\"?",
+        "options": [
+          "3",
+          "12",
+          "23",
+          "160"
+        ],
+        "correct": 2
+      },
+      {
+        "question": "¿Qué consecuencia tuvo la represión en el país?",
+        "options": [
+          "El pueblo apoyó a Batista",
+          "Aumentó el rechazo popular a la dictadura",
+          "La guerra terminó",
+          "El ejército se sublevó"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 15
+  },
+  {
+    "chapter": "5.3",
+    "title": "Primer combate victorioso: La Plata",
+    "event_date": "1957-01-17",
+    "region": "Oriental",
+    "latitude": 19.98,
+    "longitude": -76.78,
+    "environment_type": "sierra",
+    "narrative": "El 17 de enero de 1957, el Ejército Rebelde obtuvo su primera victoria al tomar por asalto el puesto militar de La Plata, en la Sierra Maestra. Los campesinos se sumaban cada vez más a la guerrilla.",
+    "script": {
+      "intro": "Sierra Maestra, 17 de enero de 1957. En la noche cerrada, los rebeldes rodean el puesto de La Plata.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Los combatientes se deslizan entre la maleza, guiados por un campesino."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 7,
+          "text": "El asalto sorprende a la guarnición: es la primera victoria del Ejército Rebelde."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 5,
+          "text": "Este es el camino: la guerra de guerrillas en la montaña."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuál fue la primera victoria del Ejército Rebelde?",
+        "options": [
+          "El combate de La Plata",
+          "El asalto al Moncada",
+          "La batalla de El Jigüe",
+          "La toma de Yaguajay"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿En qué fecha ocurrió este combate?",
+        "options": [
+          "2 de diciembre de 1956",
+          "17 de enero de 1957",
+          "13 de marzo de 1957",
+          "1 de enero de 1959"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 16
+  },
+  {
+    "chapter": "5.3",
+    "title": "Combate de Llanos del Infierno",
+    "event_date": "1957-01-22",
+    "region": "Oriental",
+    "latitude": 19.985,
+    "longitude": -76.95,
+    "environment_type": "sierra",
+    "narrative": "Después del combate de La Plata, la naciente guerrilla continuó demostrando su capacidad de lucha. El 22 de enero de 1957, en el lugar conocido como Llanos del Infierno, los rebeldes tendieron la primera emboscada victoriosa contra una patrulla del ejército de la tiranía. Los soldados, confiados en su superioridad, cayeron en el ataque sorpresa de los insurrectos, que les arrebataron armas y pertrechos. La emboscada elevó la moral de la tropa rebelde y demostró que la guerrilla dominaba ya el terreno de la Sierra Maestra, pudiendo golpear al enemigo donde y cuando quisiera.",
+    "script": {
+      "intro": "Sierra Maestra, 22 de enero de 1957. Los rebeldes se ocultan en la vegetación de Llanos del Infierno.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Una columna del ejército avanza confiada por el sendero de montaña, sin saber que es observada."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Ráfagas de fuego sorprenden a los soldados: es la primera emboscada victoriosa del Ejército Rebelde."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Los rebeldes capturan armas y municiones del enemigo: la guerrilla crece con cada victoria."
+        },
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 5,
+          "text": "La tropa rebelde se retira a la montaña, dueña del terreno, con la moral en alto."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué fue el combate de Llanos del Infierno?",
+        "options": [
+          "La primera emboscada victoriosa del Ejército Rebelde",
+          "Una derrota rebelde",
+          "Un combate naval"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Dónde se desarrolló este combate?",
+        "options": [
+          "En la Sierra Maestra",
+          "En La Habana",
+          "En la Sierra Cristal"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 17
+  },
+  {
+    "chapter": "5.3",
+    "title": "Entrevista de Fidel con el New York Times",
+    "event_date": "1957-02-17",
+    "region": "Oriental",
+    "latitude": 19.975,
+    "longitude": -77.03,
+    "environment_type": "sierra",
+    "narrative": "El 17 de febrero de 1957, el editorialista del diario estadounidense The New York Times, Herbert Matthews, llegó en secreto a la Sierra Maestra para entrevistar a Fidel Castro. El régimen de Batista había difundido la falsa noticia de la muerte del líder rebelde, y la entrevista, publicada semanas después, lo desmintió contundentemente. La imagen de un Fidel vivo y decidido en su campamento de la Sierra conmocionó a Cuba y al mundo, rompiendo la censura de la tiranía. La entrevista de Matthews dio a conocer la verdad de la lucha guerrillera y despertó la simpatía internacional hacia la Revolución Cubana.",
+    "script": {
+      "intro": "Sierra Maestra, febrero de 1957. Un periodista extranjero recorre los senderos de la montaña escoltado por los rebeldes.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Herbert Matthews llega al campamento rebelde entre la maleza de la Sierra Maestra."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "El régimen dice que estoy muerto. Usted verá que seguimos aquí, más vivos que nunca, luchando por Cuba."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Matthews toma notas y fotografías de los combatientes en la montaña."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "La entrevista recorre el mundo y rompe el cerco de la censura: la verdad de la Sierra triunfa sobre la mentira oficial."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quién entrevistó a Fidel Castro en la Sierra Maestra?",
+        "options": [
+          "Un periodista de la BBC",
+          "Herbert Matthews, del New York Times",
+          "Un corresponsal soviético"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿Qué mentira del régimen desmintió la entrevista?",
+        "options": [
+          "Que Fidel había huido de Cuba",
+          "Que Fidel estaba muerto",
+          "Que la guerrilla se había rendido"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 18
+  },
+  {
+    "chapter": "5.3",
+    "title": "Asalto al Palacio Presidencial",
+    "event_date": "1957-03-13",
+    "region": "Occidental",
+    "latitude": 23.1416,
+    "longitude": -82.3571,
+    "environment_type": "palacio",
+    "narrative": "El 13 de marzo de 1957, el Directorio Revolucionario atacó el Palacio Presidencial para ajusticiar a Batista, mientras otro grupo tomaba Radio Reloj. El golpe fracasó y murió su jefe, José Antonio Echeverría, presidente de la FEU, que había proclamado por la radio que \"la Revolución ha comenzado\".",
+    "script": {
+      "intro": "La Habana, 13 de marzo de 1957, 3:20 de la tarde. Los jóvenes del Directorio asaltan el Palacio Presidencial.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Los combatientes abren fuego contra la guardia del Palacio."
+        },
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "En Radio Reloj, una voz anuncia: \"Pueblo de Cuba, la Revolución ha comenzado\"."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 7,
+          "text": "José Antonio Echeverría cae en la esquina del Patronato, y con él cae la acción, pero no el ideal."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué organización atacó el Palacio Presidencial el 13 de marzo de 1957?",
+        "options": [
+          "Movimiento 26 de Julio",
+          "Directorio Revolucionario",
+          "Partido Socialista Popular",
+          "CTC"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Quién dirigió esta acción y proclamó que la Revolución había comenzado?",
+        "options": [
+          "Frank País",
+          "José Antonio Echeverría",
+          "Raúl Castro",
+          "Juan Almeida"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 19
+  },
+  {
+    "chapter": "5.3",
+    "title": "Combate de El Uvero",
+    "event_date": "1957-05-28",
+    "region": "Oriental",
+    "latitude": 19.93,
+    "longitude": -77.03,
+    "environment_type": "playa",
+    "narrative": "El 28 de mayo de 1957, el Ejército Rebelde asaltó el puesto costero de El Uvero. Tras tres horas de combate, la guarnición se rindió. Fue la victoria más importante hasta entonces y permitió abastecer y reorganizar a la guerrilla.",
+    "script": {
+      "intro": "Costa oriental, 28 de mayo de 1957. Un pequeño puesto militar se alza frente al mar.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 7,
+          "text": "Los rebeldes atacan en columnas; la lucha dura tres horas."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Los soldados enemigos se rinden y la guerrilla toma fusiles y medicinas."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Che Guevara",
+          "duration": 5,
+          "text": "Aquella victoria marcó la madurez de nuestra tropa."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Dónde se libró el combate del 28 de mayo de 1957?",
+        "options": [
+          "El Uvero",
+          "La Plata",
+          "El Jigüe",
+          "Pino del Agua"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué importancia tuvo la victoria de El Uvero?",
+        "options": [
+          "Terminó la guerra",
+          "Permitió reorganizar y armar a la guerrilla",
+          "Derrocó a Batista",
+          "Fundó el PCC"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 20
+  },
+  {
+    "chapter": "5.3",
+    "title": "Manifiesto de la Sierra Maestra",
+    "event_date": "1957-07-12",
+    "region": "Oriental",
+    "latitude": 19.99,
+    "longitude": -77.02,
+    "environment_type": "sierra",
+    "narrative": "El 12 de julio de 1957 se reunieron en la Sierra Maestra Fidel Castro, el doctor Raúl Chibás y Felipe Pazos para firmar el Manifiesto de la Sierra Maestra. El documento planteaba la necesidad de la unidad de todas las fuerzas revolucionarias y democráticas para derrotar a la tiranía, y rechazaba tanto la intervención extranjera como los intentos de dirigir la lucha desde el exterior. Se pronunciaba por la libertad, la justicia social y la celebración de elecciones libres después del triunfo. El Manifiesto fue un paso decisivo para ampliar el frente de lucha, pues demostró que la Sierra no combatía por un grupo, sino por todo el pueblo cubano.",
+    "script": {
+      "intro": "Sierra Maestra, 12 de julio de 1957. En una pequeña casa de la montaña se reúnen dirigentes revolucionarios.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Fidel Castro, Raúl Chibás y Felipe Pazos revisan un documento a la luz de un farol de gas."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "La unidad de los cubanos es el arma más poderosa. Nadie puede dirigir esta lucha sino el pueblo, desde Cuba."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Los tres dirigentes firman el Manifiesto de la Sierra Maestra, que se difunde por toda Cuba."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "El Manifiesto convoca a todas las fuerzas democráticas y rechaza la injerencia extranjera en la lucha por la libertad."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quiénes firmaron el Manifiesto de la Sierra Maestra?",
+        "options": [
+          "Fidel, Raúl Chibás y Felipe Pazos",
+          "Camilo, el Che y Almeida",
+          "Batista y sus ministros"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué postura tomó el Manifiesto respecto a la intervención extranjera?",
+        "options": [
+          "La aceptaba como ayuda",
+          "La rechazaba",
+          "No opinaba al respecto"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 21
+  },
+  {
+    "chapter": "5.3",
+    "title": "Cae Frank País",
+    "event_date": "1957-07-30",
+    "region": "Oriental",
+    "latitude": 20.02,
+    "longitude": -75.829,
+    "environment_type": "ciudad",
+    "narrative": "El 30 de julio de 1957, la policía de la dictadura asesinó en el Callejón del Muro, en Santiago de Cuba, a Frank País, máximo organizador de la lucha clandestina. Su muerte provocó una huelga general espontánea y unió al pueblo en el repudio a la tiranía.",
+    "script": {
+      "intro": "Santiago de Cuba, 30 de julio de 1957. Frank País se despide de sus compañeros en el Callejón del Muro.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Los esbirros de la tiranía lo rodean y disparan."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 7,
+          "text": "La noticia recorre la ciudad: estalla una huelga general espontánea de profundo duelo y rebeldía."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Pueblo",
+          "duration": 5,
+          "text": "¡Frank ha muerto! ¡No volverá a dormir la tiranía!"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Quién fue Frank País?",
+        "options": [
+          "Jefe del Directorio Revolucionario",
+          "Organizador de la lucha clandestina del 26 de Julio",
+          "Jefe del ejército rebelde",
+          "Presidente de la FEU"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué provocó su asesinato?",
+        "options": [
+          "Una huelga general espontánea",
+          "La caída de Batista",
+          "El fin de la guerrilla",
+          "La amnistía"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 22
+  },
+  {
+    "chapter": "5.3",
+    "title": "Levantamiento de Cienfuegos",
+    "event_date": "1957-09-05",
+    "region": "Central",
+    "latitude": 22.146,
+    "longitude": -80.437,
+    "environment_type": "fortaleza",
+    "narrative": "El 5 de septiembre de 1957, marinos y civiles del Movimiento 26 de Julio se sublevaron en la base naval de Cayo Loco, en Cienfuegos, y tomaron la ciudad durante tres días, hasta ser aplastados por fuerzas superiores de la dictadura.",
+    "script": {
+      "intro": "Cienfuegos, 5 de septiembre de 1957. En la base de Cayo Loco suenan las sirenas de la sublevación.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Los marinos rebeldes toman la base y la ciudad."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Durante tres días Cienfuegos resiste, hasta ser sometida por tanques y aviones."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Los fusilados por la dictadura en las murallas de la fortaleza quedan como símbolo de valentía."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Dónde se produjo la sublevación del 5 de septiembre de 1957?",
+        "options": [
+          "Base naval de Cayo Loco, Cienfuegos",
+          "Cuartel Moncada",
+          "Fortaleza La Cabaña",
+          "Campamento Columbia"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cuánto duró la resistencia de la ciudad?",
+        "options": [
+          "Horas",
+          "Tres días",
+          "Tres semanas",
+          "Un mes"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 23
+  },
+  {
+    "chapter": "5.3",
+    "title": "El Pacto de Miami",
+    "event_date": "1957-11-01",
+    "region": "Internacional",
+    "latitude": 25.7617,
+    "longitude": -80.1918,
+    "environment_type": "internacional",
+    "narrative": "El 1 de noviembre de 1957, varias organizaciones opositoras a la tiranía —entre ellas el Directorio Revolucionario y grupos de la emigración— firmaron en Miami el llamado Pacto de Miami, para unificar la lucha contra Batista. Sin embargo, el Movimiento 26 de Julio rechazó aquel pacto: Fidel Castro respondió desde la Sierra que la lucha no podía dirigirse desde el exterior ni por fuerzas ajenas a la experiencia de la guerra, y que era el pueblo cubano, con los combatientes en las montañas, quien debía conducir el proceso. La respuesta de Fidel, divulgada en el documento «Se gesta una traición», reafirmó la independencia de la Revolución frente a los intereses de la política tradicional.",
+    "script": {
+      "intro": "Miami, 1 de noviembre de 1957. Dirigentes de la oposición tradicional firman un pacto lejos del campo de batalla.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "En un hotel de Miami, representantes de la oposición firman documentos con aire de negociación política."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Mientras tanto, en la Sierra Maestra, Fidel lee las noticias del pacto con sus combatientes."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "La Revolución no puede dirigirse desde el exterior. Es el pueblo, con sus combatientes, quien decide el destino de Cuba."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "El 26 de Julio rechaza el Pacto de Miami: «Se gesta una traición», responde la Sierra."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué hizo el Movimiento 26 de Julio frente al Pacto de Miami?",
+        "options": [
+          "Lo aceptó y firmó",
+          "Lo rechazó porque se dirigía desde el exterior",
+          "No opinó"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿Dónde se firmó el Pacto de Miami?",
+        "options": [
+          "En Miami",
+          "En La Habana",
+          "En la Sierra Maestra"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 24
+  },
+  {
+    "chapter": "5.4",
+    "title": "Radio Rebelde sale al aire",
+    "event_date": "1958-02-24",
+    "region": "Oriental",
+    "latitude": 20.04,
+    "longitude": -76.75,
+    "environment_type": "campamento",
+    "narrative": "El 24 de febrero de 1958, desde Ojo de Agua, en la Sierra Maestra, salió al aire Radio Rebelde, la emisora de la Revolución. Su lema era: \"En cada canción una verdad. En cada noticia una esperanza\".",
+    "script": {
+      "intro": "Ojo de Agua, Sierra Maestra, 24 de febrero de 1958. Un pequeño transmisor ronronea en medio del monte.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "Los rebeldes instalan la antena entre palmas reales."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Locutor",
+          "duration": 6,
+          "text": "Aquí Radio Rebelde, desde la Sierra Maestra. En cada canción una verdad, en cada noticia una esperanza."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 5,
+          "text": "La voz de la libertad rompe el silencio impuesto por la dictadura."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuándo salió al aire Radio Rebelde?",
+        "options": [
+          "24 de febrero de 1958",
+          "13 de marzo de 1957",
+          "2 de diciembre de 1956",
+          "26 de julio de 1953"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cuál era el lema de Radio Rebelde?",
+        "options": [
+          "\"Patria o Muerte\"",
+          "\"En cada canción una verdad, en cada noticia una esperanza\"",
+          "\"La historia me absolverá\"",
+          "\"Ahora sí ganamos la guerra\""
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 25
+  },
+  {
+    "chapter": "5.4",
+    "title": "Segundo Frente Oriental Frank País",
+    "event_date": "1958-03-11",
+    "region": "Oriental",
+    "latitude": 20.27,
+    "longitude": -75.53,
+    "environment_type": "sierra",
+    "narrative": "El 11 de marzo de 1958, el comandante Raúl Castro abrió el Segundo Frente Oriental Frank País en la Sierra Cristal, al norte de Oriente, en honor al mártir asesinado por la tiranía en julio de 1957. Allí se organizaron nuevas columnas guerrilleras que extendieron el territorio libre desde el norte de la provincia hasta las cercanías de Santiago de Cuba. En el Segundo Frente se aplicaron las primeras leyes de la Revolución: la Ley de la Sierra, que garantizaba la reforma agraria y los derechos del campesinado, la organización de escuelas y la justicia revolucionaria. Su fundación demostró que la guerrilla dejaba de ser un grupo aislado para convertirse en un verdadero ejército popular con un programa.",
+    "script": {
+      "intro": "Sierra Cristal, 11 de marzo de 1958. Una columna rebelde se interna en nuevas montañas de la provincia de Oriente.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Raúl Castro encabeza la columna que sube hacia la Sierra Cristal con nuevos combatientes campesinos."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Raúl Castro",
+          "duration": 6,
+          "text": "Este frente llevará el nombre de Frank País, el mártir que nos enseñó a luchar también en las ciudades."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Los rebeldes establecen campamentos, escuelas y talleres: el Segundo Frente se convierte en territorio libre."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Con la Ley de la Sierra, el campesinado recibe tierras y derechos: la Revolución camina junto a la guerrilla."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quién fundó el Segundo Frente Oriental Frank País?",
+        "options": [
+          "Ernesto Che Guevara",
+          "Raúl Castro",
+          "Juan Almeida"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿Dónde se estableció este frente guerrillero?",
+        "options": [
+          "En la Sierra Cristal",
+          "En el Escambray",
+          "En la Sierra Maestra"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 26
+  },
+  {
+    "chapter": "5.4",
+    "title": "La huelga del 9 de abril",
+    "event_date": "1958-04-09",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "ciudad",
+    "narrative": "El 9 de abril de 1958, el Movimiento 26 de Julio convocó una huelga general revolucionaria contra la tiranía. La represión y la falta de coordinación la hicieron fracasar, pero la dictadura quedó debilitada y la lucha armada en las montañas continuó.",
+    "script": {
+      "intro": "La Habana, 9 de abril de 1958. La consigna de la huelga general recorre las fábricas.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "En algunas ciudades el pueblo se lanza a las calles."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "La represión y los bombardeos de los esbirros aplastan la huelga en La Habana."
+        },
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 5,
+          "text": "En la Sierra Maestra, la guerrilla aprende la lección: la insurrección debe marchar unida."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué ocurrió el 9 de abril de 1958?",
+        "options": [
+          "Una huelga general revolucionaria",
+          "El asalto al Moncada",
+          "La crisis de Octubre",
+          "La campaña de alfabetización"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué consecuencia tuvo el fracaso de la huelga?",
+        "options": [
+          "Terminó la dictadura",
+          "Debilitó la lucha armada",
+          "Fortalecí la unidad de la insurrección",
+          "Ninguna"
+        ],
+        "correct": 2
+      }
+    ],
+    "position": 27
+  },
+  {
+    "chapter": "5.4",
+    "title": "Reunión de Altos de Mompié",
+    "event_date": "1958-05-03",
+    "region": "Oriental",
+    "latitude": 20.08,
+    "longitude": -76.72,
+    "environment_type": "sierra",
+    "narrative": "El 3 de mayo de 1958, en Altos de Mompié se reunió la dirección del Movimiento 26 de Julio. Se decidió reorganizar las fuerzas rebeldes: Fidel quedó al frente del Ejército Rebelde y el Che y Camilo recibieron el mando de nuevas columnas para extender la guerra.",
+    "script": {
+      "intro": "Altos de Mompié, 3 de mayo de 1958. La dirección rebelde delibera en un bohío de la montaña.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "Los jefes guerrilleros discuten el futuro de la guerra."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "Organizaremos la guerra en todo el país. Crearemos nuevas columnas."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Ernesto Che Guevara y Camilo Cienfuegos reciben el mando de columnas para invadir Occidente."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué se decidió en la reunión de Altos de Mompié?",
+        "options": [
+          "La rendición de la guerrilla",
+          "Reorganizar y extender la guerra rebelde",
+          "La alianza con la dictadura",
+          "El fin de la guerra"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué jefes recibieron el mando de nuevas columnas?",
+        "options": [
+          "Frank País y José Antonio",
+          "Che Guevara y Camilo Cienfuegos",
+          "Raúl y Almeida",
+          "Los hermanos Saíz"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 28
+  },
+  {
+    "chapter": "5.4",
+    "title": "La ofensiva de verano de la tiranía",
+    "event_date": "1958-05-24",
+    "region": "Oriental",
+    "latitude": 20.05,
+    "longitude": -76.99,
+    "environment_type": "sierra",
+    "narrative": "En mayo de 1958, Batista lanzó una gran ofensiva con más de diez mil soldados para aniquilar al Ejército Rebelde. Los rebeldes resistieron y vencieron en combates como los de El Jigüe y Santo Domingo, en julio. La derrota de la ofensiva fue decisiva para la guerra.",
+    "script": {
+      "intro": "Sierra Maestra, 24 de mayo de 1958. Miles de soldados de la dictadura suben a las montañas.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Aviones y artillería bombardean las lomas. La guerrilla se repliega a posiciones seguras."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 7,
+          "text": "En El Jigüe y Santo Domingo, los rebeldes cercan y derrotan a las columnas enemigas."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "En agosto, la gran ofensiva se ha convertido en una gran derrota para la tiranía."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué fue la \"ofensiva de verano\"?",
+        "options": [
+          "Una campaña de alfabetización",
+          "El gran ataque de la dictadura contra la guerrilla",
+          "Una huelga general",
+          "Un desembarco enemigo"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué combates destacaron en la defensa rebelde?",
+        "options": [
+          "El Jigüe y Santo Domingo",
+          "La Plata y El Uvero",
+          "Moncada y Bayamo",
+          "Yaguajay y Santa Clara"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 29
+  },
+  {
+    "chapter": "5.4",
+    "title": "Columnas invasoras: rumbo a Occidente",
+    "event_date": "1958-08-21",
+    "region": "Oriental",
+    "latitude": 20.0,
+    "longitude": -76.8,
+    "environment_type": "sierra",
+    "narrative": "En agosto de 1958, la Columna 8 \"Ciro Redondo\", al mando del Che, y la Columna 2 \"Antonio Maceo\", al mando de Camilo Cienfuegos, partieron de la Sierra Maestra para llevar la guerra al centro y occidente de Cuba, pese a las dificultades del terreno.",
+    "script": {
+      "intro": "Agosto de 1958. Dos columnas rebeldes se despiden en la Sierra Maestra.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "Che y Camilo parten con sus hombres hacia Occidente, con la consigna: \"No hay deber más grande que cumplir lo que se ha prometido\"."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Semanas de marcha por llanuras y pantanos; el Che llega a Las Villas y Camilo al Escambray."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Camilo Cienfuegos",
+          "duration": 5,
+          "text": "Hacia Occidente, con la Revolución siempre."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué columnas partieron hacia Occidente en agosto de 1958?",
+        "options": [
+          "La 2 de Camilo y la 8 del Che",
+          "La 1 de Fidel y la 4 de Raúl",
+          "La 3 de Almeida y la 6 de Crespo",
+          "Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cuál era el propósito de las columnas invasoras?",
+        "options": [
+          "Descansar en la llanura",
+          "Extender la guerra al centro y occidente",
+          "Atacar Santiago",
+          "Embarcar hacia México"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 30
+  },
+  {
+    "chapter": "5.4",
+    "title": "Columna 8 Ciro Redondo hacia Las Villas",
+    "event_date": "1958-08-31",
+    "region": "Central",
+    "latitude": 21.93,
+    "longitude": -80.1,
+    "environment_type": "bosque",
+    "narrative": "En agosto de 1958, en la reunión de Altos de Mompié, Fidel Castro ordenó la invasión hacia el occidente del país: las columnas invasoras llevarían la guerra a todo el territorio nacional. El 31 de agosto, la Columna 8 Ciro Redondo, al mando del comandante Ernesto Che Guevara, y la Columna 2 Antonio Maceo, dirigida por Camilo Cienfuegos, iniciaron la marcha hacia Las Villas. La columna del Che recorrió la llanura de Camagüey sorteando las persecuciones de la aviación y las columnas del ejército enemigo, en una caminata nocturna y agotadora que duró varias semanas. Tras un viaje de grandes sacrificios, los invasores llegaron al Escambray para organizar la lucha guerrillera en el centro del país.",
+    "script": {
+      "intro": "Sierra Maestra, agosto de 1958. Columnas de rebeldes se preparan para la marcha más larga de la guerra.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "El Che y Camilo se despiden de Fidel en el campamento antes de partir hacia el occidente."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Ernesto Che Guevara",
+          "duration": 6,
+          "text": "Vamos a llevar la guerra a todas partes. El Escambray nos espera para unir a todo el pueblo."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "De día las columnas duermen en los bosques; de noche avanzan por la llanura camagüeyana esquivando al enemigo."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Tras semanas de marcha agotadora, la Columna 8 llega a las montañas del Escambray: la guerra llega al centro de Cuba."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quién comandaba la Columna 8 Ciro Redondo?",
+        "options": [
+          "Ernesto Che Guevara",
+          "Camilo Cienfuegos",
+          "Raúl Castro"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Cuál era el objetivo de las columnas invasoras?",
+        "options": [
+          "Huir de la Sierra",
+          "Extender la guerra a todo el territorio nacional",
+          "Negociar con la tiranía"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 31
+  },
+  {
+    "chapter": "5.4",
+    "title": "Tercer Frente Oriental Mario Muñoz",
+    "event_date": "1958-09-03",
+    "region": "Oriental",
+    "latitude": 20.12,
+    "longitude": -75.25,
+    "environment_type": "sierra",
+    "narrative": "El 3 de septiembre de 1958, el comandante Juan Almeida Bosque fundó el Tercer Frente Oriental Mario Muñoz, en honor al médico que murió heroicamente durante el asalto al cuartel Moncada. El frente se estableció en el área comprendida entre la Sierra Maestra y las cercanías de Guantánamo, donde la guerrilla de Almeida libró importantes combates y extendió el territorio liberado hacia el llano. La apertura de los frentes II y III completó el cerco rebelde sobre la ciudad de Santiago de Cuba y demostró que el Ejército Rebelde, nacido pequeño en el Granma, se había convertido en una fuerza nacional capaz de librar la guerra en todo el territorio de Oriente.",
+    "script": {
+      "intro": "Al oeste de la Sierra Maestra, 3 de septiembre de 1958. Una columna rebelde ocupa nuevas posiciones.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Juan Almeida pasa revista a los combatientes en el nuevo campamento del Tercer Frente."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Juan Almeida",
+          "duration": 6,
+          "text": "Este frente lleva el nombre del doctor Mario Muñoz, mártir del Moncada. Su ejemplo nos acompaña en cada combate."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Los rebeldes combaten contra las guarniciones enemigas y avanzan hacia las cercanías de Guantánamo."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Con los frentes II y III, Oriente queda en manos de la guerrilla: el cerco a Santiago de Cuba se estrecha."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quién fundó el Tercer Frente Oriental?",
+        "options": [
+          "Juan Almeida",
+          "Camilo Cienfuegos",
+          "Raúl Castro"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿En honor a quién lleva su nombre el Tercer Frente?",
+        "options": [
+          "Al médico Mario Muñoz, mártir del Moncada",
+          "A José Martí",
+          "A Frank País"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 32
+  },
+  {
+    "chapter": "5.4",
+    "title": "Leyes de la Sierra Maestra",
+    "event_date": "1958-10-10",
+    "region": "Oriental",
+    "latitude": 19.98,
+    "longitude": -76.78,
+    "environment_type": "campamento",
+    "narrative": "El 10 de octubre de 1958, en la Sierra Maestra, la Revolución dictó la Ley No. 2, que prohibía las elecciones de la dictadura, y la Ley No. 3 de Reforma Agraria, que entregaba la tierra a los campesinos de las zonas liberadas.",
+    "script": {
+      "intro": "Sierra Maestra, 10 de octubre de 1958. En plena guerra, la Revolución también legisla.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "En el campamento de La Plata se reúnen los campesinos."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "La Reforma Agraria dará la tierra a quien la trabaja: que no quede un solo campesino sin su parcela."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Nace así el programa de justicia social que acompañará a la Revolución."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué leyes dictó la Revolución el 10 de octubre de 1958?",
+        "options": [
+          "Ley de nacionalización y Ley de bancos",
+          "Ley No. 2 contra las elecciones y Ley No. 3 de Reforma Agraria",
+          "Ley de rentas y Ley laboral",
+          "Ley de impuestos y Ley de migración"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué prometía la Ley No. 3 de Reforma Agraria?",
+        "options": [
+          "La tierra a los terratenientes",
+          "La tierra a los campesinos",
+          "La tierra a los bancos",
+          "La tierra al ejército"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 33
+  },
+  {
+    "chapter": "5.4",
+    "title": "Combate de Guisa",
+    "event_date": "1958-11-30",
+    "region": "Oriental",
+    "latitude": 20.28,
+    "longitude": -76.54,
+    "environment_type": "campo",
+    "narrative": "Entre el 20 y el 30 de noviembre de 1958 se libró uno de los combates más importantes de la guerra: el combate de Guisa, en la llanura oriental. Las fuerzas dirigidas personalmente por Fidel Castro cercaron y combatieron a la guarnición enemiga durante diez días, rechazando numerosos refuerzos enviados por la tiranía por tierra y por aire. La victoria de Guisa fue decisiva: el Ejército Rebelde demostró que podía librar guerra de posiciones en el llano, no solo emboscadas en la montaña. Después de Guisa, la columna de Fidel inició el avance que culminaría semanas después con la ofensiva final sobre Santiago de Cuba.",
+    "script": {
+      "intro": "Llanura de Oriente, 20 de noviembre de 1958. Las fuerzas de Fidel cercan el poblado de Guisa.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Los rebeldes ocupan las alturas alrededor de Guisa y tienden el cerco a la guarnición enemiga."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "La aviación de la tiranía bombardea las posiciones rebeldes, que resisten el fuego."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "¡Que vengan todos sus refuerzos! Aquí los esperamos. ¡La guerra se está ganando!"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Tras diez días de combate, Guisa es liberada: el Ejército Rebelde ya no es solo una guerrilla de montaña."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quién dirigió personalmente el combate de Guisa?",
+        "options": [
+          "Fidel Castro",
+          "El Che Guevara",
+          "Camilo Cienfuegos"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué demostró la victoria de Guisa?",
+        "options": [
+          "Que el Ejército Rebelde podía combatir en el llano",
+          "Que la guerra terminó en 1957",
+          "Que la guerrilla solo luchaba de noche"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 34
+  },
+  {
+    "chapter": "5.4",
+    "title": "Batalla de Santa Clara",
+    "event_date": "1958-12-29",
+    "region": "Central",
+    "latitude": 22.407,
+    "longitude": -79.965,
+    "environment_type": "ciudad",
+    "narrative": "Entre el 29 y el 31 de diciembre de 1958, las tropas del Che tomaron Santa Clara. Los rebeldes descarrilaron el tren blindado con el que la dictadura enviaba refuerzos y la ciudad cayó en sus manos. Fue la acción que selló el destino de la tiranía.",
+    "script": {
+      "intro": "Santa Clara, 29 de diciembre de 1958. La columna del Che ataca la ciudad, último bastión de la dictadura en el centro.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 7,
+          "text": "Los rebeldes asaltan los edificios y cercan la ciudad."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 7,
+          "text": "El tren blindado, cargado de soldados, es descarrilado y su tripulación se rinde."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "El 1ro de enero, Batista huye del país. La Revolución ha triunfado."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Quién dirigió la toma de Santa Clara?",
+        "options": [
+          "Camilo Cienfuegos",
+          "Ernesto Che Guevara",
+          "Raúl Castro",
+          "Juan Almeida"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué acción destacó en la batalla de Santa Clara?",
+        "options": [
+          "El descarrilamiento del tren blindado",
+          "El bombardeo de la ciudad",
+          "El asalto a la base naval",
+          "La rendición de la guerrilla"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 35
+  },
+  {
+    "chapter": "5.4",
+    "title": "Triunfo de la Revolución: el 1ro de enero de 1959",
+    "event_date": "1959-01-01",
+    "region": "Oriental",
+    "latitude": 20.021,
+    "longitude": -75.8295,
+    "environment_type": "plaza",
+    "narrative": "En la madrugada del 1ro de enero de 1959, Batista huyó del país. Mientras el ejército conspiraba para un golpe, Fidel llamó por radio a la huelga general y ordenó a Camilo y al Che tomar La Cabaña y Columbia. El pueblo salió a las calles: la Revolución triunfaba.",
+    "script": {
+      "intro": "Madrugada del 1ro de enero de 1959. Batista abandona el país mientras el pueblo celebra.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Miles de personas salen a las calles: ha caído la tiranía."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "¡Revolución, sí; golpe militar, no! ¡Pueblo, a la calle!"
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Camilo toma Columbia y el Che la fortaleza de La Cabaña: el ejército de la dictadura se rinde."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "En Santiago, Fidel proclama la victoria ante una multitud que lo esperaba."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué hizo Fidel el 1ro de enero de 1959 al conocer la huida de Batista?",
+        "options": [
+          "Proclamó la huelga general y la entrada de las columnas rebeldes",
+          "Llamó a negociar",
+          "Declaró la guerra a Estados Unidos",
+          "Se exilió"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué fortalezas tomaron Camilo y el Che?",
+        "options": [
+          "El Morro y La Punta",
+          "Columbia y La Cabaña",
+          "El Moncada y Cayo Loco",
+          "Yaguajay y El Escambray"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 36
+  },
+  {
+    "chapter": "5.4",
+    "title": "La Caravana de la Libertad",
+    "event_date": "1959-01-08",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "ciudad",
+    "narrative": "El 8 de enero de 1959, Fidel Castro entró en La Habana al frente de la Caravana de la Libertad, recibido por miles de personas. En el campamento militar de Columbia, ante un millón de cubanos, habló de la nueva etapa que comenzaba para el país.",
+    "script": {
+      "intro": "La Habana, 8 de enero de 1959. Multitudes enteras reciben a la Caravana de la Libertad.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "boom",
+          "duration": 7,
+          "text": "Tanquetas y jeeps avanzan entre la multitud que grita \"¡Fidel! ¡Fidel!\""
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "Hemos venido para que la paz sea estable y para que no haya más engaños ni desilusiones."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Palomas blancas se posan sobre los hombros del joven comandante: un símbolo de paz y esperanza."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuándo llegó Fidel Castro a La Habana?",
+        "options": [
+          "1ro de enero de 1959",
+          "8 de enero de 1959",
+          "26 de julio de 1953",
+          "17 de mayo de 1959"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Dónde habló Fidel al llegar a La Habana?",
+        "options": [
+          "En el Capitolio",
+          "En Columbia",
+          "En el Palacio Presidencial",
+          "En la Universidad"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 37
+  },
+  {
+    "chapter": "6.1",
+    "title": "Fidel asume como Primer Ministro",
+    "event_date": "1959-02-16",
+    "region": "Occidental",
+    "latitude": 23.134,
+    "longitude": -82.358,
+    "environment_type": "palacio",
+    "narrative": "Después del triunfo de la Revolución, el 16 de febrero de 1959, Fidel Castro asumió el cargo de Primer Ministro del Gobierno Revolucionario, sustituyendo a José Miró Cardona, que había renunciado por discrepancias con el rumbo del proceso. La decisión, aclamada por el pueblo, fortaleció el aparato estatal bajo el indiscutible liderazgo de Fidel. Desde el Palacio Presidencial, el nuevo gobierno comenzó a aplicar con rapidez el programa de la Revolución: la Ley de Reforma Agraria, la rebaja de los alquileres, la confiscación de bienes malversados y la nacionalización de los servicios públicos. El pueblo, que llenaba las plazas, respaldaba cada medida con un apoyo arrollador.",
+    "script": {
+      "intro": "La Habana, 16 de febrero de 1959. El Palacio Presidencial se llena de pueblo que celebra el rumbo de la Revolución.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Multitudes se agolpan frente al Palacio Presidencial mientras Fidel llega a asumir su cargo."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "La Revolución no se detiene: el poder está con el pueblo, y el pueblo quiere justicia, tierra y libertad."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "El nuevo gobierno anuncia la aplicación acelerada del programa revolucionario: reforma agraria y leyes sociales."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Con Fidel al frente del gobierno, la Revolución se fortalece y comienza a transformar la vida de los cubanos."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué cargo asumió Fidel Castro el 16 de febrero de 1959?",
+        "options": [
+          "Presidente de la República",
+          "Primer Ministro",
+          "Jefe del Ejército"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "¿A quién sustituyó Fidel en el cargo?",
+        "options": [
+          "A Manuel Urrutia",
+          "A José Miró Cardona",
+          "A Osvaldo Dorticós"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 38
+  },
+  {
+    "chapter": "6.1",
+    "title": "Primera Ley de Reforma Agraria",
+    "event_date": "1959-05-17",
+    "region": "Oriental",
+    "latitude": 19.98,
+    "longitude": -76.78,
+    "environment_type": "campamento",
+    "narrative": "El 17 de mayo de 1959, en La Plata, Sierra Maestra, se firmó la Primera Ley de Reforma Agraria, que limitó la gran propiedad territorial y entregó la tierra a los campesinos. Estados Unidos, dueño de enormes latifundios, comenzó a reaccionar contra Cuba.",
+    "script": {
+      "intro": "La Plata, Sierra Maestra, 17 de mayo de 1959. Campesinos de toda la región se congregan junto al bohío donde se firmará la ley.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "Fidel firma la ley en presencia de los campesinos."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "La Reforma Agraria es la base de la verdadera independencia de Cuba."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Los campesinos reciben títulos de sus tierras. La gran propiedad agraria llega a su fin."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Dónde se firmó la Primera Ley de Reforma Agraria?",
+        "options": [
+          "En La Habana",
+          "En La Plata, Sierra Maestra",
+          "En Santiago de Cuba",
+          "En Playa Girón"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué estableció esta ley?",
+        "options": [
+          "La nacionalización de los bancos",
+          "El límite a la gran propiedad y la entrega de tierras a los campesinos",
+          "La reducción de las rentas",
+          "La creación del Ministerio de Educación"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 39
+  },
+  {
+    "chapter": "6.1",
+    "title": "Muerte de Camilo Cienfuegos",
+    "event_date": "1959-10-28",
+    "region": "Central",
+    "latitude": 21.7,
+    "longitude": -80.9,
+    "environment_type": "mar",
+    "narrative": "El 28 de octubre de 1959, Cuba recibió una noticia que entristeció a todo el pueblo: el comandante Camilo Cienfuegos, el «héroe del pueblo», desapareció en un accidente aéreo cuando regresaba de Camagüey a La Habana. Camilo, jefe del Estado Mayor del Ejército Rebelde y símbolo del buen humor y la valentía de la Revolución, se había ganado el cariño de los cubanos por su sencillez y su entrega. Durante días, el pueblo y sus compañeros lo buscaron por tierra y mar sin resultados. Fidel Castro, cada noche, repetía ante la radio la pregunta que se hizo famosa: «¿No se ha presentado Camilo?». Su desaparición se convirtió en una de las heridas más dolorosas de la Revolución y en un símbolo eterno de la fidelidad revolucionaria.",
+    "script": {
+      "intro": "Mar Caribe, 28 de octubre de 1959. Una avioneta sobrevuela el mar rumbo a La Habana.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "La avioneta de Camilo Cienfuegos se pierde entre las nubes sobre el mar, en el viaje de regreso de Camagüey."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Barcos y aviones recorren el mar y la costa en busca del comandante: el pueblo entero espera con angustia."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "¿No se ha presentado Camilo?"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 7,
+          "text": "El «héroe del pueblo» no regresó. Su ejemplo de fidelidad y alegría quedó para siempre en el corazón de Cuba."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Cuándo desapareció Camilo Cienfuegos?",
+        "options": [
+          "El 28 de octubre de 1959",
+          "El 1 de enero de 1959",
+          "El 26 de julio de 1958"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué pregunta repetía Fidel cada noche tras la desaparición?",
+        "options": [
+          "¿Dónde está el Che?",
+          "¿No se ha presentado Camilo?",
+          "¿Quién manda ahora?"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 40
+  },
+  {
+    "chapter": "6.1",
+    "title": "La explosión del La Coubre",
+    "event_date": "1960-03-04",
+    "region": "Occidental",
+    "latitude": 23.136,
+    "longitude": -82.348,
+    "environment_type": "ciudad",
+    "narrative": "El 4 de marzo de 1960 explotó en el puerto de La Habana el vapor francés La Coubre, cargado de armas y municiones, causando cerca de 80 muertos y cientos de heridos. En el sepelio de las víctimas, Fidel Castro proclamó por primera vez la consigna \"¡Patria o Muerte!\".",
+    "script": {
+      "intro": "Puerto de La Habana, 4 de marzo de 1960. La ciudad se estremece con una tremenda explosión.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "Humo y llamas sobre el muelle: la nave La Coubre ha estallado en cadena."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Bomberos y pueblo corren a rescatar a los heridos entre los escombros."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 7,
+          "text": "En el sepelio masivo, Fidel lanza la consigna eterna: ¡Patria o Muerte!"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué ocurrió el 4 de marzo de 1960 en La Habana?",
+        "options": [
+          "La explosión del vapor La Coubre",
+          "El bombardeo de los aeropuertos",
+          "La nacionalización de la banca",
+          "La crisis de Octubre"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué consigna se escuchó por primera vez en ese sepelio?",
+        "options": [
+          "\"Venceremos\"",
+          "\"Patria o Muerte\"",
+          "\"Hasta la victoria siempre\"",
+          "\"La historia me absolverá\""
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 41
+  },
+  {
+    "chapter": "6.1",
+    "title": "Las Nacionalizaciones",
+    "event_date": "1960-08-06",
+    "region": "Occidental",
+    "latitude": 23.133,
+    "longitude": -82.383,
+    "environment_type": "plaza",
+    "narrative": "El 6 de agosto de 1960, como respuesta a las agresiones económicas de Estados Unidos, que había reducido drásticamente la cuota azucarera cubana, el gobierno revolucionario nacionalizó las 26 compañías azucareras norteamericanas y las refinerías de petróleo. Poco después, el 17 de septiembre, se nacionalizó la banca estadounidense, y el 15 de octubre se completó la nacionalización de los centrales y empresas que quedaban en manos norteamericanas. Con las nacionalizaciones de agosto y septiembre de 1960, casi la totalidad de la economía cubana pasó a manos del pueblo, rompiendo la dependencia económica que había dominado al país durante más de medio siglo. La Plaza de la Revolución fue testigo del respaldo multitudinario a cada medida.",
+    "script": {
+      "intro": "La Habana, 6 de agosto de 1960. La Plaza de la Revolución está repleta de pueblo.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Multitudes escuchan en la Plaza la respuesta de la Revolución a las agresiones de Estados Unidos."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "¡Han querido ahogarnos con la cuota azucarera, y les respondemos nacionalizando sus empresas! ¡Viva Cuba libre!"
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Los centrales azucareros y las refinerías pasan a manos del pueblo: la economía cubana deja de ser extranjera."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Con las nacionalizaciones, Cuba rompe la dependencia económica y conquista su soberanía completa."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué se nacionalizó el 6 de agosto de 1960?",
+        "options": [
+          "Las 26 compañías azucareras norteamericanas",
+          "Las escuelas privadas",
+          "Los hospitales"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué medida de Estados Unidos provocó las nacionalizaciones?",
+        "options": [
+          "La reducción de la cuota azucarera",
+          "El bloqueo naval",
+          "La expulsión de la OEA"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 42
+  },
+  {
+    "chapter": "6.1",
+    "title": "Nacen los Comités de Defensa de la Revolución",
+    "event_date": "1960-09-28",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "plaza",
+    "narrative": "El 28 de septiembre de 1960, durante un atentado contra Fidel Castro en La Habana, nació la idea de los Comités de Defensa de la Revolución (CDR): una organización de todo el pueblo para defender cada cuadra, cada centro de trabajo y cada escuela.",
+    "script": {
+      "intro": "La Habana, 28 de septiembre de 1960. Una explosión sacude la zona donde Fidel se dirige al pueblo.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Un petardo estalla: el pueblo reacciona indignado."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "Vamos a poner un sistema de vigilancia revolucionaria colectiva: un CDR en cada cuadra."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Nacen los Comités de Defensa de la Revolución, organización de masas de todo el pueblo."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuándo nacieron los CDR?",
+        "options": [
+          "28 de septiembre de 1960",
+          "4 de marzo de 1960",
+          "26 de julio de 1953",
+          "1ro de enero de 1959"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cuál es la labor de los CDR?",
+        "options": [
+          "Cobrar impuestos",
+          "La vigilancia y defensa revolucionaria en cada cuadra",
+          "Dirigir el gobierno",
+          "Organizar elecciones"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 43
+  },
+  {
+    "chapter": "6.1",
+    "title": "Ley de Reforma Urbana",
+    "event_date": "1960-10-14",
+    "region": "Occidental",
+    "latitude": 23.136,
+    "longitude": -82.36,
+    "environment_type": "ciudad",
+    "narrative": "El 14 de octubre de 1960 se promulgó la Ley de Reforma Urbana, una de las grandes conquistas sociales de la Revolución. La ley otorgaba a los inquilinos el derecho a la propiedad de la vivienda que ocupaban, mediante el pago de cuotas mensuales equivalentes a su antiguo alquiler, y a partir de ese momento ninguna familia cubana volvería a ser desalojada por no poder pagar la renta. La medida benefició a millones de personas, especialmente a los sectores más humildes, y completó el programa social de la Revolución iniciado con la Reforma Agraria. El pueblo, dueño ahora de sus casas, apoyó masivamente la decisión que eliminaba la especulación con la vivienda.",
+    "script": {
+      "intro": "La Habana, 14 de octubre de 1960. Las calles celebran la Ley de Reforma Urbana.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Familias de barrios humildes celebran frente a sus casas al conocer la nueva ley."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "La casa de cada cubano dejará de ser un negocio: será un hogar que le pertenece al pueblo."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Miles de inquilinos firman sus contratos: la vivienda pasa a ser propiedad de quienes la habitan."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Con la Reforma Urbana, la Revolución conquista una de las más grandes victorias sociales para las familias cubanas."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué otorgó la Ley de Reforma Urbana?",
+        "options": [
+          "El derecho a la propiedad de la vivienda para los inquilinos",
+          "Tierras a los campesinos",
+          "La libertad de prensa"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Cuándo se promulgó la Ley de Reforma Urbana?",
+        "options": [
+          "En enero de 1959",
+          "El 14 de octubre de 1960",
+          "En 1962"
+        ],
+        "answer": 1
+      }
+    ],
+    "position": 44
+  },
+  {
+    "chapter": "6.1",
+    "title": "El bloqueo de los Estados Unidos",
+    "event_date": "1960-10-19",
+    "region": "Internacional",
+    "latitude": 38.8977,
+    "longitude": -77.0365,
+    "environment_type": "internacional",
+    "narrative": "El 19 de octubre de 1960, el presidente de Estados Unidos, Dwight Eisenhower, decretó el embargo comercial total contra Cuba, como respuesta a las nacionalizaciones de las empresas norteamericanas. Nacía así el bloqueo económico, comercial y financiero que, recrudecido por gobiernos posteriores, ha afectado durante décadas al pueblo cubano, restringiendo sus compras y ventas en el mercado mundial y agrediendo sus derechos. Frente al bloqueo, la Revolución respondió fortaleciendo su comercio con la Unión Soviética y otros países, y defendiendo su soberanía. Con el tiempo, la comunidad internacional condenó masivamente el bloqueo en las Naciones Unidas, reconociéndolo como una agresión ilegal contra un pueblo soberano.",
+    "script": {
+      "intro": "Washington, 19 de octubre de 1960. En la Casa Blanca se firma una decisión que marcará la historia.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Funcionarios de Estados Unidos firman el decreto de embargo comercial total contra Cuba."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "En los puertos cubanos, los barcos reorientan su comercio hacia nuevos socios: la URSS y los países socialistas."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 7,
+          "text": "El bloqueo económico, comercial y financiero afectará por décadas al pueblo cubano, sin lograr doblegar su soberanía."
+        },
+        {
+          "kind": "shot",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Años después, la Asamblea General de las Naciones Unidas condena año tras año el bloqueo por abrumadora mayoría."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Quién decretó el bloqueo comercial contra Cuba en 1960?",
+        "options": [
+          "El presidente Dwight Eisenhower",
+          "El presidente John F. Kennedy",
+          "El Congreso de Estados Unidos en 1990"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Cuándo se decretó el embargo comercial total?",
+        "options": [
+          "El 19 de octubre de 1960",
+          "El 1 de enero de 1959",
+          "El 26 de julio de 1953"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 45
+  },
+  {
+    "chapter": "6.1",
+    "title": "Campaña de Alfabetización",
+    "event_date": "1961-01-05",
+    "region": "Central",
+    "latitude": 21.9333,
+    "longitude": -79.4333,
+    "environment_type": "escuela",
+    "narrative": "En 1961, más de cien mil jóvenes alfabetizadores salieron a escuelas, campos y montañas para enseñar a leer y escribir a todo el pueblo. El 5 de enero cayó asesinado el maestro voluntario Conrado Benítez, y el 22 de diciembre Cuba fue declarada Territorio Libre de Analfabetismo.",
+    "script": {
+      "intro": "1961, Año de la Educación. Campesinos y jóvenes alfabetizadores se reúnen bajo un árbol, con la cartilla \"Venceremos\" en las manos.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "Un joven alfabetizador enseña a un campesino a leer: \"Hola, yo tengo una tierra y una cartilla\"."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Los bandidos asesinan a Conrado Benítez en las montañas: todo el país se moviliza para honrarlo."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "El 22 de diciembre de 1961, Cuba se declara Territorio Libre de Analfabetismo."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿En qué año se realizó la Campaña de Alfabetización?",
+        "options": [
+          "1959",
+          "1961",
+          "1962",
+          "1965"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Cómo se le llamó a Cuba el 22 de diciembre de 1961?",
+        "options": [
+          "Territorio Libre de Analfabetismo",
+          "Territorio Libre de América",
+          "País de los brazos cruzados",
+          "República Escolar"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 46
+  },
+  {
+    "chapter": "6.1",
+    "title": "Bombardeo de los aeropuertos y carácter socialista",
+    "event_date": "1961-04-16",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "plaza",
+    "narrative": "El 15 de abril de 1961, aviones de Estados Unidos bombardearon los aeropuertos cubanos. En el sepelio de las víctimas, el 16 de abril, el pueblo respondió a la agresión y Fidel proclamó el carácter socialista de la Revolución.",
+    "script": {
+      "intro": "La Habana, 16 de abril de 1961. Miles de milicianos y combatientes acompañan los féretros de las víctimas del bombardeo.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "Aviones con estrellas blancas atacan los aeropuertos en la madrugada del 15 de abril."
+        },
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 7,
+          "text": "Con fusiles y machetes, el pueblo llena la calle 23 en el sepelio de las víctimas."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "¡Viva la Revolución socialista! ¡Viva el socialismo!"
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 5,
+          "text": "Todos los milicianos alzaron sus armas: \"¡Se va a pelear!\""
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué ocurrió el 15 de abril de 1961?",
+        "options": [
+          "El bombardeo de los aeropuertos cubanos",
+          "La victoria de Girón",
+          "La fundación del PCC",
+          "La crisis de Octubre"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué proclamó Fidel el 16 de abril de 1961?",
+        "options": [
+          "El carácter socialista de la Revolución",
+          "La nueva Constitución",
+          "La Reforma Agraria",
+          "El bloqueo de la OEA"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 47
+  },
+  {
+    "chapter": "6.1",
+    "title": "Victoria de Playa Girón",
+    "event_date": "1961-04-17",
+    "region": "Central",
+    "latitude": 22.0653,
+    "longitude": -81.0333,
+    "environment_type": "playa",
+    "narrative": "El 17 de abril de 1961, mercenarios organizados por Estados Unidos invadieron Playa Girón. Milicianos y milicias, en solo 66 horas, derrotaron a la invasión. El 19 de abril, el pueblo cubano conquistó la primera gran victoria del socialismo en América.",
+    "script": {
+      "intro": "Playa Girón, 17 de abril de 1961. Barcos enemigos desembarcan mercenarios en la Ciénaga de Zapata.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "Los invasores avanzan en camiones bajo el fuego de la artillería cubana."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 7,
+          "text": "Milicianos, milicianas y tropas regulares convergen hacia Girón."
+        },
+        {
+          "kind": "shot",
+          "cam": "boom",
+          "duration": 7,
+          "text": "El 19 de abril, el último reducto enemigo se rinde en Girón. Son 66 horas de combate."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "El pueblo en armas derrotó la invasión: primera gran victoria del socialismo en América Latina."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuánto duró la invasión de Playa Girón?",
+        "options": [
+          "66 horas",
+          "66 días",
+          "6 meses",
+          "6 horas"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Quiénes derrotaron la invasión mercenaria?",
+        "options": [
+          "Solo el ejército soviético",
+          "Milicianos y pueblo en armas",
+          "Las Naciones Unidas",
+          "La Marina de EE.UU."
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 48
+  },
+  {
+    "chapter": "6.1",
+    "title": "Nacionalización de la Enseñanza",
+    "event_date": "1961-06-06",
+    "region": "Occidental",
+    "latitude": 23.125,
+    "longitude": -82.385,
+    "environment_type": "escuela",
+    "narrative": "En 1961, declarado Año de la Educación, la Revolución acometió la mayor transformación educativa de la historia de Cuba. El 6 de junio de 1961 se promulgó la Ley de Nacionalización de la Enseñanza, que estableció que la educación sería función del Estado, gratuita y al alcance de todos. Miles de jóvenes se convirtieron en maestros voluntarios y brigadistas de alfabetización, llevando la luz del saber a los rincones más apartados del país. Con la nacionalización de la enseñanza, las escuelas privadas pasaron al Estado y se unificó el sistema educativo, garantizando que ningún niño cubano quedara fuera de las aulas. Fue el complemento decisivo de la Campaña de Alfabetización que eliminó el analfabetismo.",
+    "script": {
+      "intro": "La Habana, 6 de junio de 1961. El Año de la Educación transforma las escuelas de toda Cuba.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Niños de todo el país entran a escuelas públicas que pronto abrirán sus puertas a todos por igual."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Maestro",
+          "duration": 6,
+          "text": "A partir de hoy la educación es de todos: cada niño cubano tiene derecho a aprender."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Brigadas de maestros jóvenes se preparan para llevar la escuela a los campos y las montañas."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Con la Nacionalización de la Enseñanza, Cuba se convierte en el primer país de América en eliminar el analfabetismo."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué estableció la Ley de Nacionalización de la Enseñanza?",
+        "options": [
+          "Que la educación sería función del Estado y gratuita",
+          "Que solo estudiarían los ricos",
+          "Que las escuelas pasarían a manos privadas"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Por qué 1961 se llamó Año de la Educación?",
+        "options": [
+          "Por la Campaña de Alfabetización y las leyes educativas",
+          "Porque se construyó una sola escuela",
+          "Porque se cerraron las universidades"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 49
+  },
+  {
+    "chapter": "6.2",
+    "title": "Expulsión de Cuba de la OEA",
+    "event_date": "1962-01-22",
+    "region": "Internacional",
+    "latitude": -34.9094,
+    "longitude": -54.9478,
+    "environment_type": "internacional",
+    "narrative": "En enero de 1962, en la VIII Reunión de Consulta de la OEA, celebrada en Punta del Este (Uruguay), Estados Unidos impuso la expulsión de Cuba de la organización. Cuba respondió defendiendo su derecho a la libre determinación.",
+    "script": {
+      "intro": "Punta del Este, Uruguay, enero de 1962. Los cancilleres americanos se reúnen contra Cuba.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "En la sala de conferencias, la delegación cubana denuncia la manipulación de Estados Unidos."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Raúl Roa",
+          "duration": 6,
+          "text": "Cuba no se vende, Cuba se respeta."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Se impone la expulsión de Cuba de la OEA, un gesto de la política imperialista contra la Revolución."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Dónde se celebró la reunión que expulsó a Cuba de la OEA?",
+        "options": [
+          "Punta del Este, Uruguay",
+          "La Habana, Cuba",
+          "Washington, EE.UU.",
+          "Caracas, Venezuela"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué defendió Cuba ante la expulsión?",
+        "options": [
+          "La entrega de la Revolución",
+          "Su derecho a la libre determinación",
+          "La integración a la OEA",
+          "El retorno de Batista"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 50
+  },
+  {
+    "chapter": "6.2",
+    "title": "La Segunda Declaración de La Habana",
+    "event_date": "1962-02-04",
+    "region": "Occidental",
+    "latitude": 23.124,
+    "longitude": -82.386,
+    "environment_type": "plaza",
+    "narrative": "El 4 de febrero de 1962, el pueblo reunido en la Plaza de la Revolución aprobó la Segunda Declaración de La Habana, que denunciaba el imperialismo y proclamaba la unión de los pueblos de América Latina en su lucha por la independencia.",
+    "script": {
+      "intro": "Plaza de la Revolución, La Habana, 4 de febrero de 1962. Una inmensa multitud responde a la ofensa de la OEA.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Cientos de miles de personas llenan la plaza ante la noche cerrada."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "¡A la ofensa de la OEA, la respuesta de la Segunda Declaración de La Habana!"
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Brazos y machetes se alzan: el pueblo de América marcha hacia su liberación."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuándo se proclamó la Segunda Declaración de La Habana?",
+        "options": [
+          "4 de febrero de 1962",
+          "22 de diciembre de 1961",
+          "17 de abril de 1961",
+          "1ro de enero de 1959"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué proclamaba este documento?",
+        "options": [
+          "La unión de los pueblos latinoamericanos contra el imperialismo",
+          "La integración a la OEA",
+          "El fin del socialismo",
+          "La alianza con Batista"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 51
+  },
+  {
+    "chapter": "6.2",
+    "title": "La Crisis de Octubre",
+    "event_date": "1962-10-22",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "ciudad",
+    "narrative": "En octubre de 1962, Estados Unidos decretó el bloqueo naval de Cuba tras el descubrimiento de los cohetes soviéticos en la isla. El mundo estuvo al borde de la guerra nuclear. El 28 de octubre se alcanzó un acuerdo y Cuba proclamó sus Cinco Puntos para la paz.",
+    "script": {
+      "intro": "La Habana, 22 de octubre de 1962. La radio anuncia el bloqueo naval de Estados Unidos contra la isla.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "Buques de guerra enemigos rodean la isla mientras las sirenas suenan en las ciudades."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 7,
+          "text": "El pueblo cubano se moviliza con sus armas: no habrá rendición."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "Si el imperialismo quiere la guerra, la tendrá, pero pagará muy caro."
+        },
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "El 28 de octubre se restablece la paz, y Cuba defiende sus Cinco Puntos para la paz mundial."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué fue la Crisis de Octubre?",
+        "options": [
+          "Un conflicto entre Cuba y la URSS",
+          "El enfrentamiento entre EE.UU. y la URSS por los cohetes en Cuba",
+          "Una huelga general",
+          "Una batalla naval en Girón"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué proclamó Cuba para garantizar la paz?",
+        "options": [
+          "Los Cinco Puntos",
+          "La entrega de los cohetes",
+          "La entrada en la OTAN",
+          "El retorno de Batista"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 52
+  },
+  {
+    "chapter": "6.2",
+    "title": "Fin de la Crisis de Octubre",
+    "event_date": "1962-11-20",
+    "region": "Occidental",
+    "latitude": 23.133,
+    "longitude": -82.383,
+    "environment_type": "plaza",
+    "narrative": "El 20 de noviembre de 1962, el presidente de Estados Unidos, John F. Kennedy, levantó la cuarentena naval impuesta a Cuba, poniendo fin a la Crisis de Octubre. El acuerdo entre la Unión Soviética y Estados Unidos había establecido el retiro de los cohetes soviéticos de Cuba a cambio del compromiso de no invadir la isla. La crisis, la más peligrosa de la Guerra Fría, había llevado al mundo al borde de una guerra nuclear, y su solución pacífica constituyó una victoria de la razón y de la soberanía cubana. Cuba había resistido la presión del imperialismo más poderoso de la tierra y reafirmado su derecho a escoger su propio camino.",
+    "script": {
+      "intro": "La Habana, 20 de noviembre de 1962. La tensión de los trece días de octubre se disipa.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "En Washington se anuncia el fin de la cuarentena naval contra Cuba."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "En Cuba, el pueblo respira aliviado: la amenaza de guerra nuclear queda atrás."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 7,
+          "text": "Cuba no se doblegó. Salimos de la crisis más unidos, más firmes y más libres que nunca."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "La Crisis de Octubre enseñó al mundo el precio de la guerra y la fuerza de la soberanía de los pueblos."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Cuándo se levantó la cuarentena naval contra Cuba?",
+        "options": [
+          "El 20 de noviembre de 1962",
+          "El 22 de octubre de 1962",
+          "El 1 de enero de 1963"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué comprometió Estados Unidos en el acuerdo que puso fin a la crisis?",
+        "options": [
+          "No invadir Cuba",
+          "Entregar la base de Guantánamo",
+          "Pagar indemnizaciones"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 53
+  },
+  {
+    "chapter": "6.2",
+    "title": "El huracán Flora y la solidaridad",
+    "event_date": "1963-10-04",
+    "region": "Oriental",
+    "latitude": 22.412,
+    "longitude": -83.6918,
+    "environment_type": "ciudad",
+    "narrative": "En octubre de 1963, el huracán Flora azotó con violencia la región oriental del país, causando gran destrucción. El pueblo entero, en una impresionante muestra de solidaridad, se movilizó para rescatar, alojar y apoyar a los damnificados.",
+    "script": {
+      "intro": "Oriente de Cuba, octubre de 1963. El viento y las lluvias del huracán Flora azotan la región.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Ríos desbordados y viviendas destruidas en el paso del huracán."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 7,
+          "text": "El pueblo se moviliza: escuelas, hospitales y todo el país acogen a los damnificados."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Frente a la furia de la naturaleza, la solidaridad revolucionaria del pueblo cubano no descansó."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué huracán afectó a Cuba en octubre de 1963?",
+        "options": [
+          "Flora",
+          "Katrina",
+          "Mitch",
+          "Gustav"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cómo respondió el pueblo cubano ante el desastre?",
+        "options": [
+          "Se paralizó",
+          "Con una gran movilización solidaria",
+          "Emigró en masa",
+          "Con indiferencia"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 54
+  },
+  {
+    "chapter": "6.2",
+    "title": "Segunda Ley de Reforma Agraria",
+    "event_date": "1963-10-04",
+    "region": "Occidental",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "environment_type": "campamento",
+    "narrative": "El 4 de octubre de 1963 se promulgó la Segunda Ley de Reforma Agraria, que nacionalizó las fincas que superaban las 67 hectáreas. Afectó a más de diez mil terratenientes y fortaleció la economía socialista en el campo.",
+    "script": {
+      "intro": "Campo cubano, 4 de octubre de 1963. Los campesinos se reúnen para conocer la nueva ley.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "En las fincas, los grandes terratenientes pierden sus tierras en beneficio del pueblo."
+        },
+        {
+          "kind": "action",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Miles de hectáreas pasan al estado y a las cooperativas."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Campesino",
+          "duration": 5,
+          "text": "Ahora sí, la tierra es del que la trabaja."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué hizo la Segunda Ley de Reforma Agraria?",
+        "options": [
+          "Nacionalizó las fincas mayores de 67 hectáreas",
+          "Devolvió tierras a los terratenientes",
+          "Creó los latifundios",
+          "Privatizó la tierra"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cuándo se promulgó esta ley?",
+        "options": [
+          "17 de mayo de 1959",
+          "4 de octubre de 1963",
+          "4 de febrero de 1962",
+          "22 de diciembre de 1961"
+        ],
+        "correct": 1
+      }
+    ],
+    "position": 55
+  },
+  {
+    "chapter": "6.2",
+    "title": "Lucha contra el bandidismo",
+    "event_date": "1965-01-01",
+    "region": "Central",
+    "latitude": 21.92,
+    "longitude": -80.2,
+    "environment_type": "sierra",
+    "narrative": "Tras el triunfo revolucionario, bandas armadas financiadas desde Estados Unidos asaltaron, asesinaron y sabotearon en las montañas del Escambray y otras regiones. Hasta 1965, las milicias y las tropas del Ministerio del Interior liquidaron el bandidismo.",
+    "script": {
+      "intro": "Montañas del Escambray, 1965. Las milicias y tropas especiales persiguen a las bandas armadas.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "advance",
+          "duration": 6,
+          "text": "Combatientes revolucionarios marchan entre la maleza de la serranía."
+        },
+        {
+          "kind": "action",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Los alzados asaltan escuelas y cooperativas: la Revolución responde en defensa del pueblo."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 6,
+          "text": "En 1965, la lucha contra el bandidismo termina con la victoria popular."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Dónde actuaron principalmente las bandas contrarrevolucionarias?",
+        "options": [
+          "En el Escambray y otras montañas",
+          "En La Habana Vieja",
+          "En la Isla de la Juventud",
+          "En los cayos del norte"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Cuándo culminó la lucha contra el bandidismo?",
+        "options": [
+          "En 1965",
+          "En 1959",
+          "En 1975",
+          "En 1962"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 56
+  },
+  {
+    "chapter": "6.2",
+    "title": "Nace el Partido Comunista de Cuba",
+    "event_date": "1965-10-03",
+    "region": "Occidental",
+    "latitude": 23.12,
+    "longitude": -82.39,
+    "environment_type": "ciudad",
+    "narrative": "El 3 de octubre de 1965 se constituyó el Partido Comunista de Cuba, fruto de la unificación de las organizaciones revolucionarias. En ese acto se presentó el Comité Central y se leyó la carta de despedida del Che, quien partía a nuevas misiones internacionalistas.",
+    "script": {
+      "intro": "La Habana, 3 de octubre de 1965. El Teatro Chaplin acoge el acto fundacional del Partido Comunista de Cuba.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "orbit",
+          "duration": 6,
+          "text": "Los delegados de todo el país aprueban la constitución del Partido Comunista de Cuba."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 7,
+          "text": "Se lee la carta de despedida del Che a sus hijos y compañeros: \"Otras tierras del mundo reclaman el concurso de mis modestos esfuerzos\"."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Fidel Castro",
+          "duration": 6,
+          "text": "El Partido Comunista de Cuba es la vanguardia de la Revolución."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Cuándo se constituyó el Partido Comunista de Cuba?",
+        "options": [
+          "3 de octubre de 1965",
+          "28 de septiembre de 1960",
+          "1ro de enero de 1959",
+          "4 de febrero de 1962"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué se leyó en el acto de constitución del PCC?",
+        "options": [
+          "La carta de despedida del Che",
+          "La Constitución",
+          "El Tratado de la OEA",
+          "La ley de nacionalización"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 57
+  },
+  {
+    "chapter": "6.2",
+    "title": "La Conferencia Tricontinental",
+    "event_date": "1966-01-03",
+    "region": "Internacional",
+    "latitude": 23.143,
+    "longitude": -82.383,
+    "environment_type": "internacional",
+    "narrative": "En enero de 1966 se celebró en La Habana la Conferencia Tricontinental, que reunió a los movimientos de liberación de Asia, África y América Latina. Cuba se convirtió en un símbolo de la solidaridad internacionalista.",
+    "script": {
+      "intro": "La Habana, enero de 1966. Delegados de tres continentes se reúnen en la capital cubana.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Banderas de Asia, África y América Latina decoran la sala de la Conferencia Tricontinental."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 6,
+          "text": "Los pueblos del mundo estrechan lazos: el internacionalismo proclamado por el Che se hace realidad."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 6,
+          "text": "Cuba se convierte en centro de la solidaridad con los movimientos de liberación del mundo."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Qué continentes se reunieron en la Conferencia Tricontinental?",
+        "options": [
+          "Asia, África y América Latina",
+          "Europa, Asia y Oceanía",
+          "América del Norte y Europa",
+          "Solo América"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Dónde se celebró la conferencia?",
+        "options": [
+          "En La Habana",
+          "En Moscú",
+          "En Nueva York",
+          "En Argel"
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 58
+  },
+  {
+    "chapter": "6.2",
+    "title": "Conferencia de la OLAS",
+    "event_date": "1967-08-02",
+    "region": "Internacional",
+    "latitude": 23.133,
+    "longitude": -82.383,
+    "environment_type": "internacional",
+    "narrative": "En agosto de 1967 se celebró en La Habana la Primera Conferencia de la Organización Latinoamericana de Solidaridad, conocida como OLAS, con la participación de delegaciones de los pueblos de América Latina y el Caribe. La conferencia reafirmó el derecho de los pueblos a la autodeterminación y a la lucha armada donde fuera necesaria, y condenó el imperialismo yanqui como enemigo común de la América Latina. Desde su mensaje a la Tricontinental, el Che Guevara había convocado a la unidad revolucionaria del continente, y la OLAS se convirtió en símbolo de esa solidaridad. La Habana se confirmó como capital de la unidad latinoamericana y del internacionalismo revolucionario.",
+    "script": {
+      "intro": "La Habana, agosto de 1967. Delegaciones de toda América Latina llegan a la capital cubana.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 6,
+          "text": "Banderas de los pueblos latinoamericanos adornan el Teatro donde se inaugura la Conferencia de la OLAS."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Narrador",
+          "duration": 7,
+          "text": "Se lee el mensaje del Che: «Crear dos, tres, muchos Vietnam, esa es la consigna de la solidaridad revolucionaria»."
+        },
+        {
+          "kind": "action",
+          "cam": "boom",
+          "duration": 6,
+          "text": "Los delegados aprueban resoluciones de apoyo a la lucha de los pueblos contra el imperialismo."
+        },
+        {
+          "kind": "shot",
+          "cam": "hold",
+          "duration": 5,
+          "text": "La Habana se convierte en símbolo de la unidad de América Latina y el Caribe."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "¿Qué significan las siglas OLAS?",
+        "options": [
+          "Organización Latinoamericana de Solidaridad",
+          "Organización de Lucha Americana Socialista",
+          "Oficina Latinoamericana de Asuntos Sociales"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "¿Qué mensaje envió el Che Guevara a la conferencia?",
+        "options": [
+          "Crear dos, tres, muchos Vietnam",
+          "Renunciar a la lucha",
+          "Pedir elecciones"
+        ],
+        "answer": 0
+      }
+    ],
+    "position": 59
+  },
+  {
+    "chapter": "6.2",
+    "title": "El Che cae en Bolivia",
+    "event_date": "1967-10-08",
+    "region": "Internacional",
+    "latitude": -18.79,
+    "longitude": -64.33,
+    "environment_type": "internacional",
+    "narrative": "El 8 de octubre de 1967, el Che Guevara cayó herido y fue capturado en Bolivia, donde combatía por la liberación de América Latina. Al día siguiente fue asesinado. Su ejemplo de internacionalismo y sus palabras \"Hasta la victoria siempre\" quedaron para la historia.",
+    "script": {
+      "intro": "Quebrada del Yuro, Bolivia, 8 de octubre de 1967. Un hombre herido se niega a rendirse.",
+      "beats": [
+        {
+          "kind": "shot",
+          "cam": "pan",
+          "duration": 7,
+          "text": "En medio de la selva boliviana, el Che resiste hasta el último instante."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Che Guevara",
+          "duration": 6,
+          "text": "El mundo pide mi renuncia, pero yo estaré donde el deber me llame."
+        },
+        {
+          "kind": "action",
+          "cam": "hold",
+          "duration": 7,
+          "text": "El 9 de octubre, lo asesinan. Su ejemplo inmortal recorre el mundo: \"Hasta la victoria siempre\"."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "question": "¿Dónde cayó el Che en 1967?",
+        "options": [
+          "En Bolivia",
+          "En Cuba",
+          "En México",
+          "En Argentina"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "¿Qué frase del Che quedó para la historia?",
+        "options": [
+          "\"Hasta la victoria siempre\"",
+          "\"Patria o Muerte\"",
+          "\"La historia me absolverá\"",
+          "\"Venceremos\""
+        ],
+        "correct": 0
+      }
+    ],
+    "position": 60
+  }
+]

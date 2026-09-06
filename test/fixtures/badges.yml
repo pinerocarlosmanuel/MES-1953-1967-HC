@@ -1,0 +1,11 @@
+one:
+  name: Primer Hito
+  description: Logro de prueba
+  icon: star
+  criteria: "create_event"
+
+two:
+  name: Segundo Hito
+  description: Logro de prueba dos
+  icon: medal
+  criteria: "complete_route"

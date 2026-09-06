@@ -1,0 +1,105 @@
+<% content_for(:title) { "Cine: #{@route.name}" } %>
+<div id="cinema-error" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#000;color:#f44;font:14px monospace;padding:20px;overflow:auto;white-space:pre-wrap;"></div>
+<canvas id="cinema-canvas"></canvas>
+
+<div id="cinema-progress"></div>
+
+<div id="cinema-topbar">
+  <%= link_to "← Salir del cine", recorridos_path, class: "btn btn-sm btn-outline-light" %>
+  <span class="text-white fw-bold" id="cinema-topbar-title"><%= @route.name %></span>
+  <span></span>
+</div>
+
+<div id="cinema-speaker"></div>
+<div id="cinema-subtitle"></div>
+
+<div id="cinema-chapter"></div>
+<div id="cinema-title"></div>
+
+<div id="cinema-controls">
+  <button id="btn-sound" title="Sonido y narración" type="button">🔊</button>
+  <button id="btn-pause" title="Pausar / Reproducir" type="button">⏸</button>
+  <button id="btn-restart" title="Reiniciar escena" type="button">↺</button>
+</div>
+
+<div class="cinema-letterbox top"></div>
+<div class="cinema-letterbox bottom"></div>
+<div class="cinema-vignette"></div>
+<div id="cinema-flash"></div>
+<div id="cinema-fade"></div>
+
+<div id="cinema-quiz">
+  <div class="quiz-card">
+    <div class="quiz-header">
+      <span class="quiz-scene" id="quiz-scene"></span>
+      <span class="quiz-progress" id="quiz-progress"></span>
+    </div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="quiz-next-btn" id="quiz-next" type="button" class="d-none">Continuar →</button>
+  </div>
+</div>
+
+<div id="cinema-speak">
+  <div class="speak-card">
+    <div class="quiz-header">
+      <span class="quiz-scene" id="speak-scene"></span>
+      <span class="quiz-progress" id="speak-progress"></span>
+    </div>
+    <p class="speak-objetivo" id="speak-objetivo"></p>
+    <div class="speak-question" id="speak-question"></div>
+    <textarea class="speak-input" id="speak-answer" rows="3" maxlength="500" placeholder="Explícalo con tus palabras…"></textarea>
+    <div class="speak-hint" id="speak-hint"></div>
+    <div class="quiz-feedback" id="speak-feedback"></div>
+    <button class="quiz-next-btn" id="speak-next" type="button">Responder</button>
+  </div>
+</div>
+
+<div id="cinema-results">
+  <div class="results-card">
+    <div class="results-title" id="results-title"></div>
+    <div class="results-score" id="results-score"></div>
+    <div class="results-detail" id="results-detail"></div>
+    <div class="results-points" id="results-points"></div>
+    <div class="results-btns">
+      <button class="btn btn-warning fw-bold" id="btn-replay">↺ Repetir recorrido</button>
+      <button class="btn btn-outline-light" id="btn-hub">Volver al mapa</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading-screen" id="loading-screen">
+  <div class="spin"></div>
+  <div class="text-white-50 small" id="loading-text">Preparando el cine…</div>
+</div>
+
+<script>
+  (function () {
+    const _all = <%= raw @route.scenes.sort_by(&:position).map { |s|
+      {
+        id: s.id, chapter: s.chapter, position: s.position, title: s.title,
+        event_date: l(s.event_date, format: :long), region: s.region,
+        environment_type: s.environment_type, narrative: s.narrative,
+        script: s.script, questions: s.questions,
+        objetivo: s.objetivo, pregunta_abierta: s.pregunta_abierta
+      }
+    }.to_json %>;
+    const _params = new URLSearchParams(location.search);
+    const _sceneIdx = _params.get("scene");
+    let _scenes = _all;
+    if (_sceneIdx != null) {
+      const _found = _all.find(s => String(s.id) === String(_sceneIdx)) || _all.find(s => String(s.position) === String(_sceneIdx));
+      if (_found) _scenes = [_found];
+    }
+    window.CINEMA = {
+      routeId: <%= @route.id %>,
+      startSceneId: <%= @start_scene_id || 'null' %>,
+      autostart: _params.get("autostart") === "1",
+      sceneParam: _sceneIdx,
+      scenes: _scenes
+    };
+  })();
+</script>
+  <script src="/scene2d_draw.js"></script>
+  <script src="/cine2d.js"></script>

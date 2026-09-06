@@ -1,0 +1,65 @@
+<% content_for(:title) { "Recursos" } %>
+
+<div class="res-header">
+  <div>
+    <h1 class="res-title">Recursos Multimedia</h1>
+    <p class="res-subtitle"><%= @resources.total_count %> recursos disponibles</p>
+  </div>
+  <%= link_to new_resource_path, class: "btn res-btn-primary" do %>
+    <i class="bi bi-plus-lg"></i> Subir recurso
+  <% end %>
+</div>
+
+<div class="res-filters">
+  <%= search_form_for @q, url: resources_path, class: "res-search" do |f| %>
+    <div class="res-search-input">
+      <i class="bi bi-search"></i>
+      <%= f.search_field :name_or_description_cont, placeholder: "Buscar por nombre o descripción…", class: "form-control" %>
+    </div>
+    <%= f.select :category_eq, Resource::CATEGORIES.map { |c| [c, c] }, { include_blank: "Todas las categorías" }, class: "form-select res-select" %>
+    <%= f.submit "Buscar", class: "btn res-btn-search" %>
+  <% end %>
+</div>
+
+<% if @resources.any? %>
+  <div class="res-grid">
+    <% @resources.each do |r| %>
+      <div class="res-card">
+        <div class="res-card-icon">
+          <i class="bi <%= r.file_icon %>"></i>
+        </div>
+        <div class="res-card-body">
+          <h3 class="res-card-title"><%= link_to r.name, r %></h3>
+          <p class="res-card-desc"><%= truncate(r.description, length: 100) %></p>
+          <div class="res-card-meta">
+            <span class="res-badge"><%= r.file_category %></span>
+            <% if r.file.attached? %>
+              <span class="res-size"><%= r.human_file_size %></span>
+            <% end %>
+          </div>
+          <% if r.resourceable %>
+            <div class="res-card-parent">
+              <i class="bi bi-link-45deg"></i>
+              <%= r.resourceable_type %>: <%= truncate(r.resourceable.try(:title) || r.resourceable.try(:name) || r.resourceable.to_s, length: 40) %>
+            </div>
+          <% end %>
+        </div>
+        <div class="res-card-actions">
+          <%= link_to r, class: "btn res-btn-icon", title: "Ver" do %><i class="bi bi-eye"></i><% end %>
+          <%= link_to edit_resource_path(r), class: "btn res-btn-icon", title: "Editar" do %><i class="bi bi-pencil"></i><% end %>
+          <%= button_to r, method: :delete, class: "btn res-btn-icon res-btn-danger", title: "Eliminar", data: { turbo_confirm: "¿Eliminar «#{r.name}»?" } do %><i class="bi bi-trash"></i><% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="res-pagination">
+    <%= paginate @resources %>
+  </div>
+<% else %>
+  <div class="res-empty">
+    <i class="bi bi-folder2-open"></i>
+    <p>No hay recursos todavía.</p>
+    <%= link_to "Subir el primero", new_resource_path, class: "btn res-btn-primary" %>
+  </div>
+<% end %>
