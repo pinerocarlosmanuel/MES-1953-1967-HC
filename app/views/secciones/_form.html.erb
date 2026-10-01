@@ -1,0 +1,38 @@
+<%= form_with(model: seccion) do |form| %>
+  <% if seccion.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(seccion.errors.count, "error") %> impidieron guardar:</h5>
+      <ul class="mb-0">
+        <% seccion.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :titulo, class: "form-label" %>
+    <%= form.text_field :titulo, class: "form-control" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :clave, class: "form-label" %>
+    <%= form.text_field :clave, class: "form-control", placeholder: "mision, vision, estrategia…" %>
+    <div class="form-text">Identificador único de la pestaña.</div>
+  </div>
+  <div class="mb-3">
+    <%= form.label :subtitulo, class: "form-label" %>
+    <%= form.text_field :subtitulo, class: "form-control", placeholder: "Transformación Digital en la Educación de la Historia de Cuba" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :cuerpo, class: "form-label" %>
+    <%= form.textarea :cuerpo, class: "form-control", rows: 8 %>
+    <div class="form-text">Texto de la pestaña. Separa los párrafos con una línea en blanco.</div>
+  </div>
+  <div class="mb-3">
+    <%= form.label :orden, class: "form-label" %>
+    <%= form.number_field :orden, class: "form-control", min: 0 %>
+    <div class="form-text">Posición de la pestaña (menor = primera).</div>
+  </div>
+
+  <%= form.submit "Guardar", class: "btn btn-cuban-primary" %>
+<% end %>

@@ -395,10 +395,16 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 }
 .app-footer a { color: rgba(255, 255, 255, 0.75); text-decoration: none; }
 .app-footer a:hover { color: var(--cuban-gold); }
-.footer-widgets { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-bottom: var(--space-5); }
+.footer-widgets { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); margin-bottom: var(--space-5); }
 .footer-widget h3 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: var(--space-3); }
 .footer-widget ul { list-style: none; padding: 0; margin: 0; }
 .footer-widget li { padding: 2px 0; }
+.footer-social {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1); color: #fff !important;
+}
+.footer-social:hover { background: var(--cuban-gold); color: #111 !important; }
 .app-footer .copyright { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: var(--space-4); text-align: center; }
 @media (max-width: 768px) {
   .footer-widgets { grid-template-columns: 1fr; }
@@ -871,3 +877,16 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
   .res-search { flex-direction: column; }
   .res-select { max-width: 100%; }
 }
+
+/* ---- Portada configurable (patrón labpro_front) ---- */
+.hero-config {
+  background: linear-gradient(135deg, var(--cuban-blue-dark), var(--cuban-blue));
+  color: #fff;
+  border-radius: 12px;
+  padding: 2.75rem 2rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.hero-config h1 { color: #fff; font-weight: 800; }
+.hero-config .lead { color: var(--cuban-gold); font-weight: 600; }
+.hero-config .hero-desc { color: rgba(255, 255, 255, 0.92); max-width: 760px; margin: 0 auto; }

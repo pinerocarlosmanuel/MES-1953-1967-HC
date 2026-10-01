@@ -12,4 +12,12 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:sign_up, keys: [ :first_name, :last_name, :role ])
     devise_parameter_sanitizer.permit(:account_update, keys: [ :first_name, :last_name, :role ])
   end
+
+  private
+
+  def admin_required
+    return if current_user&.admin?
+
+    redirect_to root_path, alert: "Acceso restringido."
+  end
 end

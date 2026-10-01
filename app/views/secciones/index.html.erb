@@ -1,0 +1,27 @@
+<% content_for(:title) { "Secciones" } %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="page-heading m-0">Secciones del sitio</h1>
+  <%= link_to "Nueva sección", new_seccion_path, class: "btn btn-cuban-primary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <% if @secciones.any? %>
+      <div class="list-group">
+        <% @secciones.each do |seccion| %>
+          <%= link_to seccion, class: "list-group-item list-group-item-action d-flex justify-content-between align-items-center" do %>
+            <div>
+              <strong><%= seccion.titulo %></strong>
+              <span class="badge bg-secondary ms-2"><%= seccion.clave %></span>
+              <div class="small text-muted"><%= seccion.enlaces.count %> enlaces · orden <%= seccion.orden %></div>
+            </div>
+            <span class="small">Ver</span>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">Aún no hay secciones.</p>
+    <% end %>
+  </div>
+</div>

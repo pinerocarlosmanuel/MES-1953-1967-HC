@@ -7,11 +7,29 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
+    <link rel="icon" href="/favicon.ico">
     <link rel="icon" href="/mes_logo.jpeg" type="image/jpeg">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta name="theme-color" content="#001e6b">
     <link href="/vendor/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <style>
+      :root {
+        --cuban-blue: <%= front_config(:main_color) %>;
+        --cuban-blue-dark: <%= front_config(:objects_background) %>;
+        <% if front_config(:bg_image).present? %>
+        --bg-image: url('<%= front_config(:bg_image) %>');
+        <% end %>
+        <% if front_config(:bg_phone_image).present? %>
+        --bg-phone-image: url('<%= front_config(:bg_phone_image) %>');
+        <% end %>
+        <% if front_config(:footer_bg_image).present? %>
+        --footer-bg-image: url('<%= front_config(:footer_bg_image) %>');
+        <% end %>
+      }
+    </style>
   </head>
     <% active = controller_path
 section_map = {
@@ -64,20 +82,15 @@ section_map = {
           </button>
           <div class="collapse app-mainmenu__collapse" id="mainmenuNav">
             <ul class="app-mainmenu__list">
-               <li><%= link_to "Inicio", root_path, class: "app-mainmenu__link #{active == 'home' ? 'is-active' : ''}" %></li>
-               <li><%= link_to "Acerca de nosotros", "/acerca", class: "app-mainmenu__link" %></li>
-               <li><%= link_to "Cine Histórico", recorridos_path, class: "app-mainmenu__link #{active == 'recorridos' ? 'is-active' : ''}" %></li>
-              <li><%= link_to "Eventos", events_path, class: "app-mainmenu__link #{active == 'events' ? 'is-active' : ''}" %></li>
-              <li><%= link_to "Línea de Tiempo", timeline_path, class: "app-mainmenu__link #{active == 'timeline' ? 'is-active' : ''}" %></li>
-              <li><%= link_to "Rutas", routes_path, class: "app-mainmenu__link #{active == 'routes' ? 'is-active' : ''}" %></li>
-              <li><%= link_to "Mapas Conceptuales", concept_maps_path, class: "app-mainmenu__link #{active == 'concept_maps' ? 'is-active' : ''}" %></li>
-              <li><%= link_to "Progreso", gamification_path, class: "app-mainmenu__link #{active == 'gamification' ? 'is-active' : ''}" %></li>
-              <li><%= link_to "Recursos", resources_path, class: "app-mainmenu__link #{active == 'resources' ? 'is-active' : ''}" %></li>
-              <!-- <li><%= link_to "Realidad Aumentada", ar_sessions_path, class: "app-mainmenu__link #{active == 'ar_sessions' ? 'is-active' : ''}" %></li> -->
-              <% if can? :manage, User %>
-                <li><%= link_to "Administración", admin_users_path, class: "app-mainmenu__link #{active == 'admin/users' ? 'is-active' : ''}" %></li>
-              <% end %>
-            </ul>
+               <% menu_items.each do |item| %>
+                 <%# El rasgo activo se deduce de la URL cuando la ruta publicada empieza por la del elemento %>
+                 <% en_ruta = item[:url] == "/" ? request.path == "/" : (item[:url] != "/" && request.path.start_with?(item[:url])) %>
+                 <li><%= link_to item[:label], item[:url], class: "app-mainmenu__link#{en_ruta ? ' is-active' : ''}" %></li>
+               <% end %>
+               <% if can? :manage, User %>
+                 <li><%= link_to "Administración", admin_root_path, class: "app-mainmenu__link #{active == 'admin/dashboard' ? 'is-active' : ''}" %></li>
+               <% end %>
+             </ul>
           </div>
         </div>
       </nav>
@@ -89,7 +102,7 @@ section_map = {
           <p class="app-sidenav-title">Principal</p>
           <ul class="app-sidenav-list">
             <li><%= link_to "Inicio", root_path, class: active == "home" ? "selected" : nil %></li>
-            <li><%= link_to "Acerca de nosotros", "/acerca" %></li>
+            <li><%= link_to "Acerca de nosotros", acerca_path %></li>
             <li><%= link_to "Cine Histórico", recorridos_path, class: active == "recorridos" ? "selected" : nil %></li>
             <li><%= link_to "Eventos", events_path, class: active == "events" ? "selected" : nil %></li>
             <li><%= link_to "Línea de Tiempo", timeline_path, class: active == "timeline" ? "selected" : nil %></li>
@@ -108,7 +121,10 @@ section_map = {
           <% if can? :manage, User %>
             <p class="app-sidenav-title">Sistema</p>
             <ul class="app-sidenav-list">
-              <li><%= link_to "Administración", admin_users_path, class: active == "admin/users" ? "selected" : nil %></li>
+              <li><%= link_to "Administración", admin_root_path, class: active == "admin/dashboard" ? "selected" : nil %></li>
+              <li><%= link_to "Secciones", secciones_path, class: active == "secciones" ? "selected" : nil %></li>
+              <li><%= link_to "Enlaces", enlaces_path, class: active == "enlaces" ? "selected" : nil %></li>
+              <li><%= link_to "Configuración del sitio", configuraciones_path, class: active == "configuraciones" ? "selected" : nil %></li>
             </ul>
           <% end %>
         </div>
@@ -165,7 +181,7 @@ section_map = {
       <div class="container">
         <div class="footer-brand">
           <%= link_to root_path, class: "app-brand" do %><%= render "shared/logo" %><% end %>
-          <p class="footer-tagline">Cine inmersivo, mapas y gamificación para enseñar la Revolución Cubana (1953-1967).</p>
+          <p class="footer-tagline"><%= front_config(:tagline) %></p>
         </div>
         <div class="footer-widgets">
           <div class="footer-widget">
@@ -188,11 +204,31 @@ section_map = {
           </div>
           <div class="footer-widget">
             <h3>Proyecto</h3>
-            <p class="mb-1">Rutas Históricas de Cuba 1953-1967 es un proyecto educativo con cine inmersivo, narración por voz (Piper TTS), mapas 3D y gamificación.</p>
-            <p class="mb-0">Contenido elaborado a partir del libro de Historia de Cuba (10mo grado).</p>
+            <p class="mb-0"><%= front_config(:footer) %></p>
+          </div>
+          <div class="footer-widget">
+            <h3>Contacto</h3>
+            <ul>
+              <% if front_config(:telefono).present? %><li><i class="bi bi-telephone me-1"></i><%= front_config(:telefono) %></li><% end %>
+              <% if front_config(:email).present? %><li><i class="bi bi-envelope me-1"></i><%= front_config(:email) %></li><% end %>
+              <% if front_config(:direccion).present? %><li><i class="bi bi-geo-alt me-1"></i><%= front_config(:direccion) %></li><% end %>
+            <% enlaces_de_interes.each do |etiqueta, url| %>
+              <li><i class="bi bi-box-arrow-up-right me-1"></i><%= link_to etiqueta, url, target: "_blank", rel: "noopener" %></li>
+            <% end %>
+            </ul>
+            <div class="d-flex gap-2 mt-2">
+              <% [ [ "facebook", "bi-facebook" ], [ "twitter", "bi-twitter-x" ], [ "youtube", "bi-youtube" ], [ "instagram", "bi-instagram" ] ].each do |red, icono| %>
+                <% if front_config(red.to_s).present? %>
+                  <%= link_to front_config(red.to_s), class: "footer-social", target: "_blank", rel: "noopener",
+                              "aria-label": red.capitalize do %>
+                    <i class="bi <%= icono %>"></i>
+                  <% end %>
+                <% end %>
+              <% end %>
+            </div>
           </div>
         </div>
-        <p class="copyright mb-0">&copy; <%= Time.current.year %> Rutas Históricas de Cuba 1953-1967 &mdash; Proyecto Educativo</p>
+        <p class="copyright mb-0">&copy; <%= Time.current.year %> <%= front_config(:empresa) %> &mdash; <%= front_config(:slogan) %></p>
       </div>
     </footer>
 

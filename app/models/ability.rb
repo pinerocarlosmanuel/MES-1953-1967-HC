@@ -6,6 +6,7 @@ class Ability
 
     if user.admin?
       can :manage, :all
+      can :manage, [ Seccion, Enlace ]
     elsif user.teacher?
       can :manage, [ Event, Route, RoutePoint, ConceptMap, Resource, Scene ]
       can :manage, [ :ar_session, :recorrido ]

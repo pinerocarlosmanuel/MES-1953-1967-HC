@@ -1,7 +1,5 @@
 class HomeController < ApplicationController
-  skip_before_action :authenticate_user!, only: [ :index, :acerca ]
-
-  def acerca; end
+  skip_before_action :authenticate_user!, only: [ :index ]
 
   def index
     @events_count = Event.count

@@ -1,0 +1,20 @@
+mision:
+  clave: mision
+  titulo: Misión Rutas Históricas
+  subtitulo: Transformación Digital en la Educación de la Historia de Cuba
+  cuerpo: Fomentar el estudio vivo de la historia de Cuba.
+  orden: 1
+
+vision:
+  clave: vision
+  titulo: Visión Rutas Históricas
+  subtitulo: Transformación Digital en la Educación de la Historia de Cuba
+  cuerpo: Ser la herramienta educativa de referencia en Cuba y Latinoamérica.
+  orden: 2
+
+estrategia:
+  clave: estrategia
+  titulo: Estrategia de Rutas Históricas
+  subtitulo: Transformación Digital en la Educación de la Historia de Cuba
+  cuerpo: Desarrollar una plataforma web progresiva en 5 fases.
+  orden: 3

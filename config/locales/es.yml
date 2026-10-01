@@ -1,5 +1,35 @@
 es:
   hello: "Hola mundo"
+  configuraciones:
+    titulo: Configuración del sitio
+    descripcion: "Menú, página principal, contexto (Acerca de nosotros), ajustes del front y configuración general (patrón labpro_front / labpro_settings)."
+    pestanias:
+      portada: Página principal
+      acerca: Acerca de nosotros
+      menu: Menú
+      ajustes: Ajustes del front
+      front: Configuración general
+    campos:
+      empresa: Empresa / nombre del sitio
+      organismo: Organismo
+      proyecto: Proyecto
+      slogan: Slogan
+      tagline: Frase de cabecera (tagline)
+      footer: Texto del pie de página
+      email: Correo de contacto
+      telefono: Teléfono
+      direccion: Dirección
+      facebook: Facebook
+      twitter: Twitter / X
+      youtube: YouTube
+      instagram: Instagram
+      interes1: Enlace de interés 1
+      interes1_url: URL del enlace 1
+      interes2: Enlace de interés 2
+      interes2_url: URL del enlace 2
+      interes3: Enlace de interés 3
+      interes3_url: URL del enlace 3
+      logo: Logo (URL)
   date:
     formats:
       default: "%d/%m/%Y"

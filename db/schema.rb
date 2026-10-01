@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_02_005906) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_20_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -74,6 +74,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_02_005906) do
     t.bigint "user_id", null: false
     t.index ["title"], name: "index_concept_maps_on_title"
     t.index ["user_id"], name: "index_concept_maps_on_user_id"
+  end
+
+  create_table "configuraciones", force: :cascade do |t|
+    t.string "clave", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "valor", default: {}, null: false
+    t.index ["clave"], name: "index_configuraciones_on_clave", unique: true
+  end
+
+  create_table "enlaces", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "descripcion"
+    t.integer "orden", default: 0, null: false
+    t.bigint "seccion_id", null: false
+    t.string "titulo", null: false
+    t.datetime "updated_at", null: false
+    t.string "url", null: false
+    t.index ["seccion_id"], name: "index_enlaces_on_seccion_id"
   end
 
   create_table "events", force: :cascade do |t|
@@ -169,6 +188,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_02_005906) do
     t.index ["user_id"], name: "index_scores_on_user_id"
   end
 
+  create_table "secciones", force: :cascade do |t|
+    t.string "clave", null: false
+    t.datetime "created_at", null: false
+    t.text "cuerpo"
+    t.integer "orden", default: 0, null: false
+    t.string "subtitulo"
+    t.string "titulo", null: false
+    t.datetime "updated_at", null: false
+    t.index ["clave"], name: "index_secciones_on_clave", unique: true
+  end
+
   create_table "study_cards", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.float "difficulty", default: 0.0, null: false
@@ -225,6 +255,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_02_005906) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "concept_maps", "users"
+  add_foreign_key "enlaces", "secciones"
   add_foreign_key "events", "users"
   add_foreign_key "route_points", "routes"
   add_foreign_key "routes", "users"

@@ -1,0 +1,58 @@
+front:
+  clave: front
+  valor:
+    empresa: Rutas Históricas de Cuba 1953-1967
+    organismo: Ministerio de Educación Superior (MES)
+    proyecto: Proyecto Educativo
+    slogan: Proyecto Educativo
+    tagline: Cine inmersivo para enseñar la Revolución Cubana (1953-1967).
+    footer: Contenido elaborado a partir del libro de Historia de Cuba.
+    email: contacto@rutas.org
+    telefono: "+53 7000 0000"
+    direccion: La Habana, Cuba
+    facebook: https://facebook.com/
+    twitter: https://twitter.com/
+    youtube: https://youtube.com/
+    instagram: https://instagram.com/
+    interes1: Enlace 1
+    interes1_url: "https://example.com/1"
+    logo: ""
+
+portada:
+  clave: portada
+  valor:
+    titulo: Rutas Históricas de Cuba 1953-1967
+    subtitulo: Cine inmersivo · Mapas 3D · Gamificación
+    descripcion: Descripción de la portada de prueba.
+    cta_label: Entrar al cine histórico
+    cta_url: /recorridos
+    mostrar_carrusel: "1"
+    imagen_fondo: ""
+
+menu:
+  clave: menu
+  valor:
+    menu_logo: ""
+    items:
+      - label: Inicio
+        url: /
+      - label: Acerca de nosotros
+        url: /acerca
+      - label: Cine Histórico
+        url: /recorridos
+      - label: Rutas
+        url: /routes
+
+main:
+  clave: main
+  valor:
+    logo: ""
+    bg_image: ""
+    bg_phone_image: ""
+    footer_bg_image: ""
+    carousel: "0"
+    row: "1"
+    blocks_count: "5"
+    main_color: "#0033A0"
+    objects_background: "#002266"
+    script: ""

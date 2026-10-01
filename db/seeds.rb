@@ -83,6 +83,55 @@ else
   puts "  [SKIP] Usuario admin no encontrado"
 end
 
+puts "\n=== Secciones institucionales (Acerca de nosotros) ==="
+subtitle = "Transformación Digital en la Educación de la Historia de Cuba"
+secciones = [
+  {
+    clave: "mision", titulo: "Misión Rutas Históricas", orden: 1,
+    cuerpo: "Fomentar el estudio vivo de la historia de Cuba (1953–1967) mediante una plataforma digital interactiva que integra cine inmersivo, realidad aumentada, mapas conceptuales y gamificación, permitiendo a estudiantes y docentes revivir los hechos históricos en primera persona.\n\nTransformar el aprendizaje memorístico en una experiencia vivencial y evaluada, combinando tecnología accesible con rigor académico, para formar ciudadanos críticos que comprendan y valoren el legado revolucionario."
+  },
+  {
+    clave: "vision", titulo: "Visión Rutas Históricas", orden: 2,
+    cuerpo: "Ser la herramienta educativa de referencia en Cuba y Latinoamérica para la enseñanza de la historia nacional, combinando tecnología accesible con rigor académico.\n\nFormar ciudadanos críticos que comprendan y valoren el legado revolucionario, ofreciendo soluciones accesibles, confiables y centradas en las personas a través del cine inmersivo, la realidad aumentada y la gamificación educativa."
+  },
+  {
+    clave: "estrategia", titulo: "Estrategia de Rutas Históricas", orden: 3,
+    cuerpo: "Desarrollar una plataforma web progresiva, multidispositivo y offline-capable que escalone su evolución en 5 fases:\n\n<ul><li><strong>Fase 1 – Cine Inmersivo:</strong> 60 escenas históricas con narración por voz (Piper TTS), ilustraciones 2D, personajes reales y evaluación gamificada con puntos e insignias.</li><li><strong>Fase 2 – Recursos Didácticos:</strong> Línea del tiempo interactiva, mapa conceptual con Cytoscape.js, recursos descargables y guías para docentes.</li><li><strong>Fase 3 – Realidad Aumentada:</strong> Marcadores imprimibles y modo GPS con AR.js sobre ubicaciones reales de La Habana.</li><li><strong>Fase 4 – Chat con IA:</strong> Diálogos contextuales con figuras históricas mediante inteligencia artificial.</li><li><strong>Fase 5 – Comunidad:</strong> Red docente, exportación de contenidos, escalabilidad y evaluación colaborativa.</li></ul>"
+  }
+]
+secciones.each do |datos|
+  s = Seccion.find_or_create_by!(clave: datos[:clave]) do |nueva|
+    nueva.titulo = datos[:titulo]
+    nueva.subtitulo = subtitle
+    nueva.cuerpo = datos[:cuerpo]
+    nueva.orden = datos[:orden]
+  end
+  puts "  Sección: #{s.titulo} (#{s.clave})"
+end
+
+enlaces_placeholder = [
+  [ "mision", "Sitio institucional MES", "https://www.mes.gob.cu",
+    "Ministerio de Educación Superior (MES)." ],
+  [ "estrategia", "Spanish Revolutions", "https://spanishrevolutions.com",
+    "Plataforma de referencia del proyecto (placeholder)." ]
+]
+enlaces_placeholder.each do |clave, titulo, url, descripcion|
+  seccion = Seccion.find_by!(clave: clave)
+  Enlace.find_or_create_by!(seccion: seccion, url: url) do |e|
+    e.titulo = titulo
+    e.descripcion = descripcion
+  end
+end
+puts "  #{Enlace.count} enlaces"
+
+puts "\n=== Configuración general del sitio ==="
+Configuracion::CLAVES.each do |clave|
+  Configuracion.find_or_create_by!(clave: clave) do |c|
+    c.valor = Configuracion::VALORES_DEFECTO.fetch(clave)
+  end
+end
+puts "  Configuraciones: #{Configuracion.count} (#{Configuracion::CLAVES.join(', ')})"
+
 puts "\n=== Seeds cargados exitosamente ==="
 puts "  #{User.count} usuarios"
 puts "  #{Event.count} eventos"

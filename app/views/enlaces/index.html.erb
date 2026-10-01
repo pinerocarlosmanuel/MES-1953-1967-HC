@@ -1,0 +1,43 @@
+<% content_for(:title) { "Enlaces" } %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="page-heading m-0">Enlaces del sitio</h1>
+  <%= link_to "Nuevo enlace", new_enlace_path, class: "btn btn-cuban-primary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <% if @enlaces.any? %>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Sección</th>
+              <th>URL</th>
+              <th>Orden</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @enlaces.each do |enlace| %>
+              <tr>
+                <td><%= link_to enlace.titulo, enlace %></td>
+                <td><%= enlace.seccion.titulo %></td>
+                <td class="small text-muted"><%= enlace.url %></td>
+                <td><%= enlace.orden %></td>
+                <td class="text-end">
+                  <%= link_to "Editar", edit_enlace_path(enlace), class: "btn btn-sm btn-outline-secondary" %>
+                  <%= button_to "Eliminar", enlace, method: :delete, class: "btn btn-sm btn-outline-danger",
+                                data: { turbo_confirm: "¿Eliminar este enlace?" }, form_class: "d-inline" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">Aún no hay enlaces.</p>
+    <% end %>
+  </div>
+</div>

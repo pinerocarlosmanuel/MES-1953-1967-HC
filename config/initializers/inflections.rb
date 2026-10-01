@@ -14,3 +14,9 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+# Español
+ActiveSupport::Inflector.inflections do |inflect|
+  inflect.irregular "configuracion", "configuraciones"
+  inflect.irregular "seccion", "secciones"
+end

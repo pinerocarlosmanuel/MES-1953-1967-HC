@@ -1,0 +1,13 @@
+enlace_mes:
+  seccion: mision
+  titulo: Sitio institucional MES
+  url: https://www.mes.gob.cu
+  descripcion: Ministerio de Educación Superior (MES).
+  orden: 0
+
+enlace_referencia:
+  seccion: estrategia
+  titulo: Spanish Revolutions
+  url: https://spanishrevolutions.com
+  descripcion: Plataforma de referencia (placeholder).
+  orden: 0
