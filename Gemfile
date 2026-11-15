@@ -18,7 +18,7 @@ gem "thruster", require: false
 gem "devise"
 gem "cancancan"
 gem "ransack"
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.1"
 gem "redis"
 gem "httparty"
 gem "dotenv-rails"
