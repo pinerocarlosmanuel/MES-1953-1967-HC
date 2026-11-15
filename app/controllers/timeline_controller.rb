@@ -1,6 +1,9 @@
 class TimelineController < ApplicationController
   GROUP_COLORS = %w[#d62728 #1f77b4 #2ca02c #ff7f0e #e377c2 #17becf #9467bd #8c564b #bcbd22 #7f7f7f #aec7e8 #98df8a #c5b0d5].freeze
 
+  # EF-10/11: secciones de consulta y búsqueda leibles sin cuenta (H-01/H-03)
+  skip_before_action :authenticate_user!, only: [ :index ]
+
   def index
     @region = params[:region].presence
     @type = params[:type].presence

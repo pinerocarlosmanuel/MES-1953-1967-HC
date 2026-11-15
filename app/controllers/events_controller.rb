@@ -3,6 +3,9 @@ class EventsController < ApplicationController
 
   before_action :authorize_event!, only: [ :new, :create, :edit, :update, :destroy ]
 
+  # EF-10/11: secciones de consulta y búsqueda leibles sin cuenta (H-01/H-03)
+  skip_before_action :authenticate_user!, only: [ :index, :show ]
+
   def index
     @q = Event.ransack(params[:q])
     @events = @q.result.includes(:user).order(event_date: :asc, id: :asc).page(params[:page]).per(50)

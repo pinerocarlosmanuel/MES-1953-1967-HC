@@ -3,16 +3,22 @@ class ResourcesController < ApplicationController
   before_action :set_resource, only: %i[show edit update destroy]
   before_action :authorize_resource!
 
+  # EF-10/11: secciones de consulta y búsqueda leibles sin cuenta (H-01/H-03)
+  skip_before_action :authenticate_user!, only: [ :index, :show ]
+
   def index
     @q = Resource.includes(:resourceable).ransack(params[:q])
     @q.sorts = "created_at desc" if @q.sorts.empty?
-    @resources = @q.result(distinct: true).page(params[:page])
+    @current_tema = params[:tema].to_i if Resource::TEMAS.key?(params[:tema].to_i)
+    @resources = @q.result(distinct: true).by_tema(@current_tema).page(params[:page])
+    @tema_counts = Resource.group(:tema).count
   end
 
   def show; end
 
   def new
     @resource = @resourceable ? @resourceable.resources.build : Resource.new
+    @resource.tema = params[:tema].to_i if Resource::TEMAS.key?(params[:tema].to_i)
   end
 
   def create
@@ -69,6 +75,6 @@ class ResourcesController < ApplicationController
   end
 
   def resource_params
-    params.require(:resource).permit(:name, :description, :category, :file, :resourceable_type, :resourceable_id)
+    params.require(:resource).permit(:name, :description, :category, :tema, :file, :resourceable_type, :resourceable_id)
   end
 end

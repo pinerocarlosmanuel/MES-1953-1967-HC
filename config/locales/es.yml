@@ -1,5 +1,15 @@
 es:
   hello: "Hola mundo"
+  activerecord:
+    errors:
+      models:
+        resource:
+          attributes:
+            tema:
+              blank: "debe indicarse: elige a qué tema pertenece el recurso (Tema 1–5)"
+              inclusion: "no es válido (elige entre Tema 1 y Tema 5)"
+            category:
+              inclusion: "no es válida (elige una categoría o deja Auto-detectar)"
   configuraciones:
     titulo: Configuración del sitio
     descripcion: "Menú, página principal, contexto (Acerca de nosotros), ajustes del front y configuración general (patrón labpro_front / labpro_settings)."

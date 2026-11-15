@@ -10,7 +10,7 @@
           <%= link_to "Salir", root_path, class: "btn btn-sm btn-outline-light" %>
         <% else %>
           <%= link_to "Iniciar sesión", new_user_session_path, class: "btn btn-sm btn-outline-light me-2" %>
-          <%= link_to "Volver", root_path, class: "btn btn-sm btn-outline-light" %>
+          <%= link_to "Inicio", root_path, class: "btn btn-sm btn-outline-light" %>
         <% end %>
       </div>
     </div>
@@ -92,29 +92,60 @@
 (function () {
   const scenes = window.RECORRIDOS_SCENES || [];
   const map = L.map("map-canvas", { zoomControl: true, attributionControl: false }).setView([21.5, -79.5], 7);
+  window.__hub_map = map; /* depuración: vista y relayout desde consola */
 
   // Isla de Cuba desde GeoJSON (sin tiles externos -> funciona offline)
   fetch("/data/cuba.geojson").then(r => r.json()).then(geo => {
-    L.geoJSON(geo, {
+    const isle = L.geoJSON(geo, {
       style: { color: "#163e2c", weight: 1, fillColor: "#1f6b46", fillOpacity: 0.95 }
     }).addTo(map);
+    /* EF-18c: encuadre responsive — la isla manda (pad deja ver cabos y outliers). */
+    map.fitBounds(isle.getBounds(), { padding: [12, 40] });
   }).catch(() => {});
 
   const tooltip = document.getElementById("tooltip");
   const markers = [];
+  /* E-fix EF-13: agrupación con ring real por zoom (H-05: los números se
+     solapaban en Oriente). Radio constante en píxeles -> se recalcula al
+     cambiar el zoom; el número/T tooltip intacto. */
+  const ocupados = new Map();
+  const grupos = new Map();
   scenes.forEach(s => {
+    const llave = Math.round(s.lat * 120) + "," + Math.round(s.lng * 120);
+    const n = ocupados.get(llave) || 0;
+    ocupados.set(llave, n + 1);
     const icon = L.divIcon({
       className: "map-pin",
       html: '<div class="map-num" style="background:' + s.color + '">' + s.position + '</div>',
       iconSize: [26, 26], iconAnchor: [13, 13]
     });
-    const m = L.marker([s.lat, s.lng], { icon }).addTo(map);
+    const m = L.marker([s.lat, s.lng], { icon, zIndexOffset: n > 0 ? -800 : 0 }).addTo(map);
+    if (!grupos.has(llave)) grupos.set(llave, []);
+    grupos.get(llave).push({ m: m, lat: s.lat, lng: s.lng });
     m.bindTooltip('<b>' + s.position + '. ' + s.title + '</b><br>' + s.date, { direction: "top", opacity: 0.95 });
     m.on("click", () => { location.href = "/recorridos/" + s.route_id + "?scene=" + s.id; });
     m.on("mouseover", e => { if (tooltip) { tooltip.querySelector(".map-tooltip-title").textContent = s.title; tooltip.querySelector(".map-tooltip-date").textContent = s.date; tooltip.classList.remove("d-none"); } });
     m.on("mouseout", () => { if (tooltip) tooltip.classList.add("d-none"); });
     markers.push(m);
   });
+
+  /* E-fix EF-13: separación en anillo para pines que comparten bloque (~0,008°);
+     radio fijo de 36 px recalculado con el zoom activo. */
+  function relayoutPines() {
+    const z = map.getZoom();
+    const degPorPx = 360 / (256 * Math.pow(2, z));
+    const R = 36 * degPorPx;
+    grupos.forEach(arr => {
+      const k = arr.length;
+      arr.forEach((it, i) => {
+        if (k === 1) { it.m.setLatLng([it.lat, it.lng]); return; }
+        const ang = (2 * Math.PI * i) / k + 0.35;
+        it.m.setLatLng([it.lat + R * Math.sin(ang), it.lng + R * Math.cos(ang)]);
+      });
+    });
+  }
+  map.whenReady(relayoutPines);
+  map.on("zoomend", relayoutPines);
 
   // Leyenda de la lista -> ir al cine
   document.querySelectorAll(".scene-list-item").forEach(el => {

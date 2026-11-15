@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_20_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_14_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -121,8 +121,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_20_160000) do
     t.string "name", null: false
     t.bigint "resourceable_id"
     t.string "resourceable_type"
+    t.integer "tema"
     t.datetime "updated_at", null: false
     t.index ["resourceable_type", "resourceable_id"], name: "idx_resources_on_resourceable"
+    t.index ["tema"], name: "index_resources_on_tema"
   end
 
   create_table "route_points", force: :cascade do |t|

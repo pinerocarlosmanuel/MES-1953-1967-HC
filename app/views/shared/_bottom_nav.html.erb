@@ -1,0 +1,19 @@
+<%# EF-16: barra de navegación inferior (móvil ≤767 px, se oculta ≥768 vía CSS).
+    Ítems = las 5 fases del user flow (T1: Inicio → Cronología → Eventos → Editor → Recursos);
+    Progreso/Rutas/Mapas/ «Acerca de» quedan en el menú hamburguesa superior.
+    Microcopy: etiquetas idénticas al menú superior para no enseñar dos vocabularios. %>
+<% bnav_items = [
+  [ "Inicio",           root_path,       "home",       "&#8962;".html_safe ],
+  [ "Línea de Tiempo",  timeline_path,   "timeline",   "&#8786;".html_safe ],
+  [ "Eventos",          events_path,     "events",     "&#10022;".html_safe ],
+  [ "Cine Histórico",   recorridos_path, "recorridos", "&#10070;".html_safe ],
+  [ "Recursos",         resources_path,  "resources",  "&#9635;".html_safe ]
+] %>
+<nav class="bottom-nav" aria-label="Navegación inferior — fases principales">
+  <% bnav_items.each do |label, url, key, icon| %>
+    <% activo = (controller_path == key) %>
+    <%= link_to url, class: (activo ? "is-active" : ""), "aria-current": (activo ? "page" : nil) do %>
+      <b aria-hidden="true"><%= icon %></b><span><%= label %></span>
+    <% end %>
+  <% end %>
+</nav>

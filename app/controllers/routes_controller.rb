@@ -1,6 +1,9 @@
 class RoutesController < ApplicationController
   include GamificationTrackable
   before_action :authorize_route!, only: [ :new, :create, :edit, :update, :destroy ]
+  # EF-10/11: secciones de consulta y búsqueda leibles sin cuenta (H-01/H-03)
+  skip_before_action :authenticate_user!, only: [ :index, :show ]
+
   def index
     @q = Route.ransack(params[:q])
     @routes = @q.result.includes(:user).page(params[:page])

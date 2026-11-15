@@ -1,4 +1,7 @@
 class SearchController < ApplicationController
+  # EF-10/11: secciones de consulta y búsqueda leibles sin cuenta (H-01/H-03)
+  skip_before_action :authenticate_user!, only: [ :index ]
+
   def index
     @q = params[:q].to_s.strip
     return if @q.blank?

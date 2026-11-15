@@ -1,4 +1,7 @@
 class ArSessionsController < ApplicationController
+  # EF-10/11: secciones de consulta y búsqueda leibles sin cuenta (H-01/H-03)
+  skip_before_action :authenticate_user!, only: [ :index, :show ]
+
   def index
     @routes = Route.includes(:route_points).all
     @ar_routes = @routes.select { |r| r.route_points.any? { |p| p.ar_content.present? } }

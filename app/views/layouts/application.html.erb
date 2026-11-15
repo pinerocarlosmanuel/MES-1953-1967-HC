@@ -40,6 +40,8 @@ section_map = {
        }
        section_label = section_map[active] || "Rutas Históricas" %>
   <body class="<%= (active == 'home' && action_name == 'index') ? 'home-page' : '' %>">
+    <%# EF-15: skip-link (WCAG 2.4.1) — primer enlace alcanzable por Tab %>
+    <a class="skip-link" href="#app-contenido">Saltar al contenido</a>
 
     <header class="app-banner">
       <div class="app-banner__bar">
@@ -51,7 +53,7 @@ section_map = {
 
             <div class="app-banner__tools">
               <%= form_with url: search_path, method: :get, class: "app-search", data: { turbo_frame: "search-results" } do |f| %>
-                <%= f.search_field :q, value: params[:q], placeholder: "Buscar…", class: "form-control form-search", aria_label: "Buscar" %>
+                <%= f.search_field :q, value: params[:q], placeholder: "Buscar…", class: "form-control form-search", "aria-label": "Buscar" %>
                 <%= f.submit "Buscar", class: "btn btn-outline-light btn-buscar" %>
               <% end %>
 
@@ -77,8 +79,8 @@ section_map = {
 
       <nav class="app-mainmenu" aria-label="Módulos">
         <div class="container-fluid px-3">
-          <button class="app-mainmenu__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainmenuNav" aria-label="Abrir menú de módulos">
-            <span class="navbar-toggler-icon"></span>
+          <button class="app-mainmenu__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainmenuNav" aria-label="Abrir menú de módulos" aria-expanded="false">
+            <span aria-hidden="true" style="font-size:1.15rem;line-height:1;">&#9776;</span><span class="visually-hidden">Módulos</span>
           </button>
           <div class="collapse app-mainmenu__collapse" id="mainmenuNav">
             <ul class="app-mainmenu__list">
@@ -130,7 +132,7 @@ section_map = {
         </div>
       </aside>
 
-      <main class="app-content">
+      <main class="app-content" id="app-contenido">
         <div class="container-fluid px-3">
           <% if notice %><div class="alert alert-success alert-dismissible fade show"><%= notice %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button></div><% end %>
           <% if alert %><div class="alert alert-danger alert-dismissible fade show"><%= alert %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button></div><% end %>
@@ -231,6 +233,9 @@ section_map = {
         <p class="copyright mb-0">&copy; <%= Time.current.year %> <%= front_config(:empresa) %> &mdash; <%= front_config(:slogan) %></p>
       </div>
     </footer>
+
+    <%# EF-16: barra de navegación inferior (móvil ≤767; CSS la oculta ≥768) %>
+    <%= render "shared/bottom_nav" %>
 
     <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba">&#8593;</button>
 

@@ -3,15 +3,49 @@
 <div class="res-header">
   <div>
     <h1 class="res-title">Recursos Multimedia</h1>
-    <p class="res-subtitle"><%= @resources.total_count %> recursos disponibles</p>
+    <p class="res-subtitle">
+      <% if @current_tema %>
+        <%= @resources.total_count %> recursos en <%= "Tema #{@current_tema}" %>
+      <% else %>
+        <%= @resources.total_count %> recursos disponibles
+      <% end %>
+    </p>
   </div>
-  <%= link_to new_resource_path, class: "btn res-btn-primary" do %>
+  <%= link_to new_resource_path(tema: @current_tema), class: "btn res-btn-primary" do %>
     <i class="bi bi-plus-lg"></i> Subir recurso
   <% end %>
 </div>
 
+<%# ===== Navegación por temas de Historia de Cuba (Tema 1 … Tema 5) ===== %>
+<nav class="res-temas" aria-label="Temas del curso">
+  <%= link_to resources_path, class: "res-tema-tab #{'is-active' unless @current_tema}" do %>
+    <i class="bi bi-collection"></i> Todos
+    <span class="res-tema-count"><%= Resource.count %></span>
+  <% end %>
+  <% Resource::TEMAS.each do |num, subtitulo| %>
+    <%= link_to resources_path(tema: num), class: "res-tema-tab #{'is-active' if @current_tema == num}" do %>
+      <i class="bi bi-book"></i> Tema <%= num %>
+      <span class="res-tema-count"><%= @tema_counts[num].to_i %></span>
+    <% end %>
+  <% end %>
+</nav>
+
+<% if @current_tema %>
+  <div class="res-tema-banner">
+    <div>
+      <div class="res-tema-banner-num">Tema <%= @current_tema %> de 5</div>
+      <h2><%= Resource::TEMAS[@current_tema] %></h2>
+      <p>Materiales de estudio que los profesores suben para este tema.</p>
+    </div>
+    <%= link_to new_resource_path(tema: @current_tema), class: "btn res-btn-primary" do %>
+      <i class="bi bi-cloud-arrow-up"></i> Subir material a este tema
+    <% end %>
+  </div>
+<% end %>
+
 <div class="res-filters">
   <%= search_form_for @q, url: resources_path, class: "res-search" do |f| %>
+    <%= hidden_field_tag :tema, @current_tema if @current_tema %>
     <div class="res-search-input">
       <i class="bi bi-search"></i>
       <%= f.search_field :name_or_description_cont, placeholder: "Buscar por nombre o descripción…", class: "form-control" %>
@@ -32,6 +66,11 @@
           <h3 class="res-card-title"><%= link_to r.name, r %></h3>
           <p class="res-card-desc"><%= truncate(r.description, length: 100) %></p>
           <div class="res-card-meta">
+            <% if r.tema.present? && Resource::TEMAS.key?(r.tema) %>
+              <span class="res-badge res-badge-tema"><i class="bi bi-book"></i> <%= r.tema_short_label %></span>
+            <% else %>
+              <span class="res-badge res-badge-notema">Sin tema</span>
+            <% end %>
             <span class="res-badge"><%= r.file_category %></span>
             <% if r.file.attached? %>
               <span class="res-size"><%= r.human_file_size %></span>
@@ -59,7 +98,12 @@
 <% else %>
   <div class="res-empty">
     <i class="bi bi-folder2-open"></i>
-    <p>No hay recursos todavía.</p>
-    <%= link_to "Subir el primero", new_resource_path, class: "btn res-btn-primary" %>
+    <% if @current_tema %>
+      <p>No hay materiales subidos al Tema <%= @current_tema %> todavía.</p>
+      <%= link_to "Subir el primero a este tema", new_resource_path(tema: @current_tema), class: "btn res-btn-primary" %>
+    <% else %>
+      <p>No hay recursos todavía.</p>
+      <%= link_to "Subir el primero", new_resource_path, class: "btn res-btn-primary" %>
+    <% end %>
   </div>
 <% end %>

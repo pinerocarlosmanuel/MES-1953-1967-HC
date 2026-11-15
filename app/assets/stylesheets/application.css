@@ -90,17 +90,17 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 .app-mainmenu { background: var(--cuban-blue-dark); box-shadow: 0 3px 8px rgba(0,0,0,.25); }
 .app-mainmenu .container-fluid { display: flex; align-items: center; flex-wrap: wrap; }
 .app-mainmenu__collapse { width: 100%; }
-.app-mainmenu__toggle { background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 0.3rem 0.55rem; margin: 0.4rem 0; }
-.app-mainmenu__toggle .navbar-toggler-icon { filter: invert(1); }
+.app-mainmenu__toggle { background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 0.3rem 0.55rem; margin: 0.4rem 0; color: rgba(255,255,255,.92); min-height: var(--cta-min); min-width: var(--cta-min); }
 .app-mainmenu__list { display: flex; flex-wrap: wrap; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
 .app-mainmenu__link { display: block; padding: 0.62rem 0.95rem; color: rgba(255,255,255,.82); text-decoration: none; font-size: var(--fs-sm); font-weight: 600; border-bottom: 3px solid transparent; }
 .app-mainmenu__link:hover { color: #fff; background: rgba(255,255,255,.06); }
 .app-mainmenu__link.is-active { color: #fff; border-bottom-color: var(--cuban-gold); background: rgba(255,255,255,.08); }
-@media (min-width: 992px) {
+/* EF-17: unificación del eje hamburguesa con la base móvil (360/768/1280) — antes 991/992. */
+@media (min-width: 768px) {
   .app-mainmenu__collapse { display: block !important; }
   .app-mainmenu__toggle { display: none; }
 }
-@media (max-width: 991px) {
+@media (max-width: 767px) {
   .app-mainmenu__toggle { display: inline-block; }
   .app-mainmenu__list { padding-bottom: 0.4rem; }
 }
@@ -363,11 +363,12 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
   .app-sidenav { position: sticky; top: 0; height: 100vh; }
   .app-content { padding-left: var(--space-4); }
 }
-@media (max-width: 1279px) and (min-width: 992px) {
+@media (max-width: 1279px) and (min-width: 768px) {
   .app-sidenav { width: 190px; }
   .app-sidebar-right { width: 220px; }
 }
-@media (max-width: 991px) {
+/* EF-17: el apilado de columnas baja al eje 767 (antes 991); en tablet (768–1279) se conserva la multi-columna. */
+@media (max-width: 767px) {
   .app-layout { flex-direction: column; }
   .app-sidenav {
     width: 100%;
@@ -503,7 +504,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 /* ===== Cine Histórico Inmersivo: Hub ===== */
 .hub-wrap { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #0b2a6b 0%, #050b1e 70%); }
 #hub-header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; background: linear-gradient(180deg, rgba(5,11,30,0.95) 0%, rgba(5,11,30,0) 100%); }
-#map-canvas { position: absolute; inset: 0; cursor: grab; }
+#map-canvas { position: absolute; inset: 0; cursor: grab; z-index: 1; } /* EF-18c: contexto de apilamiento — los pins no suben sobre los paneles */
 #map-canvas:active { cursor: grabbing; }
 #tooltip { position: absolute; z-index: 20; pointer-events: none; background: rgba(5,11,30,0.92); border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 10px 14px; color: #fff; max-width: 260px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .hub-search { position: absolute; top: 84px; left: 16px; z-index: 18; width: 380px; max-width: calc(100vw - 380px); }
@@ -523,7 +524,10 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 .map-tooltip-title { font-weight: 700; font-size: 0.95rem; }
 .map-tooltip-date { font-size: 0.8rem; color: #ccc; }
 .map-pin { background: transparent; border: none; }
-.map-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0c1e4e; font-weight: 700; font-size: 0.8rem; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.map-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0c1e4e; font-weight: 700; font-size: 0.8rem; border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(5,11,30,0.8), 0 2px 6px rgba(0,0,0,0.5); }
+/* EF-15: skip-link oculto hasta el foco (WCAG 2.4.1; anillo visible al tabular) */
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 999; padding: 8px 14px; border-radius: 0 0 8px 8px; background: #0c1e4e; color: #f2b135; font-weight: 700; text-decoration: none; transition: top 0.12s ease; }
+.skip-link:focus, .skip-link:focus-visible { top: 0; outline: 3px solid #f2b135; outline-offset: 1px; }
 .hub-legend { position: absolute; left: 16px; bottom: 16px; z-index: 15; background: rgba(5,11,30,0.85); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 10px 14px; font-size: 0.8rem; color: #fff; }
 .legend-item { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
 .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
@@ -561,8 +565,53 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 #cinema-speaker.show { opacity: 1; }
 #cinema-chapter { position: fixed; left: 18px; bottom: 16px; z-index: 30; color: #fff; font-size: 0.75rem; background: rgba(255,255,255,0.12); border-radius: 6px; padding: 4px 10px; letter-spacing: 0.5px; }
 #cinema-controls { position: fixed; bottom: 16px; right: 18px; z-index: 30; display: flex; gap: 10px; align-items: center; }
+/* E-fix: durante el video de escena (overlay z-55) los controles y la barra
+   superior deben quedar por encima para permitir pausar el video y salir */
+#cinema-controls.above-video, #cinema-topbar.above-video { z-index: 56; }
 #cinema-controls button { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 50%; width: 46px; height: 46px; font-size: 1.1rem; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.15s; }
 #cinema-controls button:hover { background: rgba(255,213,79,0.35); }
+#cinema-controls button#btn-doc:hover { background: rgba(224,27,36,0.55); border-color: var(--cuban-gold); }
+
+/* ---- Overlay documental (cortos "Cuba: Caminos de Revolución") ---- */
+#cinema-doc-overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, 0.92);
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column; padding: 4vh 4vw;
+}
+.doc-overlay-card { width: min(920px, 100%); }
+.doc-overlay-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; color: #fff; font-weight: 700; font-size: .95rem;
+}
+.doc-overlay-head i { color: var(--cuban-gold); margin-right: 6px; }
+.doc-overlay-head button {
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+  color: #fff; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1rem;
+}
+.doc-overlay-head button:hover { background: rgba(224,27,36,0.5); }
+#cinema-docvideo { width: 100%; max-height: 74vh; border-radius: 10px; background: #000; box-shadow: 0 18px 60px rgba(0,0,0,.7); }
+.doc-overlay-foot { margin-top: 10px; color: rgba(255,255,255,.65); font-size: .8rem; text-align: center; }
+
+/* ---- Overlay del video de la escena (reemplaza la animación 2D) ---- */
+#cinema-scenevideo {
+  position: fixed; inset: 0; z-index: 55;
+  background: rgba(0, 0, 0, 0.96);
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column; padding: 3vh 3vw;
+}
+#cinema-scenevideo .scenevideo-card { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+#cinema-scenevideo .doc-overlay-head { width: min(560px, 92vw); }
+#cinema-scenevideoplayer {
+  width: min(94vw, 1120px); height: auto; max-height: 84vh;
+  border-radius: 12px; background: #000;
+  box-shadow: 0 0 0 2px rgba(255,213,79,.35), 0 24px 80px rgba(0,0,0,.8);
+}
+.scenevideo-skip {
+  background: none; border: none; color: var(--cuban-gold);
+  cursor: pointer; font-size: .8rem; padding: 0 4px; text-decoration: underline;
+}
+.scenevideo-skip:hover { color: #fff; }
 #cinema-title { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 30; color: #fff; font-size: 0.85rem; background: rgba(0,0,0,0.55); border-radius: 20px; padding: 6px 16px; text-align: center; max-width: 60%; }
 .cinema-vignette { position: fixed; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.55) 100%); }
 .cinema-letterbox { position: fixed; left: 0; right: 0; height: 9vh; background: #000; z-index: 21; pointer-events: none; }
@@ -668,7 +717,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 .home-page .app-content { padding-top: 0 !important; }
 .home-page .app-columns { gap: 0 !important; }
 .home-page .app-main { padding-block: 0 !important; }
-.home-page #heroCarousel { margin-top: 0 !important; }
+.home-page #heroCarousel { margin-top: 0 !important; max-width: 100%; overflow: hidden; }
 .hero-img {
   height: 72vh;
   object-fit: cover;
@@ -872,10 +921,48 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 .res-preview-doc p { color: #64748b; margin: 0; }
 .res-show-download { margin-top: 16px; }
 
+/* ---- Recursos por Temas de Historia de Cuba (Tema 1 … Tema 5) ---- */
+.res-temas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.res-tema-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 999px;
+  padding: 8px 16px; font-size: .85rem; font-weight: 600; color: #475569;
+  text-decoration: none; transition: .15s; cursor: pointer;
+}
+.res-tema-tab:hover { border-color: var(--cuban-blue); color: var(--cuban-blue); }
+.res-tema-tab.is-active { background: var(--cuban-blue); border-color: var(--cuban-blue); color: #fff; }
+.res-tema-count {
+  background: rgba(0, 51, 160, .08); color: var(--cuban-blue);
+  font-size: .72rem; padding: 1px 8px; border-radius: 999px; font-weight: 700;
+}
+.res-tema-tab.is-active .res-tema-count { background: rgba(255, 255, 255, .2); color: #fff; }
+
+.res-tema-banner {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: linear-gradient(120deg, var(--cuban-blue) 0%, var(--cuban-blue-dark) 100%);
+  border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; color: #fff;
+}
+.res-tema-banner-num {
+  font-size: .74rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--cuban-gold); margin-bottom: 2px;
+}
+.res-tema-banner h2 { font-size: 1.15rem; font-weight: 700; margin: 0; color: #fff; }
+.res-tema-banner p { margin: 3px 0 0; font-size: .85rem; color: rgba(255, 255, 255, .75); }
+.res-tema-banner .btn { margin-left: auto; }
+.res-tema-banner .res-btn-primary { background: #fff; color: var(--cuban-blue); }
+.res-tema-banner .res-btn-primary:hover { background: var(--cuban-gold); color: var(--cuban-blue-dark); }
+
+.res-badge-tema { background: var(--cuban-blue); color: #fff; text-decoration: none; }
+.res-badge-tema:hover { background: var(--cuban-blue-dark); color: #fff; }
+.res-badge-tema i { font-size: .72rem; }
+.res-badge-notema { background: #f1f5f9; color: #94a3b8; }
+.res-hint { display: block; font-size: .78rem; color: #94a3b8; margin-top: 4px; }
+
 @media (max-width: 768px) {
   .res-grid { grid-template-columns: 1fr; }
   .res-search { flex-direction: column; }
   .res-select { max-width: 100%; }
+  .res-tema-banner .btn { margin-left: 0; width: 100%; }
 }
 
 /* ---- Portada configurable (patrón labpro_front) ---- */
@@ -890,3 +977,97 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.25; }
 .hero-config h1 { color: #fff; font-weight: 800; }
 .hero-config .lead { color: var(--cuban-gold); font-weight: 600; }
 .hero-config .hero-desc { color: rgba(255, 255, 255, 0.92); max-width: 760px; margin: 0 auto; }
+
+/* ===========================================================================
+   Ajustes de la evaluación de usabilidad y accesibilidad (Cap. 5 — E-fix)
+   De la evaluación heurística y la prueba con 5 usuarios del 09/11/2026.
+   =========================================================================== */
+
+/* H-06: los controles de zoom de Leaflet tapaban el título del hub (Cine Histórico
+   Inmersivo) y la caja de búsqueda; se retiran debajo de la banda de cabecera. */
+.leaflet-top.leaflet-left { top: 150px; }
+@media (max-width: 768px) {
+  .leaflet-top.leaflet-left { top: 200px; }
+}
+/* H-06b: la caja de búsqueda del hub pisaba la línea de instrucciones. */
+.hub-search { top: 122px; }
+@media (max-width: 768px) {
+  .hub-search { top: 148px; }
+}
+
+/* H-05/H-08: el bloque de retroalimentación del quiz existía pero permanecía oculto
+   (el mensaje textual no se veía; solo color y audio). El botón «Continuar» aparece
+   sin estilo propio y se dota de identidad táctil. */
+.quiz-feedback { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+.quiz-feedback.good { background: rgba(76,175,80,0.15); border: 1px solid rgba(76,175,80,0.5); color: #a5d6a7; }
+.quiz-feedback.bad { background: rgba(224,27,36,0.15); border: 1px solid rgba(224,27,36,0.5); color: #ef9a9a; }
+.quiz-next-btn { margin-top: 14px; background: var(--cuban-gold); color: #071033; font-weight: 700; border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; }
+.quiz-next-btn:hover { background: #ffe082; }
+.quiz-next-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* H-04/H-05: foco visible también en las opciones del quiz (fondo oscuro). */
+.quiz-option:focus-visible { outline: 2px solid var(--cuban-gold); outline-offset: 2px; }
+/* H-02 (C2/C3 del E.8): los bordes de opciones y controles no alcanzaban el 3:1. */
+.quiz-option { border-color: rgba(255,255,255,0.45); }
+#cinema-controls button { border-color: rgba(255,255,255,0.55); }
+
+/* ===== EF-16/17/18: fundación responsive móvil-primero (Temas 7) ===== */
+/* EF-18: objetivo táctil mínimo en TODOS los tamaños (WCAG 2.5.8 / Apple HIG 44 pt). */
+:root { --cta-min: 44px; }
+.quiz-option { min-height: var(--cta-min); }
+#cinema-controls button { min-height: var(--cta-min); }
+.app-banner .form-search { min-height: var(--cta-min); }
+.hub-search .form-control { min-height: var(--cta-min); }
+.res-search-input .form-control { min-height: var(--cta-min); }
+.app-mainmenu__link { min-height: var(--cta-min); }
+.bottom-nav a { min-height: var(--cta-min); }
+.app-banner .btn { min-height: var(--cta-min); }
+.play-all { min-height: var(--cta-min); }
+
+/* EF-16: barra de navegación inferior — solo móvil (≤767), oculta en tablet/escritorio. */
+.bottom-nav { display: none; }
+@media (max-width: 767px) {
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 1040;
+    background: rgba(4, 10, 26, 0.97);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.66rem;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+  }
+  .bottom-nav a b { font-size: 1.05rem; font-weight: 400; line-height: 1; }
+  .bottom-nav a.is-active { color: var(--cuban-gold); background: rgba(242, 178, 53, 0.12); }
+  body { padding-bottom: 76px; }
+
+  /* EF-18b: el banner superior nunca desborda la base de 360 px (orden móvil-primero). */
+  .app-banner__row { flex-wrap: wrap; }
+  .app-banner__tools { flex-wrap: wrap; width: 100%; margin-left: 0; gap: var(--space-2); }
+  .app-search { flex: 1 1 100%; }
+  .app-search .form-search { min-width: 0; width: 100%; }
+}
+
+/* EF-16c: hub (Cine Histórico) en móvil — bottom-sheet: la lista ancla abajo
+   (sobre la barra inferior), el mapa respira arriba; la intro duplica la
+   descripción del recorrido y se retira en ≤767. */
+@media (max-width: 767px) {
+  #hub-intro { display: none; }
+  #hub-search { top: 104px; left: 12px; width: min(320px, calc(100vw - 24px)); max-width: none; }
+  .scene-list { top: auto; bottom: 88px; max-height: 38vh; }
+}
+

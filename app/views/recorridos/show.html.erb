@@ -17,9 +17,32 @@
 <div id="cinema-title"></div>
 
 <div id="cinema-controls">
-  <button id="btn-sound" title="Sonido y narración" type="button">🔊</button>
-  <button id="btn-pause" title="Pausar / Reproducir" type="button">⏸</button>
-  <button id="btn-restart" title="Reiniciar escena" type="button">↺</button>
+  <button id="btn-sound" title="Sonido y narración" aria-label="Silenciar o activar la narración" type="button">🔊</button>
+  <button id="btn-pause" title="Pausar / Reproducir" aria-label="Pausar o reproducir" type="button">⏸</button>
+  <button id="btn-restart" title="Reiniciar escena" aria-label="Reiniciar escena" type="button">↺</button>
+  <button id="btn-doc" title="Ver documental de este hecho" aria-label="Ver documental de este hecho" type="button" style="display:none">🎬</button>
+</div>
+
+<div id="cinema-doc-overlay" style="display:none">
+  <div class="doc-overlay-card">
+    <div class="doc-overlay-head">
+      <span class="doc-overlay-title"><i class="bi bi-film"></i> Documental de este hecho</span>
+      <button id="btn-doc-close" title="Cerrar" aria-label="Cerrar documental" type="button">✕</button>
+    </div>
+    <video id="cinema-docvideo" controls playsinline preload="none"></video>
+    <div class="doc-overlay-foot" id="doc-overlay-foot"></div>
+  </div>
+</div>
+
+<div id="cinema-scenevideo" style="display:none">
+  <div class="scenevideo-card">
+    <div class="doc-overlay-head">
+      <span class="doc-overlay-title"><i class="bi bi-camera-reels"></i> <span id="scenevideo-title"></span></span>
+      <button id="btn-scenevideo-close" title="Saltar al cuestionario" aria-label="Saltar al cuestionario" type="button">✕</button>
+    </div>
+    <video id="cinema-scenevideoplayer" playsinline preload="auto"></video>
+    <div class="doc-overlay-foot">Escena en video · <button id="btn-scenevideo-skip" type="button" class="scenevideo-skip">Saltar al cuestionario →</button></div>
+  </div>
 </div>
 
 <div class="cinema-letterbox top"></div>
@@ -37,7 +60,7 @@
     <div class="quiz-question" id="quiz-question"></div>
     <div id="quiz-options"></div>
     <div class="quiz-feedback" id="quiz-feedback"></div>
-    <button class="quiz-next-btn" id="quiz-next" type="button" class="d-none">Continuar →</button>
+    <button class="quiz-next-btn d-none" id="quiz-next" type="button">Continuar ›</button>
   </div>
 </div>
 
@@ -82,7 +105,10 @@
         event_date: l(s.event_date, format: :long), region: s.region,
         environment_type: s.environment_type, narrative: s.narrative,
         script: s.script, questions: s.questions,
-        objetivo: s.objetivo, pregunta_abierta: s.pregunta_abierta
+        objetivo: s.objetivo, pregunta_abierta: s.pregunta_abierta,
+        doc_clip_url: (s.doc_clip.attached? ? url_for(s.doc_clip) : nil),
+        doc_clip_vol: (s.doc_clip.attached? ? (s.doc_clip.metadata["vol"] || nil) : nil),
+        scene_video_url: (s.scene_video.attached? ? url_for(s.scene_video) : nil)
       }
     }.to_json %>;
     const _params = new URLSearchParams(location.search);
@@ -102,4 +128,58 @@
   })();
 </script>
   <script src="/scene2d_draw.js"></script>
-  <script src="/cine2d.js"></script>
+  <script src="/cine2d.js?v=<%= File.mtime(Rails.root.join("public/cine2d.js")).to_i %>"></script>
+  <script>
+    /* Reproductor documental: cada hecho puede tener un corto extraído de
+       "Cuba: Caminos de Revolución". El botón 🎬 aparece solo si la escena
+       actual tiene clip adjunto. */
+    (function () {
+      var btn = document.getElementById("btn-doc");
+      var overlay = document.getElementById("cinema-doc-overlay");
+      var video = document.getElementById("cinema-docvideo");
+      var closeB = document.getElementById("btn-doc-close");
+      var foot = document.getElementById("doc-overlay-foot");
+      var pb = document.getElementById("btn-pause");
+      var fuePausadoPorDoc = false;
+
+      function escenaActual() {
+        var id = window.CINE_SCENE_ID;
+        var scenes = (window.CINEMA && window.CINEMA.scenes) || [];
+        return scenes.find(function (s) { return String(s.id) === String(id); });
+      }
+
+      setInterval(function () {
+        var s = escenaActual();
+        if (!btn) return;
+        var svOpen = (function () { var sv = document.getElementById("cinema-scenevideo"); return sv && sv.style.display === "flex"; })();
+        btn.style.display = (s && s.doc_clip_url && !svOpen) ? "" : "none";
+      }, 400);
+
+      if (!btn || !overlay || !video) return;
+
+      function abrir() {
+        var s = escenaActual();
+        if (!s || !s.doc_clip_url) return;
+        // pausa el motor de dibujo (simula el botón ⏸ del propio cine)
+        if (pb && pb.textContent === "⏸") { pb.click(); fuePausadoPorDoc = true; }
+        video.src = s.doc_clip_url;
+        var etiquetaVol = s.doc_clip_vol ? " — " + s.doc_clip_vol : "";
+        foot.textContent = "Fragmento de Cuba: Caminos de Revolución" + etiquetaVol;
+        overlay.style.display = "flex";
+        video.play().catch(function () {});
+      }
+
+      function cerrar() {
+        video.pause();
+        overlay.style.display = "none";
+        if (fuePausadoPorDoc && pb && pb.textContent === "▶") { pb.click(); fuePausadoPorDoc = false; }
+      }
+
+      btn.addEventListener("click", abrir);
+      closeB.addEventListener("click", cerrar);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay.style.display === "flex") cerrar();
+      });
+      video.addEventListener("ended", function () { /* queda abierta la pantalla para re-visionar */ });
+    })();
+  </script>

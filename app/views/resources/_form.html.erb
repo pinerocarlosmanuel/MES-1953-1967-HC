@@ -9,6 +9,15 @@
   <% end %>
 
   <div class="res-form-group">
+    <%= f.label :tema, "¿A qué tema pertenece este material?", class: "res-label" %>
+    <%= f.select :tema,
+          Resource::TEMAS.map { |num, sub| ["Tema #{num} · #{sub}", num] },
+          { include_blank: "— Elige el tema (1 al 5) —" },
+          class: "res-input res-select", required: true %>
+    <small class="res-hint">El material aparecerá en la sección del tema elegido en la lista de recursos.</small>
+  </div>
+
+  <div class="res-form-group">
     <%= f.label :name, "Nombre del recurso", class: "res-label" %>
     <%= f.text_field :name, class: "res-input", placeholder: "Ej: Libro de Historia de Cuba", required: true %>
   </div>
@@ -23,9 +32,7 @@
       <%= f.label :category, "Categoría", class: "res-label" %>
       <%= f.select :category, Resource::CATEGORIES.map { |c| [c, c] }, { include_blank: "Auto-detectar" }, class: "res-input res-select" %>
     </div>
-  </div>
-
-  <div class="res-form-group">
+  </div>  <div class="res-form-group">
     <%= f.label :file, "Archivo", class: "res-label" %>
     <div class="res-upload" id="upload-zone">
       <i class="bi bi-cloud-arrow-up"></i>
@@ -49,7 +56,7 @@
 
   <div class="res-form-actions">
     <%= f.submit class: "btn res-btn-primary" %>
-    <%= link_to "Cancelar", resources_path, class: "btn res-btn-secondary" %>
+    <%= link_to "Cancelar", (resource.tema.present? ? resources_path(tema: resource.tema) : resources_path), class: "btn res-btn-secondary" %>
   </div>
 <% end %>
 

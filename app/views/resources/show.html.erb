@@ -2,7 +2,7 @@
 
 <div class="res-show-wrap">
   <div class="res-show-nav">
-    <%= link_to resources_path, class: "res-back" do %><i class="bi bi-arrow-left"></i> Volver a recursos<% end %>
+    <%= link_to (@resource.tema.present? ? resources_path(tema: @resource.tema) : resources_path), class: "res-back" do %><i class="bi bi-arrow-left"></i> Volver a recursos<% end %>
     <div class="res-show-actions">
       <%= link_to edit_resource_path(@resource), class: "btn res-btn-secondary" do %><i class="bi bi-pencil"></i> Editar<% end %>
       <%= button_to @resource, method: :delete, class: "btn res-btn-danger-outline", data: { turbo_confirm: "¿Eliminar este recurso?" } do %><i class="bi bi-trash"></i> Eliminar<% end %>
@@ -17,6 +17,13 @@
       <div>
         <h1 class="res-show-title"><%= @resource.name %></h1>
         <div class="res-show-meta">
+          <% if @resource.tema.present? && Resource::TEMAS.key?(@resource.tema) %>
+            <%= link_to resources_path(tema: @resource.tema), class: "res-badge res-badge-tema" do %>
+              <i class="bi bi-book"></i> <%= @resource.tema_label %>
+            <% end %>
+          <% else %>
+            <span class="res-badge res-badge-notema">Sin tema asignado</span>
+          <% end %>
           <span class="res-badge"><%= @resource.file_category %></span>
           <% if @resource.file.attached? %>
             <span><i class="bi bi-file-earmark"></i> <%= @resource.file.filename %></span>
