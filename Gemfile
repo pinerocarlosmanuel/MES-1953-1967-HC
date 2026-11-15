@@ -22,7 +22,7 @@ gem "sidekiq", "~> 7.0"
 gem "redis"
 gem "httparty"
 gem "dotenv-rails"
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.2"
 # Bootstrap via CDN in layout (not as gem, avoids Sass dependency)
 gem "leaflet-rails"
 gem "visjs-rails"
